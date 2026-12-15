@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>小小逻辑岛 · 幼儿逻辑小游戏</title>
-<meta name="description" content="小小逻辑岛：给 4–7 岁孩子的思维小练习，五种能力、二十多个免费小游戏，在家就能玩。">
+<meta name="description" content="小小逻辑岛：给 4–7 岁孩子的思维小练习，七种能力、三十多个免费小游戏，在家就能玩。">
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap">
 <style>
 /* ===== assets/css/site.css ===== */
@@ -190,6 +190,7 @@ h1{
   .cats{grid-template-columns:repeat(6,1fr);gap:16px}
   .cat:nth-child(1),.cat:nth-child(2){grid-column:span 3}
   .cat:nth-child(3),.cat:nth-child(4),.cat:nth-child(5){grid-column:span 2}
+  .cat:nth-child(n+6){grid-column:span 3}
 }
 .cat{
   --c:#2D7FF9;--soft:#E8F1FF;
@@ -730,6 +731,150 @@ h1{
 .grid-find{grid-template-columns:repeat(3,1fr);max-width:330px}
 .grid-find .cell{min-height:74px;font-size:clamp(24px,7.5vw,32px)}
 
+/* ===== 记忆力 · 注意力扩充 ===== */
+.cell-grid{width:100%}
+.mem-box{position:relative;overflow:hidden}
+.mem-3{grid-template-columns:repeat(3,1fr);max-width:330px}
+.mem-4{grid-template-columns:repeat(4,1fr);max-width:360px}
+.mem-cell span{font-size:clamp(22px,6.4vw,30px)}
+.mem-cell.lit{background:#FFE9A8;box-shadow:inset 0 0 0 3px #F2A21B}
+.mem-mask{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  background:rgba(246,249,255,.96);backdrop-filter:blur(2px);
+  font-size:14px;font-weight:900;color:var(--ink3);
+  opacity:0;pointer-events:none;transition:opacity .18s;
+}
+.mem-mask.on{opacity:1;pointer-events:auto}
+
+.seq-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;width:min(320px,74vw)}
+.seq-cell{
+  -webkit-tap-highlight-color:transparent;font-family:inherit;border:0;cursor:pointer;
+  height:96px;border-radius:22px;background:var(--so,#EEF3FC);
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.9),0 10px 20px -18px rgba(21,32,55,.8);
+  transition:background .16s,transform .16s;
+}
+.seq-cell span{font-size:22px;font-weight:900;color:rgba(21,32,55,.28)}
+.seq-cell.lit{background:var(--c,#2D7FF9);transform:scale(.97)}
+.seq-cell.lit span{color:#fff}
+.seq-cell.hit{box-shadow:inset 0 0 0 3px var(--c,#2D7FF9)}
+.seq-cell.bad{background:#FFE3E3}
+
+.digit-show{
+  font-size:clamp(38px,11vw,56px);font-weight:900;letter-spacing:.16em;
+  font-variant-numeric:tabular-nums;color:var(--ink);
+  transition:opacity .2s;
+}
+.digit-show.hide{opacity:.28}
+.hide-until{visibility:hidden}
+
+.sch-grid{max-width:330px}
+.sch-cell{min-height:78px}
+.sch-cell span{font-size:clamp(26px,8vw,34px);font-weight:900}
+
+.go-box{
+  width:min(260px,66vw);height:min(260px,66vw);cursor:pointer;
+  display:flex;align-items:center;justify-content:center;border-radius:32px;
+  background:linear-gradient(150deg,#FFFDF8,#FFF3DE);
+  box-shadow:inset 0 0 0 2px rgba(242,162,27,.22);
+  transition:transform .16s,background .18s;
+}
+.go-box:active{transform:scale(.98)}
+.go-box.ok{background:#E9FBF1;box-shadow:inset 0 0 0 3px #22B573}
+.go-box.bad{background:#FFEDED;box-shadow:inset 0 0 0 3px #FF6B6B}
+.go-face{font-size:clamp(80px,24vw,118px);line-height:1}
+
+.cw-word{font-size:clamp(64px,20vw,96px);font-weight:900;line-height:1.1;letter-spacing:.04em}
+.cw-opt{padding:12px 8px}
+.cw-sw{display:block;width:100%;height:52px;border-radius:14px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.6),0 6px 14px -10px rgba(21,32,55,.6)}
+
+.cup-track{position:relative;width:min(420px,86vw);height:170px;margin:10px auto 0}
+.cup{
+  position:absolute;bottom:0;width:31%;height:150px;left:2%;
+  display:flex;align-items:flex-end;justify-content:center;cursor:pointer;
+  transition:left .42s cubic-bezier(.3,.9,.2,1);
+}
+.cup-body{
+  position:relative;z-index:3;display:block;width:min(92px,26vw);height:104px;
+  background:linear-gradient(165deg,#FFFFFF 0%,#F7EEDF 72%,#EFE2CB 100%);
+  border-radius:10px 10px 18px 18px;
+  box-shadow:inset 0 0 0 2px rgba(21,32,55,.07),0 14px 22px -16px rgba(21,32,55,.75);
+  transition:transform .26s cubic-bezier(.3,.9,.2,1);
+}
+.cup-body::before{
+  content:'';position:absolute;top:-7px;left:-5px;right:-5px;height:14px;border-radius:999px;
+  background:linear-gradient(180deg,#FFFDF6,#E8D6B6);
+  box-shadow:inset 0 0 0 1px rgba(21,32,55,.06);
+}
+.cup .cup-ball{
+  position:absolute;bottom:2px;left:50%;transform:translateX(-50%);
+  font-size:34px;z-index:2;opacity:0;transition:opacity .16s;
+}
+.cup.show-ball .cup-ball{opacity:1}
+.cup.show-ball .cup-body{transform:translateY(-30px)}
+.cup.ok .cup-body{box-shadow:inset 0 0 0 3px #22B573,0 14px 22px -16px rgba(34,181,115,.8)}
+.cup.bad .cup-body{animation:cupShake .36s}
+@keyframes cupShake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+
+.bl-grid{max-width:300px}
+.bl-cell{min-height:82px;background:#EDF2FB}
+.bl-cell.flash{background:#FFE9A8;box-shadow:inset 0 0 0 3px #F2A21B}
+.bl-cell.ok{background:#DCF5E7;box-shadow:inset 0 0 0 2px #22B573}
+
+.listen-box.mini{background:linear-gradient(150deg,#FFFDF8,#FFF4DE);max-width:340px;min-height:120px}
+.listen-dot{
+  font-size:56px;line-height:1;cursor:pointer;
+  filter:drop-shadow(0 10px 14px rgba(21,32,55,.16));
+  transition:transform .18s;
+}
+.listen-dot:active{transform:scale(.94)}
+.listen-dot.ok{filter:drop-shadow(0 0 14px rgba(34,181,115,.8))}
+.listen-dot.bad{filter:drop-shadow(0 0 14px rgba(255,107,107,.8))}
+.listen-hit{
+  display:flex;align-items:center;justify-content:center;
+  width:min(240px,70vw);height:76px;margin:0 auto;border-radius:24px;
+  background:linear-gradient(135deg,#F2A21B,#FF7A45);color:#fff;
+  font-size:18px;font-weight:900;letter-spacing:.04em;cursor:pointer;
+  box-shadow:0 18px 30px -22px rgba(242,162,27,.9);
+  user-select:none;-webkit-user-select:none;
+  transition:transform .14s;
+}
+.listen-hit:active{transform:translateY(2px) scale(.99)}
+
+/* ===== 听力 · 判断力扩充 ===== */
+.sound-play{
+  width:96px;height:96px;border:0;border-radius:50%;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  font-size:42px;line-height:1;color:#fff;font-family:inherit;
+  background:linear-gradient(135deg,#7C5CFF,#2D7FF9);
+  box-shadow:0 18px 30px -18px rgba(124,92,255,.95);
+  transition:transform .16s,box-shadow .2s;
+}
+.sound-play:active{transform:scale(.95)}
+.sound-play::after{content:'';position:absolute;width:96px;height:96px;border-radius:50%;box-shadow:0 0 0 0 rgba(124,92,255,.45);animation:soundPulse 2.4s infinite}
+@keyframes soundPulse{0%{box-shadow:0 0 0 0 rgba(124,92,255,.35)}70%{box-shadow:0 0 0 16px rgba(124,92,255,0)}100%{box-shadow:0 0 0 0 rgba(124,92,255,0)}}
+.option-grid.two{grid-template-columns:repeat(2,1fr);max-width:420px}
+.option-grid.two .option-btn{padding:16px 10px}
+.option-grid.two .option-btn span:first-child{font-size:34px}
+
+.judge-card{
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  font-size:clamp(46px,12vw,62px);line-height:1.3;text-align:center;
+}
+.judge-card span{letter-spacing:.02em}
+.judge-sentence{font-size:clamp(17px,4.6vw,21px);font-weight:900;color:var(--ink);text-align:center;line-height:1.7;margin:2px 0 0}
+.judge-pair{display:flex;align-items:center;justify-content:center;gap:min(22px,6vw)}
+.judge-pair button{
+  border:1px solid rgba(21,32,55,.08);background:#fff;border-radius:24px;cursor:pointer;
+  width:min(180px,42vw);padding:16px 8px 14px;display:flex;flex-direction:column;align-items:center;gap:8px;
+  font-family:inherit;font-size:13px;font-weight:900;color:var(--ink2);
+  box-shadow:0 16px 26px -24px rgba(21,32,55,.9);transition:transform .18s,box-shadow .18s,background .2s;
+}
+.judge-pair button:hover{transform:translateY(-3px)}
+.judge-pair button span{font-size:clamp(52px,15vw,68px);line-height:1;margin-bottom:2px}
+.judge-pair button.ok{background:#E9FBF1;box-shadow:inset 0 0 0 2px #22B573}
+.judge-pair button.bad{background:#FFEDED;box-shadow:inset 0 0 0 2px #FF6B6B}
+.judge-tip{font-size:12.5px;color:var(--ink3);text-align:center;margin:10px 0 0}
+
 </style>
 </head>
 <body>
@@ -768,7 +913,7 @@ h1{
   <div class="foot-in">
     <div>
       <div class="foot-brand"><span class="logo-dot"></span><span>小小逻辑岛</span></div>
-      <p>佳栋工作室做的幼小衔接思维小练习。五种能力、<b id="footCount">二十多</b> 个免费小游戏，不用注册、没有广告，打开就能玩。</p>
+      <p>佳栋工作室做的幼小衔接思维小练习。七种能力、<b id="footCount">三十多</b> 个免费小游戏，不用注册、没有广告，打开就能玩。</p>
     </div>
     <div class="foot-col">
       <h4>导航</h4>
@@ -778,8 +923,10 @@ h1{
       <a href="#/about">关于</a>
     </div>
     <div class="foot-col">
-      <h4>五大能力</h4>
+      <h4>七大能力</h4>
       <a href="#/cat/observe">观察力</a>
+      <a href="#/cat/memory">记忆力</a>
+      <a href="#/cat/attention">注意力</a>
       <a href="#/cat/hearing">听力</a>
       <a href="#/cat/judge">判断力</a>
       <a href="#/cat/react">反应速度</a>
@@ -794,7 +941,7 @@ h1{
 <!-- 游戏页外壳与结果弹层 -->
 <!-- 页面视图与路由 -->
 
-<!-- 游戏按五大能力分文件夹，每个文件夹的 _list.js 自己登记游戏文件；
+<!-- 游戏按能力分文件夹，每个文件夹的 _list.js 自己登记游戏文件；
      boot.js 会照清单把游戏逐个加载进来，所以这里只引清单，不列具体游戏 -->
 
 <!-- 启动 -->
@@ -1162,7 +1309,7 @@ window.LJ = window.LJ || {};
 })(window.LJ);
 
 
-/* 五大能力分类定义。
+/* 七大能力分类定义。
    新增游戏不需要改这里——游戏文件会自己声明挂在哪一类下面。 */
 (function (LJ) {
   'use strict';
@@ -1170,6 +1317,10 @@ window.LJ = window.LJ || {};
   LJ.CATS = [
     { id: 'observe', name: '观察力', icon: '👀', color: '#2D7FF9', soft: '#E8F1FF', desc: '看细节、辨差异、认位置',
       tip: '先看整体，再一处一处比对；找到后让孩子说出「哪里不一样」。' },
+    { id: 'memory', name: '记忆力', icon: '🧠', color: '#00A6A6', soft: '#E2F7F7', desc: '记住看到的，再认出来',
+      tip: '记的时候教孩子「编个小故事」或「按顺序念一遍」，比硬背牢得多。' },
+    { id: 'attention', name: '注意力', icon: '🎯', color: '#F2A21B', soft: '#FFF4DE', desc: '专注做完，忍住不乱点',
+      tip: '一次只玩一局，玩完就收；注意力是「短而专注」练出来的，不是坐得越久越好。' },
     { id: 'hearing', name: '听力', icon: '👂', color: '#7C5CFF', soft: '#EFEAFF', desc: '听声音，辨音色和节奏',
       tip: '先安静听一遍再回答；拍子游戏不追求完美，跟上节拍就好。' },
     { id: 'judge', name: '判断力', icon: '⚖️', color: '#22B573', soft: '#E6F9EF', desc: '分类、比较、做出选择',
@@ -1318,7 +1469,7 @@ window.LJ = window.LJ || {};
   /* ---------- 首页 ---------- */
   function renderHome() {
     document.title = '小小逻辑岛 · 幼儿逻辑小游戏';
-    var prefer = ['catch', 'diff', 'pattern', 'riddle'];
+    var prefer = ['seq', 'schulte', 'diff', 'pattern'];
     var picks = prefer.filter(function (id) { return !!metaOf(id); })
       .map(function (id) { return gameCardHtml(metaOf(id)); })
       .join('');
@@ -1329,7 +1480,7 @@ window.LJ = window.LJ || {};
         '<div class="hero-txt">' +
           '<span class="eyebrow">4 – 7 岁 · 免费小游戏</span>' +
           '<h1>先选一项<span class="hl">能力</span>，<br>再挑一个小游戏</h1>' +
-          '<p class="lede">五种能力、' + total + ' 个小游戏。<b>观察、倾听、判断、反应、推理</b>，每一样都能在家练。</p>' +
+          '<p class="lede">七种能力、' + total + ' 个小游戏。<b>观察、记忆、专注、倾听、判断、反应、推理</b>，每一样都能在家练。</p>' +
           '<div class="hero-actions">' +
             '<a class="btn" href="#/games">从游戏库开始</a>' +
             '<a class="btn ghost" href="#/guide">家长怎么陪玩</a>' +
@@ -1345,7 +1496,7 @@ window.LJ = window.LJ || {};
       '</section>' +
 
       '<section class="sec">' +
-        '<div class="sec-head"><h2>五大能力</h2><span>点击进入，挑一个玩</span></div>' +
+        '<div class="sec-head"><h2>七大能力</h2><span>点击进入，挑一个玩</span></div>' +
         '<div class="cats">' + LJ.CATS.map(catCardHtml).join('') + '</div>' +
       '</section>' +
 
@@ -1357,7 +1508,7 @@ window.LJ = window.LJ || {};
       '<section class="sec">' +
         '<div class="sec-head"><h2>怎么玩</h2><span>三步就够</span></div>' +
         '<div class="steps">' +
-          '<div class="step"><span class="step-n">1</span><h3>选一项能力</h3><p>观察、倾听、判断、反应、推理，今天是哪一样？孩子自己点。</p></div>' +
+          '<div class="step"><span class="step-n">1</span><h3>选一项能力</h3><p>观察、记忆、专注还是推理，今天是哪一样？孩子自己点。</p></div>' +
           '<div class="step"><span class="step-n">2</span><h3>玩 5–10 分钟</h3><p>一两个游戏就够。不追关卡，玩完就停，明天还想玩才有用。</p></div>' +
           '<div class="step"><span class="step-n">3</span><h3>聊聊怎么发现的</h3><p>问一句「你是怎么找到的？」，让孩子把思路说出来。</p></div>' +
         '</div>' +
@@ -1405,7 +1556,7 @@ window.LJ = window.LJ || {};
     if (!c) { location.hash = '#/'; return; }
     document.title = c.name + ' · 小小逻辑岛';
     app.innerHTML =
-      '<a class="back" href="#/" style="margin-top:22px;display:inline-flex">← 返回五大能力</a>' +
+      '<a class="back" href="#/" style="margin-top:22px;display:inline-flex">← 返回七大能力</a>' +
       '<div class="cat-head" style="--c:' + c.color + ';--soft:' + c.soft + '">' +
         '<span class="cat-head-ico">' + c.icon + '</span>' +
         '<div><h1>' + c.name + '</h1><p>' + c.desc + ' · 共 ' + c.games.length + ' 个游戏</p></div>' +
@@ -1466,7 +1617,7 @@ window.LJ = window.LJ || {};
       '<section class="page-head">' +
         '<span class="eyebrow">关于</span>' +
         '<h1>给 4–7 岁孩子的思维小岛</h1>' +
-        '<p class="lede">佳栋工作室做的幼小衔接练习。不是课程，是' + LJ.DEFS.length + ' 个可以随手玩几分钟的小游戏。</p>' +
+        '<p class="lede">佳栋工作室做的幼小衔接练习。不是课程，是' + LJ.DEFS.length + ' 个可以随手玩几分钟的小游戏，按七种能力分好类。</p>' +
       '</section>' +
       '<div class="guide-block">' +
         '<h2>为什么做这个</h2>' +
@@ -1485,9 +1636,10 @@ window.LJ = window.LJ || {};
       '<div class="guide-block">' +
         '<h2>更新记录</h2>' +
         '<p><b>2026.12</b>　工程化拆分：一个游戏一个文件，新增游戏只需加一个 js 文件。</p>' +
-        '<p><b>2026.12</b>　观察力扩充到 20 个小游戏，全站共 ' + LJ.DEFS.length + ' 个。</p>' +
+        '<p><b>2026.12</b>　观察力扩充到 20 个小游戏。</p>' +
+        '<p><b>2026.12</b>　拆出记忆力、注意力两类，能力从五种扩到七种，全站共 ' + LJ.DEFS.length + ' 个。</p>' +
         '<p><b>2026.12</b>　上线第一批小游戏、家长指南与游戏库筛选。</p>' +
-        '<p><b>2026.12</b>　发布首页：五大能力分类入口。</p>' +
+        '<p><b>2026.12</b>　发布首页：能力分类入口。</p>' +
       '</div>';
   }
 
@@ -2136,100 +2288,6 @@ window.LJ = window.LJ || {};
         stats: [
           { k: '点错', v: errors + ' 次' },
           { k: '本机最佳', v: (getBest('spot') == null ? errors : getBest('spot')) + ' 次错' }
-        ],
-        cat: 'observe'
-      });
-    }
-
-    paint();
-    return function () {};
-  });
-})(window.LJ);
-
-
-/* 找重复：一堆里恰好有两个一模一样 */
-(function (LJ) {
-  'use strict';
-  var shuffle = LJ.shuffle;
-  var startGame = LJ.startGame, addChip = LJ.addChip, showResult = LJ.showResult;
-  var recordBest = LJ.recordBest, getBest = LJ.getBest;
-
-  var POOL = ['🍎', '🍓', '🍌', '🍇', '🍉', '🚗', '🚌', '⭐', '🌸', '🐟', '🎈', '🍄', '🦋', '🐸'];
-
-  LJ.register({
-    id: 'repeat', cat: 'observe', name: '找重复', icon: '👀',
-    desc: '找出长得完全一样的那两个', tag: '观察力', time: '2 分钟', bestMode: 'max', bestUnit: ' 分',
-    how: '格子里每样东西都只出现一次，只有一种出现了两次。把这两个都点出来。'
-  }, function (root) {
-    var s = startGame(root, 'repeat');
-    var total = 6, idx = 0, correct = 0, first = -1, locked = false, cards = [], twin = '';
-
-    var hudQ = addChip(s.hud, '第几题', '1 / ' + total);
-    var hudScore = addChip(s.hud, '找到', '0');
-
-    function paint() {
-      first = -1;
-      locked = false;
-      hudQ.set(Math.min(idx + 1, total) + ' / ' + total);
-
-      var pool = shuffle(POOL);
-      twin = pool[0];
-      cards = shuffle([twin, twin].concat(pool.slice(1, 9)));   // 10 张，恰好一对
-
-      s.stage.innerHTML =
-        '<p class="ask-line">哪两个 <b>完全一样</b>？</p>' +
-        '<div class="cell-grid" id="repGrid" style="grid-template-columns:repeat(5,1fr)">' +
-          cards.map(function (e, i) {
-            return '<button class="cell" type="button" data-i="' + i + '">' + e + '</button>';
-          }).join('') +
-        '</div>' +
-        '<p class="stage-note">先点一个，再点另一个。点错了会重新开始这一题。</p>';
-
-      s.stage.querySelectorAll('#repGrid .cell').forEach(function (b) {
-        b.addEventListener('click', function () { tap(parseInt(b.getAttribute('data-i'), 10), b); });
-      });
-    }
-
-    function tap(i, btn) {
-      if (locked || btn.classList.contains('ok') || btn.classList.contains('sel')) return;
-      if (first === -1) {
-        first = i;
-        btn.classList.add('sel');
-        return;
-      }
-      var prev = s.stage.querySelectorAll('#repGrid .cell')[first];
-      if (cards[i] === cards[first]) {
-        btn.classList.add('ok');
-        prev.classList.remove('sel');
-        prev.classList.add('ok');
-        correct++;
-        hudScore.set(correct);
-        LJ.fx.right();
-        locked = true;
-        setTimeout(function () {
-          idx++;
-          if (idx >= total) finish(); else paint();
-        }, 700);
-      } else {
-        btn.classList.add('bad');
-        prev.classList.remove('sel');
-        LJ.shakeNode(btn);
-        LJ.fx.wrong();
-        first = -1;
-        setTimeout(function () { btn.classList.remove('bad'); }, 460);
-      }
-    }
-
-    function finish() {
-      var stars = correct >= 6 ? 3 : (correct >= 4 ? 2 : 1);
-      recordBest('repeat', correct);
-      showResult({
-        stars: stars,
-        title: correct >= 6 ? '眼力很稳' : '找完啦',
-        sub: '找重复时，先记住第一个，再一个一个和它比。',
-        stats: [
-          { k: '找到', v: correct + ' / ' + total },
-          { k: '本机最佳', v: (getBest('repeat') || 0) + ' 分' }
         ],
         cat: 'observe'
       });
@@ -3262,8 +3320,8 @@ window.LJ = window.LJ || {};
   var POOL = ['🍎', '🚗', '⭐', '🌸', '🐟', '🎈', '🍄', '🦋', '🐸', '🍪', '🐘', '🚲'];
 
   LJ.register({
-    id: 'memory', cat: 'observe', name: '记住刚才', icon: '🧠',
-    desc: '看一眼，记住出现过什么', tag: '观察力', time: '2 分钟', bestMode: 'min', bestUnit: ' 次错',
+    id: 'memory', cat: 'memory', name: '记住刚才', icon: '🧠',
+    desc: '看一眼，记住出现过什么', tag: '记忆力', time: '2 分钟', bestMode: 'min', bestUnit: ' 次错',
     how: '先看四个图案，记住它们。图案藏起来后，从下面的格子里把这四个挑出来。'
   }, function (root) {
     var s = startGame(root, 'memory');
@@ -3342,12 +3400,113 @@ window.LJ = window.LJ || {};
           { k: '点错', v: errors + ' 次' },
           { k: '本机最佳', v: (getBest('memory') == null ? errors : getBest('memory')) + ' 次错' }
         ],
-        cat: 'observe'
+        cat: 'memory'
       });
     }
 
     paint();
     return function () { clearTimeout(showTimer); };
+  });
+})(window.LJ);
+
+
+/* 翻牌配对：记住位置，把一样的配成一对 */
+(function (LJ) {
+  'use strict';
+  var shuffle = LJ.shuffle;
+  var startGame = LJ.startGame, addChip = LJ.addChip, showResult = LJ.showResult;
+  var recordBest = LJ.recordBest, getBest = LJ.getBest;
+
+  var POOL = ['🍎', '🐟', '⭐', '🌸', '🚗', '🎈', '🍄', '🦋'];
+
+  LJ.register({
+    id: 'pair', cat: 'memory', name: '翻牌配对', icon: '🃏',
+    desc: '记住位置，把一样的配成一对', tag: '记忆力', time: '3 分钟', bestMode: 'min', bestUnit: ' 步',
+    how: '八张牌，每样东西各两张。一次翻两张，一样的就配成一对。步数越少越厉害。'
+  }, function (root) {
+    var s = startGame(root, 'pair');
+    var picks = shuffle(POOL).slice(0, 4);
+    var deck = shuffle(picks.concat(picks)).map(function (e, i) {
+      return { e: e, id: i, open: false, done: false };
+    });
+
+    var steps = 0, matched = 0, first = null, locked = false;
+
+    var hudStep = addChip(s.hud, '步数', '0');
+    var hudPair = addChip(s.hud, '配对', '0 / 4');
+
+    s.stage.innerHTML =
+      '<p class="ask-line">把一样的配成一对</p>' +
+      '<div class="cell-grid flip-grid" id="flipGrid">' +
+        deck.map(function (c) {
+          return '<button class="cell flip-card" type="button" data-i="' + c.id + '"><span>?</span></button>';
+        }).join('') +
+      '</div>' +
+      '<p class="stage-note">记住翻到过的图案在哪个位置。</p>';
+
+    var nodes = s.stage.querySelectorAll('#flipGrid .cell');
+
+    nodes.forEach(function (b) {
+      b.addEventListener('click', function () { flip(parseInt(b.getAttribute('data-i'), 10), b); });
+    });
+
+    function flip(i, btn) {
+      var c = deck[i];
+      if (locked || c.done || c.open) return;
+      c.open = true;
+      btn.classList.add('open');
+      btn.firstElementChild.textContent = c.e;
+
+      if (first === null) { first = { i: i, btn: btn }; return; }
+
+      steps++;
+      hudStep.set(steps);
+      var a = deck[first.i];
+      if (a.e === c.e) {
+        c.done = true;
+        a.done = true;
+        btn.classList.add('ok');
+        first.btn.classList.add('ok');
+        matched++;
+        hudPair.set(matched + ' / 4');
+        LJ.fx.right();
+        first = null;
+        if (matched === 4) setTimeout(finish, 620);
+      } else {
+        locked = true;
+        btn.classList.add('bad');
+        first.btn.classList.add('bad');
+        LJ.fx.wrong();
+        var prev = first;
+        setTimeout(function () {
+          [prev, { i: i, btn: btn }].forEach(function (x) {
+            var d = deck[x.i];
+            d.open = false;
+            x.btn.classList.remove('open', 'bad');
+            x.btn.firstElementChild.textContent = '?';
+          });
+          locked = false;
+          first = null;
+        }, 720);
+      }
+    }
+
+    function finish() {
+      var stars = steps <= 6 ? 3 : (steps <= 9 ? 2 : 1);
+      recordBest('pair', steps);
+      showResult({
+        stars: stars,
+        title: steps <= 6 ? '记性和眼力都很好' : '全部配好啦',
+        sub: '用了 ' + steps + ' 步。步数越少，说明记得越牢。',
+        stats: [
+          { k: '步数', v: steps + ' 步' },
+          { k: '本机最佳', v: (getBest('pair') || steps) + ' 步' }
+        ],
+        cat: 'memory'
+      });
+    }
+
+    return function () {};
   });
 })(window.LJ);
 
@@ -3362,8 +3521,8 @@ window.LJ = window.LJ || {};
   var POOL = ['🍎', '🍓', '🍌', '🍇', '🍉', '🍊', '🚗', '🚌', '⭐', '🌸', '🐟', '🎈'];
 
   LJ.register({
-    id: 'missing', cat: 'observe', name: '少了哪个', icon: '❓',
-    desc: '一排东西里，哪一个不见了', tag: '观察力', time: '2 分钟', bestMode: 'max', bestUnit: ' 分',
+    id: 'missing', cat: 'memory', name: '少了哪个', icon: '❓',
+    desc: '一排东西里，哪一个不见了', tag: '记忆力', time: '2 分钟', bestMode: 'max', bestUnit: ' 分',
     how: '先看这一排东西，记住它们。等一下其中一个会不见，告诉我少了哪个。'
   }, function (root) {
     var s = startGame(root, 'missing');
@@ -3447,7 +3606,7 @@ window.LJ = window.LJ || {};
           { k: '答对', v: correct + ' / ' + total },
           { k: '本机最佳', v: (getBest('missing') || 0) + ' 分' }
         ],
-        cat: 'observe'
+        cat: 'memory'
       });
     }
 
@@ -3457,104 +3616,1158 @@ window.LJ = window.LJ || {};
 })(window.LJ);
 
 
-/* 翻牌配对：记住位置，把一样的配成一对 */
+/* 找重复：一堆里恰好有两个一模一样 */
 (function (LJ) {
   'use strict';
   var shuffle = LJ.shuffle;
   var startGame = LJ.startGame, addChip = LJ.addChip, showResult = LJ.showResult;
   var recordBest = LJ.recordBest, getBest = LJ.getBest;
 
-  var POOL = ['🍎', '🐟', '⭐', '🌸', '🚗', '🎈', '🍄', '🦋'];
+  var POOL = ['🍎', '🍓', '🍌', '🍇', '🍉', '🚗', '🚌', '⭐', '🌸', '🐟', '🎈', '🍄', '🦋', '🐸'];
 
   LJ.register({
-    id: 'pair', cat: 'observe', name: '翻牌配对', icon: '🃏',
-    desc: '记住位置，把一样的配成一对', tag: '观察力', time: '3 分钟', bestMode: 'min', bestUnit: ' 步',
-    how: '八张牌，每样东西各两张。一次翻两张，一样的就配成一对。步数越少越厉害。'
+    id: 'repeat', cat: 'memory', name: '找重复', icon: '👀',
+    desc: '找出长得完全一样的那两个', tag: '记忆力', time: '2 分钟', bestMode: 'max', bestUnit: ' 分',
+    how: '格子里每样东西都只出现一次，只有一种出现了两次。把这两个都点出来。'
   }, function (root) {
-    var s = startGame(root, 'pair');
-    var picks = shuffle(POOL).slice(0, 4);
-    var deck = shuffle(picks.concat(picks)).map(function (e, i) {
-      return { e: e, id: i, open: false, done: false };
-    });
+    var s = startGame(root, 'repeat');
+    var total = 6, idx = 0, correct = 0, first = -1, locked = false, cards = [], twin = '';
 
-    var steps = 0, matched = 0, first = null, locked = false;
+    var hudQ = addChip(s.hud, '第几题', '1 / ' + total);
+    var hudScore = addChip(s.hud, '找到', '0');
 
-    var hudStep = addChip(s.hud, '步数', '0');
-    var hudPair = addChip(s.hud, '配对', '0 / 4');
+    function paint() {
+      first = -1;
+      locked = false;
+      hudQ.set(Math.min(idx + 1, total) + ' / ' + total);
 
-    s.stage.innerHTML =
-      '<p class="ask-line">把一样的配成一对</p>' +
-      '<div class="cell-grid flip-grid" id="flipGrid">' +
-        deck.map(function (c) {
-          return '<button class="cell flip-card" type="button" data-i="' + c.id + '"><span>?</span></button>';
-        }).join('') +
-      '</div>' +
-      '<p class="stage-note">记住翻到过的图案在哪个位置。</p>';
+      var pool = shuffle(POOL);
+      twin = pool[0];
+      cards = shuffle([twin, twin].concat(pool.slice(1, 9)));   // 10 张，恰好一对
 
-    var nodes = s.stage.querySelectorAll('#flipGrid .cell');
+      s.stage.innerHTML =
+        '<p class="ask-line">哪两个 <b>完全一样</b>？</p>' +
+        '<div class="cell-grid" id="repGrid" style="grid-template-columns:repeat(5,1fr)">' +
+          cards.map(function (e, i) {
+            return '<button class="cell" type="button" data-i="' + i + '">' + e + '</button>';
+          }).join('') +
+        '</div>' +
+        '<p class="stage-note">先点一个，再点另一个。点错了会重新开始这一题。</p>';
 
-    nodes.forEach(function (b) {
-      b.addEventListener('click', function () { flip(parseInt(b.getAttribute('data-i'), 10), b); });
-    });
+      s.stage.querySelectorAll('#repGrid .cell').forEach(function (b) {
+        b.addEventListener('click', function () { tap(parseInt(b.getAttribute('data-i'), 10), b); });
+      });
+    }
 
-    function flip(i, btn) {
-      var c = deck[i];
-      if (locked || c.done || c.open) return;
-      c.open = true;
-      btn.classList.add('open');
-      btn.firstElementChild.textContent = c.e;
-
-      if (first === null) { first = { i: i, btn: btn }; return; }
-
-      steps++;
-      hudStep.set(steps);
-      var a = deck[first.i];
-      if (a.e === c.e) {
-        c.done = true;
-        a.done = true;
+    function tap(i, btn) {
+      if (locked || btn.classList.contains('ok') || btn.classList.contains('sel')) return;
+      if (first === -1) {
+        first = i;
+        btn.classList.add('sel');
+        return;
+      }
+      var prev = s.stage.querySelectorAll('#repGrid .cell')[first];
+      if (cards[i] === cards[first]) {
         btn.classList.add('ok');
-        first.btn.classList.add('ok');
-        matched++;
-        hudPair.set(matched + ' / 4');
+        prev.classList.remove('sel');
+        prev.classList.add('ok');
+        correct++;
+        hudScore.set(correct);
         LJ.fx.right();
-        first = null;
-        if (matched === 4) setTimeout(finish, 620);
-      } else {
         locked = true;
-        btn.classList.add('bad');
-        first.btn.classList.add('bad');
-        LJ.fx.wrong();
-        var prev = first;
         setTimeout(function () {
-          [prev, { i: i, btn: btn }].forEach(function (x) {
-            var d = deck[x.i];
-            d.open = false;
-            x.btn.classList.remove('open', 'bad');
-            x.btn.firstElementChild.textContent = '?';
-          });
-          locked = false;
-          first = null;
-        }, 720);
+          idx++;
+          if (idx >= total) finish(); else paint();
+        }, 700);
+      } else {
+        btn.classList.add('bad');
+        prev.classList.remove('sel');
+        LJ.shakeNode(btn);
+        LJ.fx.wrong();
+        first = -1;
+        setTimeout(function () { btn.classList.remove('bad'); }, 460);
       }
     }
 
     function finish() {
-      var stars = steps <= 6 ? 3 : (steps <= 9 ? 2 : 1);
-      recordBest('pair', steps);
+      var stars = correct >= 6 ? 3 : (correct >= 4 ? 2 : 1);
+      recordBest('repeat', correct);
       showResult({
         stars: stars,
-        title: steps <= 6 ? '记性和眼力都很好' : '全部配好啦',
-        sub: '用了 ' + steps + ' 步。步数越少，说明记得越牢。',
+        title: correct >= 6 ? '眼力很稳' : '找完啦',
+        sub: '找重复时，先记住第一个，再一个一个和它比。',
         stats: [
-          { k: '步数', v: steps + ' 步' },
-          { k: '本机最佳', v: (getBest('pair') || steps) + ' 步' }
+          { k: '找到', v: correct + ' / ' + total },
+          { k: '本机最佳', v: (getBest('repeat') || 0) + ' 分' }
         ],
-        cat: 'observe'
+        cat: 'memory'
       });
     }
 
+    paint();
     return function () {};
   });
+})(window.LJ);
+
+
+/* 记顺序：看亮起的顺序，跟着点一遍 */
+(function (LJ) {
+  'use strict';
+  var el = LJ.el;
+  var startGame = LJ.startGame, addChip = LJ.addChip, showResult = LJ.showResult;
+  var recordBest = LJ.recordBest, getBest = LJ.getBest;
+
+  var TONE = [
+    { c: '#2D7FF9', s: '#E8F1FF' },
+    { c: '#22B573', s: '#E6F9EF' },
+    { c: '#FF7A45', s: '#FFEDE4' },
+    { c: '#7C5CFF', s: '#EFEAFF' }
+  ];
+  var LEN = [3, 4, 5];
+
+  LJ.register({
+    id: 'seq', cat: 'memory', name: '记顺序', icon: '🎼',
+    desc: '看亮起的顺序，跟着点一遍', tag: '记忆力', time: '2 分钟', bestMode: 'max', bestUnit: ' 分',
+    how: '四个格子会一个接一个亮起来，记住亮的顺序。全部亮完，再按同样的顺序点一遍。'
+  }, function (root) {
+    var s = startGame(root, 'seq');
+    var round = 0, score = 0, seq = [], input = [], locked = true, timers = [];
+
+    var hudR = addChip(s.hud, '第几轮', '1 / ' + LEN.length);
+    var hudS = addChip(s.hud, '得分', '0');
+
+    function later(fn, ms) { var t = setTimeout(fn, ms); timers.push(t); return t; }
+
+    function paint() {
+      locked = true; input = []; seq = [];
+      hudR.set((round + 1) + ' / ' + LEN.length);
+      var n = LEN[round];
+      for (var i = 0; i < n; i++) seq.push(Math.floor(Math.random() * 4));
+
+      s.stage.innerHTML =
+        '<p class="ask-line" id="seqAsk">看好顺序，马上轮到你</p>' +
+        '<div class="media-box"><div class="seq-grid" id="seqGrid"></div></div>' +
+        '<p class="stage-note" id="seqNote">这一轮一共 ' + n + ' 下。</p>';
+
+      var g = document.getElementById('seqGrid');
+      TONE.forEach(function (t, i) {
+        var b = el('button', 'seq-cell');
+        b.type = 'button';
+        b.setAttribute('data-i', i);
+        b.style.setProperty('--c', t.c);
+        b.style.setProperty('--so', t.s);
+        b.innerHTML = '<span>' + (i + 1) + '</span>';
+        b.addEventListener('click', function () { tap(i, b); });
+        g.appendChild(b);
+      });
+
+      seq.forEach(function (v, k) { later(function () { lit(v); }, 620 * k + 450); });
+      later(function () {
+        locked = false;
+        var a = document.getElementById('seqAsk');
+        if (a) a.textContent = '轮到你啦，按顺序点 ' + seq.length + ' 下';
+      }, 620 * seq.length + 700);
+    }
+
+    function lit(i) {
+      var b = s.stage.querySelector('.seq-cell[data-i="' + i + '"]');
+      if (!b) return;
+      b.classList.add('lit');
+      setTimeout(function () { b.classList.remove('lit'); }, 400);
+    }
+
+    function tap(i, b) {
+      if (locked) return;
+      lit(i);
+      if (i === seq[input.length]) {
+        input.push(i); score++; hudS.set(score);
+        b.classList.add('hit');
+        setTimeout(function () { b.classList.remove('hit'); }, 320);
+        if (input.length === seq.length) {
+          locked = true; LJ.fx.right();
+          later(function () { round++; if (round >= LEN.length) finish(); else paint(); }, 780);
+        }
+      } else {
+        locked = true; b.classList.add('bad'); LJ.shakeNode(b); LJ.fx.wrong();
+        later(function () { round++; if (round >= LEN.length) finish(); else paint(); }, 900);
+      }
+    }
+
+    function finish() {
+      var stars = score >= 10 ? 3 : (score >= 7 ? 2 : 1);
+      recordBest('seq', score);
+      showResult({
+        stars: stars,
+        title: score >= 10 ? '顺序全记住了' : '记完啦',
+        sub: '可以边看边在心里数「一、二、三」，或者给每个格子起个名字。',
+        stats: [
+          { k: '得分', v: score + ' / 12' },
+          { k: '本机最佳', v: (getBest('seq') || 0) + ' 分' }
+        ],
+        cat: 'memory'
+      });
+    }
+
+    paint();
+    return function () { timers.forEach(clearTimeout); };
+  });
+})(window.LJ);
+
+
+/* 变了哪里：九个图案里，有一个被换掉了 */
+(function (LJ) {
+  'use strict';
+  var startGame = LJ.startGame, addChip = LJ.addChip, showResult = LJ.showResult;
+  var recordBest = LJ.recordBest, getBest = LJ.getBest, shuffle = LJ.shuffle;
+
+  var POOL = ['🍎', '🚗', '⭐', '🌸', '🐟', '🎈', '🍄', '🦋', '🐸', '🍪', '🐘', '🚲', '🌵', '🍇', '🐤'];
+  var ROUNDS = 4;
+
+  LJ.register({
+    id: 'whatchanged', cat: 'memory', name: '变了哪里', icon: '🔁',
+    desc: '九个图案里，哪一个被悄悄换掉了', tag: '记忆力', time: '2 分钟', bestMode: 'min', bestUnit: ' 次错',
+    how: '先看九个图案，记住它们的位置。图案被盖住一下再打开，会有一个被换掉——点出变了的那一个。'
+  }, function (root) {
+    var s = startGame(root, 'whatchanged');
+    var round = 0, errors = 0, locked = true, timers = [], changed = -1, items = [];
+
+    var hudR = addChip(s.hud, '第几轮', '1 / ' + ROUNDS);
+    var hudE = addChip(s.hud, '次错', '0');
+
+    function later(fn, ms) { var t = setTimeout(fn, ms); timers.push(t); return t; }
+
+    function paint() {
+      locked = true;
+      hudR.set((round + 1) + ' / ' + ROUNDS);
+      items = shuffle(POOL).slice(0, 9);
+      var spare = shuffle(POOL).filter(function (e) { return items.indexOf(e) < 0; })[0];
+      changed = Math.floor(Math.random() * 9);
+
+      var cells = items.map(function (e, i) {
+        return '<button class="cell mem-cell" type="button" data-i="' + i + '"><span>' + e + '</span></button>';
+      }).join('');
+
+      s.stage.innerHTML =
+        '<p class="ask-line" id="wcAsk">记住这九个，位置也要记</p>' +
+        '<div class="media-box mem-box"><div class="cell-grid mem-3" id="wcGrid">' + cells + '</div>' +
+          '<div class="mem-mask" id="wcMask"><span>盖住一下…</span></div></div>' +
+        '<p class="stage-note" id="wcNote">等一下会换掉其中一个。</p>';
+
+      document.getElementById('wcGrid').addEventListener('click', function (e) {
+        var b = e.target.closest('.cell');
+        if (b) pick(parseInt(b.getAttribute('data-i'), 10), b);
+      });
+
+      later(function () {
+        var mask = document.getElementById('wcMask');
+        if (mask) mask.classList.add('on');
+        later(function () {
+          var cell = s.stage.querySelector('.mem-cell[data-i="' + changed + '"] span');
+          if (cell) cell.textContent = spare;
+          items[changed] = spare;
+          var m = document.getElementById('wcMask');
+          if (m) m.classList.remove('on');
+          locked = false;
+          var a = document.getElementById('wcAsk');
+          if (a) a.textContent = '哪个被换掉了？点它';
+          var n = document.getElementById('wcNote');
+          if (n) n.textContent = '只看图案本身，位置没有变。';
+        }, 620);
+      }, 2500);
+    }
+
+    function pick(i, btn) {
+      if (locked) return;
+      locked = true;
+      if (i === changed) {
+        btn.classList.add('ok'); LJ.fx.right();
+      } else {
+        errors++; hudE.set(errors);
+        btn.classList.add('bad'); LJ.shakeNode(btn); LJ.fx.wrong();
+        var right = s.stage.querySelector('.mem-cell[data-i="' + changed + '"]');
+        if (right) right.classList.add('ok');
+      }
+      later(function () { round++; if (round >= ROUNDS) finish(); else paint(); }, 900);
+    }
+
+    function finish() {
+      var stars = errors === 0 ? 3 : (errors <= 2 ? 2 : 1);
+      recordBest('whatchanged', errors);
+      var best = getBest('whatchanged');
+      showResult({
+        stars: stars,
+        title: errors === 0 ? '一处都没漏' : '看完了',
+        sub: '记位置的时候，可以按「上排、中排、下排」一组一组记。',
+        stats: [
+          { k: '次错', v: errors + ' 次' },
+          { k: '本机最佳', v: best == null ? errors + ' 次' : best + ' 次' }
+        ],
+        cat: 'memory'
+      });
+    }
+
+    paint();
+    return function () { timers.forEach(clearTimeout); };
+  });
+})(window.LJ);
+
+
+/* 记数字：看一眼数字，从选项里挑出刚才那串 */
+(function (LJ) {
+  'use strict';
+  var startGame = LJ.startGame, addChip = LJ.addChip, showResult = LJ.showResult;
+  var recordBest = LJ.recordBest, getBest = LJ.getBest, shuffle = LJ.shuffle;
+
+  var LEN = [3, 3, 4, 4, 5];
+
+  LJ.register({
+    id: 'digits', cat: 'memory', name: '记数字', icon: '🔢',
+    desc: '看一眼数字，选出刚才那一串', tag: '记忆力', time: '2 分钟', bestMode: 'max', bestUnit: ' 分',
+    how: '屏幕上会闪出一串数字，看清楚。数字藏起来后，从下面四个里选出刚才那一串。'
+  }, function (root) {
+    var s = startGame(root, 'digits');
+    var round = 0, score = 0, locked = true, timers = [], answer = '';
+
+    var hudR = addChip(s.hud, '第几题', '1 / ' + LEN.length);
+    var hudS = addChip(s.hud, '答对', '0');
+
+    function later(fn, ms) { var t = setTimeout(fn, ms); timers.push(t); return t; }
+
+    function makeNum(n) {
+      var d = '';
+      for (var i = 0; i < n; i++) d += Math.floor(Math.random() * 10);
+      return d;
+    }
+
+    function jumble(str) {
+      var arr = str.split(''), out = arr.slice();
+      var guard = 0;
+      while (out.join('') === str && guard++ < 40) out = shuffle(arr);
+      if (out.join('') === str) out = ((parseInt(str, 10) + 1) + '').slice(0, str.length);
+      return out.join('');
+    }
+
+    function paint() {
+      locked = true;
+      hudR.set((round + 1) + ' / ' + LEN.length);
+      var n = LEN[round];
+      answer = makeNum(n);
+
+      var opts = [answer];
+      var guard = 0;
+      while (opts.length < 4 && guard++ < 90) {
+        var d = Math.random() < 0.6 ? jumble(answer) : makeNum(n);
+        if (opts.indexOf(d) < 0) opts.push(d);
+      }
+      opts = shuffle(opts);
+
+      s.stage.innerHTML =
+        '<p class="ask-line">看仔细，这串数字是什么</p>' +
+        '<div class="media-box"><div class="digit-show" id="digitShow">' + answer + '</div></div>' +
+        '<div class="option-grid hide-until" id="digitOpts">' +
+          opts.map(function (d) {
+            return '<button class="option-btn" type="button" data-v="' + d + '"><span>' + d + '</span></button>';
+          }).join('') +
+        '</div>' +
+        '<p class="stage-note" id="digitNote">嘴里念一遍，比光看记得牢。</p>';
+
+      document.getElementById('digitOpts').addEventListener('click', function (e) {
+        var b = e.target.closest('.option-btn');
+        if (b) pick(b.getAttribute('data-v'), b);
+      });
+
+      later(function () {
+        var d = document.getElementById('digitShow');
+        if (d) { d.classList.add('hide'); d.textContent = '· · ·'; }
+        var note = document.getElementById('digitNote');
+        if (note) note.textContent = '刚才那一串是哪个？';
+        var opts = document.getElementById('digitOpts');
+        if (opts) opts.classList.remove('hide-until');
+        locked = false;
+      }, 2100);
+    }
+
+    function pick(v, btn) {
+      if (locked) return;
+      locked = true;
+      if (v === answer) {
+        score++; hudS.set(score);
+        btn.classList.add('ok'); LJ.fx.right();
+      } else {
+        btn.classList.add('bad'); LJ.shakeNode(btn); LJ.fx.wrong();
+        Array.prototype.forEach.call(s.stage.querySelectorAll('#digitOpts .option-btn'), function (b) {
+          if (b.getAttribute('data-v') === answer) b.classList.add('ok');
+        });
+      }
+      var d = document.getElementById('digitShow');
+      if (d) { d.classList.remove('hide'); d.textContent = answer; }
+      later(function () { round++; if (round >= LEN.length) finish(); else paint(); }, 1000);
+    }
+
+    function finish() {
+      var stars = score >= 5 ? 3 : (score >= 3 ? 2 : 1);
+      recordBest('digits', score);
+      showResult({
+        stars: stars,
+        title: score >= 5 ? '数字全记住了' : '答完了',
+        sub: '一串数字可以两两分组念：「38 · 05」比一个个念好记。',
+        stats: [
+          { k: '答对', v: score + ' / ' + LEN.length },
+          { k: '本机最佳', v: (getBest('digits') || 0) + ' 分' }
+        ],
+        cat: 'memory'
+      });
+    }
+
+    paint();
+    return function () { timers.forEach(clearTimeout); };
+  });
+})(window.LJ);
+
+
+/* 记位置：刚才亮过哪几格 */
+(function (LJ) {
+  'use strict';
+  var startGame = LJ.startGame, addChip = LJ.addChip, showResult = LJ.showResult;
+  var recordBest = LJ.recordBest, getBest = LJ.getBest, shuffle = LJ.shuffle;
+
+  var ROUNDS = [3, 4, 5];
+
+  LJ.register({
+    id: 'wherewas', cat: 'memory', name: '记位置', icon: '📍',
+    desc: '记住亮过的格子，再点出来', tag: '记忆力', time: '2 分钟', bestMode: 'max', bestUnit: ' 分',
+    how: '十六个格子里会亮起几个，记住亮在哪。格子盖住以后，把刚才亮过的位置点出来。'
+  }, function (root) {
+    var s = startGame(root, 'wherewas');
+    var round = 0, score = 0, picked = [], lights = [], locked = true, timers = [];
+
+    var hudR = addChip(s.hud, '第几轮', '1 / ' + ROUNDS.length);
+    var hudS = addChip(s.hud, '得分', '0');
+
+    function later(fn, ms) { var t = setTimeout(fn, ms); timers.push(t); return t; }
+
+    function paint() {
+      locked = true; picked = [];
+      hudR.set((round + 1) + ' / ' + ROUNDS.length);
+      var n = ROUNDS[round];
+      lights = shuffle([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]).slice(0, n);
+
+      var cells = '';
+      for (var i = 0; i < 16; i++) {
+        cells += '<button class="cell mem-cell" type="button" data-i="' + i + '"><span></span></button>';
+      }
+
+      s.stage.innerHTML =
+        '<p class="ask-line" id="wwAsk">看清亮起来的格子</p>' +
+        '<div class="media-box mem-box"><div class="cell-grid mem-4" id="wwGrid">' + cells + '</div>' +
+          '<div class="mem-mask" id="wwMask"><span>盖住了，点刚才亮过的</span></div></div>' +
+        '<p class="stage-note" id="wwNote">一共 ' + n + ' 格，可以先记「左边两个、中间一个」。</p>';
+
+      var g = document.getElementById('wwGrid');
+      lights.forEach(function (i) {
+        var c = g.querySelector('.mem-cell[data-i="' + i + '"]');
+        if (c) c.classList.add('lit');
+      });
+      g.addEventListener('click', function (e) {
+        var b = e.target.closest('.cell');
+        if (b) tap(parseInt(b.getAttribute('data-i'), 10), b);
+      });
+
+      later(function () {
+        var m = document.getElementById('wwMask');
+        if (m) m.classList.add('on');
+        var a = document.getElementById('wwAsk');
+        if (a) a.textContent = '点出刚才亮过的 ' + n + ' 格';
+        locked = false;
+      }, 1600);
+    }
+
+    function tap(i, btn) {
+      if (locked) return;
+      if (picked.indexOf(i) >= 0) return;
+      picked.push(i);
+      if (lights.indexOf(i) >= 0) {
+        btn.classList.add('ok');
+        score++; hudS.set(score); LJ.fx.right();
+      } else {
+        btn.classList.add('bad'); LJ.shakeNode(btn); LJ.fx.wrong();
+      }
+      var need = lights.length;
+      if (picked.length >= need) {
+        locked = true;
+        lights.forEach(function (k) {
+          var c = s.stage.querySelector('.mem-cell[data-i="' + k + '"]');
+          if (c) c.classList.add('ok');
+        });
+        later(function () { round++; if (round >= ROUNDS.length) finish(); else paint(); }, 1000);
+      } else {
+        // 点错了也继续点，直到点满 n 个
+        var left = need - picked.length;
+        var note = document.getElementById('wwNote');
+        if (note) note.textContent = '还剩 ' + left + ' 个，慢慢来。';
+      }
+    }
+
+    function finish() {
+      var stars = score >= 10 ? 3 : (score >= 6 ? 2 : 1);
+      recordBest('wherewas', score);
+      showResult({
+        stars: stars,
+        title: score >= 10 ? '位置记得真准' : '做完了',
+        sub: '把格子想成一张小地图，比一个个单记容易。',
+        stats: [
+          { k: '得分', v: score + ' / 12' },
+          { k: '本机最佳', v: (getBest('wherewas') || 0) + ' 分' }
+        ],
+        cat: 'memory'
+      });
+    }
+
+    paint();
+    return function () { timers.forEach(clearTimeout); };
+  });
+})(window.LJ);
+
+
+/* 顺序点：1 到 9，按顺序快点完 */
+(function (LJ) {
+  'use strict';
+  var el = LJ.el;
+  var startGame = LJ.startGame, addChip = LJ.addChip, showResult = LJ.showResult;
+  var recordBest = LJ.recordBest, getBest = LJ.getBest, shuffle = LJ.shuffle;
+
+  var TABLES = 3, SIDE = 3;
+
+  LJ.register({
+    id: 'schulte', cat: 'attention', name: '顺序点', icon: '🔢',
+    desc: '1 到 9 按顺序点，越快越好', tag: '注意力', time: '2 分钟', bestMode: 'min', bestUnit: ' 秒',
+    how: '九个数字乱着放，从 1 开始按顺序点到 9，一共三张。眼睛先扫一遍，比一个个找快。'
+  }, function (root) {
+    var s = startGame(root, 'schulte');
+    var table = 0, next = 1, startAt = 0, elapsed = 0, timer = 0, locked = false;
+
+    var hudT = addChip(s.hud, '第几张', '1 / ' + TABLES);
+    var hudC = addChip(s.hud, '用时', '0.0 秒');
+
+    function paint() {
+      next = 1; locked = false;
+      hudT.set((table + 1) + ' / ' + TABLES);
+      var nums = shuffle([1, 2, 3, 4, 5, 6, 7, 8, 9]);
+      var cells = nums.map(function (n) {
+        return '<button class="cell sch-cell" type="button" data-n="' + n + '"><span>' + n + '</span></button>';
+      }).join('');
+
+      s.stage.innerHTML =
+        '<p class="ask-line" id="schAsk">从 1 开始，按顺序点到 9</p>' +
+        '<div class="media-box"><div class="cell-grid sch-grid" id="schGrid">' + cells + '</div></div>' +
+        '<p class="stage-note" id="schNote">现在该点 1。</p>';
+
+      document.getElementById('schGrid').addEventListener('click', function (e) {
+        var b = e.target.closest('.cell');
+        if (b) tap(parseInt(b.getAttribute('data-n'), 10), b);
+      });
+
+      if (!startAt) {
+        startAt = Date.now();
+        timer = setInterval(function () {
+          elapsed = (Date.now() - startAt) / 1000;
+          hudC.set(elapsed.toFixed(1) + ' 秒');
+        }, 100);
+      }
+    }
+
+    function tap(n, btn) {
+      if (locked) return;
+      if (n === next) {
+        btn.classList.add('ok');
+        btn.disabled = true;
+        next++;
+        var note = document.getElementById('schNote');
+        if (next <= 9) {
+          if (note) note.textContent = '现在该点 ' + next + '。';
+        } else {
+          locked = true;
+          clearInterval(timer); timer = 0;
+          var total = (Date.now() - startAt) / 1000;
+          elapsed = total;
+          hudC.set(total.toFixed(1) + ' 秒');
+          LJ.fx.right();
+          table++;
+          if (table >= TABLES) {
+            setTimeout(finish, 600);
+          } else {
+            var a = document.getElementById('schAsk');
+            if (a) a.textContent = '这张完成，' + total.toFixed(1) + ' 秒';
+            setTimeout(function () { paint(); }, 800);
+          }
+        }
+      } else {
+        btn.classList.add('bad'); LJ.shakeNode(btn); LJ.fx.wrong();
+        setTimeout(function () { btn.classList.remove('bad'); }, 420);
+        var n2 = document.getElementById('schNote');
+        if (n2) n2.textContent = '现在该点 ' + next + '，别急。';
+      }
+    }
+
+    function finish() {
+      var sec = elapsed;
+      var stars = sec <= 30 ? 3 : (sec <= 55 ? 2 : 1);
+      recordBest('schulte', Math.round(sec * 10) / 10);
+      var best = getBest('schulte');
+      showResult({
+        stars: stars,
+        title: sec <= 30 ? '眼睛好快' : '三张都点完了',
+        sub: '先看中间，再用眼角找四周的数字，比一个个盯快得多。',
+        stats: [
+          { k: '总用时', v: sec.toFixed(1) + ' 秒' },
+          { k: '本机最佳', v: best == null ? sec.toFixed(1) + ' 秒' : best.toFixed(1) + ' 秒' }
+        ],
+        cat: 'attention'
+      });
+    }
+
+    paint();
+    return function () { if (timer) clearInterval(timer); };
+  });
+})(window.LJ);
+
+
+/* 该不该点：看到小动物才点，看到水果忍住 */
+(function (LJ) {
+  'use strict';
+  var startGame = LJ.startGame, addChip = LJ.addChip, showResult = LJ.showResult;
+  var recordBest = LJ.recordBest, getBest = LJ.getBest, pick = LJ.pick;
+
+  var TRIALS = 20, WINDOW = 1000;
+  var ANIMALS = ['🐶', '🐱', '🐰', '🐸', '🐘', '🦋', '🐟', '🐤', '🐢', '🐝'];
+  var OTHERS = ['🍎', '🍌', '🍇', '🍓', '🍊', '🍪', '🎈', '⭐', '🌵', '🚗'];
+
+  LJ.register({
+    id: 'gonogo', cat: 'attention', name: '该不该点', icon: '🐾',
+    desc: '小动物才点，水果要忍住', tag: '注意力', time: '2 分钟', bestMode: 'max', bestUnit: ' 分',
+    how: '看中间出现的东西：是小动物就快点它，是水果或别的东西就不要点，等它自己消失。'
+  }, function (root) {
+    var s = startGame(root, 'gonogo');
+    var trial = 0, score = 0, isTarget = false, locked = true, windowTimer = 0, nextTimer = 0;
+
+    var hudT = addChip(s.hud, '第几个', '1 / ' + TRIALS);
+    var hudS = addChip(s.hud, '答对', '0');
+
+    function paint() {
+      if (trial >= TRIALS) { finish(); return; }
+      hudT.set((trial + 1) + ' / ' + TRIALS);
+      isTarget = Math.random() < 0.5;
+      var emoji = isTarget ? pick(ANIMALS) : pick(OTHERS);
+
+      s.stage.innerHTML =
+        '<p class="ask-line" id="goAsk">是小动物就点它，不是就别点</p>' +
+        '<div class="media-box go-box" id="goBox"><span class="go-face">' + emoji + '</span></div>' +
+        '<p class="stage-note" id="goNote">忍住不乱点，也是本事。</p>';
+
+      var box = document.getElementById('goBox');
+      box.addEventListener('pointerdown', function () { hit(true); });
+
+      locked = false;
+      clearTimeout(windowTimer);
+      windowTimer = setTimeout(function () { hit(false); }, WINDOW);
+    }
+
+    function hit(tapped) {
+      if (locked) return;
+      locked = true;
+      clearTimeout(windowTimer);
+      var box = document.getElementById('goBox');
+      var ok = isTarget ? tapped : !tapped;
+      var note = document.getElementById('goNote');
+      if (ok) {
+        score++; hudS.set(score); LJ.fx.right();
+        if (box) box.classList.add('ok');
+        if (note) note.textContent = isTarget ? '对，这个要快点。' : '忍住没点，很好。';
+      } else {
+        LJ.fx.wrong();
+        if (box) box.classList.add('bad');
+        if (note) note.textContent = isTarget ? '这个是小动物，要点它。' : '这个是水果，不能点哦。';
+      }
+      if (box) box.classList.remove('armed');
+      trial++;
+      nextTimer = setTimeout(paint, 780);
+    }
+
+    function finish() {
+      var stars = score >= 18 ? 3 : (score >= 14 ? 2 : 1);
+      recordBest('gonogo', score);
+      showResult({
+        stars: stars,
+        title: score >= 18 ? '一次都没乱点' : '做完了',
+        sub: '忍住不点，比点得快更难，也更值钱。',
+        stats: [
+          { k: '答对', v: score + ' / ' + TRIALS },
+          { k: '本机最佳', v: (getBest('gonogo') || 0) + ' 分' }
+        ],
+        cat: 'attention'
+      });
+    }
+
+    paint();
+    return function () { clearTimeout(windowTimer); clearTimeout(nextTimer); };
+  });
+})(window.LJ);
+
+
+/* 说什么颜色：字和颜色打架，只看颜色 */
+(function (LJ) {
+  'use strict';
+  var startGame = LJ.startGame, addChip = LJ.addChip, showResult = LJ.showResult;
+  var recordBest = LJ.recordBest, getBest = LJ.getBest, shuffle = LJ.shuffle;
+
+  var COLORS = [
+    { name: '红', c: '#E23D3D', soft: '#FFECEC' },
+    { name: '黄', c: '#F2A21B', soft: '#FFF5DE' },
+    { name: '蓝', c: '#2D7FF9', soft: '#E8F1FF' },
+    { name: '绿', c: '#22B573', soft: '#E6F9EF' }
+  ];
+  var ROUNDS = 6;
+
+  LJ.register({
+    id: 'colorword', cat: 'attention', name: '说什么颜色', icon: '🎨',
+    desc: '字和颜色打架，只回答颜色', tag: '注意力', time: '2 分钟', bestMode: 'max', bestUnit: ' 分',
+    how: '屏幕上会出现一个颜色的字，但字用的可能是别的颜色。不要念字，只说「这个字是什么颜色」。'
+  }, function (root) {
+    var s = startGame(root, 'colorword');
+    var round = 0, score = 0, locked = true, answer = '', timer = 0;
+
+    var hudR = addChip(s.hud, '第几题', '1 / ' + ROUNDS);
+    var hudS = addChip(s.hud, '答对', '0');
+
+    function paint() {
+      locked = true;
+      hudR.set((round + 1) + ' / ' + ROUNDS);
+      var w = Math.floor(Math.random() * COLORS.length);
+      var c = Math.floor(Math.random() * COLORS.length);
+      while (c === w) c = Math.floor(Math.random() * COLORS.length);
+      answer = COLORS[c].name;
+
+      var opts = shuffle(COLORS).map(function (x) {
+        return '<button class="option-btn cw-opt" type="button" data-v="' + x.name + '">' +
+          '<i class="cw-sw" style="background:' + x.c + '"></i></button>';
+      }).join('');
+
+      s.stage.innerHTML =
+        '<p class="ask-line">这个字是<b>什么颜色</b>？不要念字</p>' +
+        '<div class="media-box"><div class="cw-word" style="color:' + COLORS[c].c + '">' + COLORS[w].name + '</div></div>' +
+        '<div class="option-grid" id="cwOpts">' + opts + '</div>' +
+        '<p class="stage-note" id="cwNote">念字会读错，只盯着颜色看。</p>';
+
+      document.getElementById('cwOpts').addEventListener('click', function (e) {
+        var b = e.target.closest('.option-btn');
+        if (b) pick(b.getAttribute('data-v'), b);
+      });
+      locked = false;
+    }
+
+    function pick(v, btn) {
+      if (locked) return;
+      locked = true;
+      var note = document.getElementById('cwNote');
+      if (v === answer) {
+        score++; hudS.set(score);
+        btn.classList.add('ok'); LJ.fx.right();
+        if (note) note.textContent = '对，这就是字的颜色。';
+      } else {
+        btn.classList.add('bad'); LJ.shakeNode(btn); LJ.fx.wrong();
+        if (note) note.textContent = '它的颜色是「' + answer + '」。';
+        Array.prototype.forEach.call(s.stage.querySelectorAll('#cwOpts .option-btn'), function (b) {
+          if (b.getAttribute('data-v') === answer) b.classList.add('ok');
+        });
+      }
+      timer = setTimeout(function () { round++; if (round >= ROUNDS) finish(); else paint(); }, 950);
+    }
+
+    function finish() {
+      var stars = score >= 5 ? 3 : (score >= 3 ? 2 : 1);
+      recordBest('colorword', score);
+      showResult({
+        stars: stars,
+        title: score >= 5 ? '眼睛没被字骗到' : '做完了',
+        sub: '字的颜色和字的意思不一致时，大脑会打架——多练几次就顺了。',
+        stats: [
+          { k: '答对', v: score + ' / ' + ROUNDS },
+          { k: '本机最佳', v: (getBest('colorword') || 0) + ' 分' }
+        ],
+        cat: 'attention'
+      });
+    }
+
+    paint();
+    return function () { clearTimeout(timer); };
+  });
+})(window.LJ);
+
+
+/* 盯住它：球在哪个杯子下面 */
+(function (LJ) {
+  'use strict';
+  var startGame = LJ.startGame, addChip = LJ.addChip, showResult = LJ.showResult;
+  var recordBest = LJ.recordBest, getBest = LJ.getBest, shuffle = LJ.shuffle;
+
+  var ROUNDS = 3, SWAPS = 3;
+
+  LJ.register({
+    id: 'watch', cat: 'attention', name: '盯住它', icon: '🥛',
+    desc: '三个杯子换来换去，盯住球在哪', tag: '注意力', time: '2 分钟', bestMode: 'max', bestUnit: ' 分',
+    how: '球藏在一个杯子下面。杯子会换来换去三次，换完以后点你认为有球的那个。'
+  }, function (root) {
+    var s = startGame(root, 'watch');
+    var round = 0, score = 0, ball = 0, slots = [0, 1, 2], locked = true, timers = [];
+
+    var hudR = addChip(s.hud, '第几轮', '1 / ' + ROUNDS);
+    var hudS = addChip(s.hud, '得分', '0');
+
+    function later(fn, ms) { var t = setTimeout(fn, ms); timers.push(t); return t; }
+
+    function place() {
+      [0, 1, 2].forEach(function (i) {
+        var c = s.stage.querySelector('.cup[data-i="' + i + '"]');
+        if (c) c.style.left = (2 + slots[i] * 33) + '%';
+      });
+    }
+
+    function paint() {
+      locked = true;
+      slots = [0, 1, 2];
+      ball = Math.floor(Math.random() * 3);
+      hudR.set((round + 1) + ' / ' + ROUNDS);
+
+      var cups = [0, 1, 2].map(function (i) {
+        return '<div class="cup" data-i="' + i + '">' +
+          '<span class="cup-ball">⚽</span><span class="cup-body"></span></div>';
+      }).join('');
+
+      s.stage.innerHTML =
+        '<p class="ask-line" id="cupAsk">球在这个杯子下面，看住它</p>' +
+        '<div class="media-box"><div class="cup-track" id="cupTrack">' + cups + '</div></div>' +
+        '<p class="stage-note" id="cupNote">杯子要开始换了…</p>';
+
+      place();
+      var c0 = s.stage.querySelector('.cup[data-i="' + ball + '"]');
+      if (c0) c0.classList.add('show-ball');
+
+      document.getElementById('cupTrack').addEventListener('click', function (e) {
+        var c = e.target.closest('.cup');
+        if (c) pick(parseInt(c.getAttribute('data-i'), 10), c);
+      });
+
+      later(function () {
+        if (c0) c0.classList.remove('show-ball');
+        var a = document.getElementById('cupAsk');
+        if (a) a.textContent = '看好，别眨眼';
+        var n = document.getElementById('cupNote');
+        if (n) n.textContent = '换三次。';
+        var k = 0;
+        function step() {
+          if (k >= SWAPS) {
+            locked = false;
+            var a2 = document.getElementById('cupAsk');
+            if (a2) a2.textContent = '球在哪个杯子里？点它';
+            var n2 = document.getElementById('cupNote');
+            if (n2) n2.textContent = '凭刚才看到的位置选，不要猜。';
+            return;
+          }
+          swapOne();
+          k++;
+          later(step, 820);
+        }
+        later(step, 500);
+      }, 1200);
+    }
+
+    function swapOne() {
+      var pair = shuffle([0, 1, 2]).slice(0, 2);
+      var a = pair[0], b = pair[1];
+      var t = slots[a]; slots[a] = slots[b]; slots[b] = t;
+      place();
+    }
+
+    function pick(i, cup) {
+      if (locked) return;
+      locked = true;
+      var right = s.stage.querySelector('.cup[data-i="' + ball + '"]');
+      if (i === ball) {
+        score++; hudS.set(score);
+        cup.classList.add('ok'); LJ.fx.right();
+      } else {
+        cup.classList.add('bad'); LJ.shakeNode(cup); LJ.fx.wrong();
+        if (right) right.classList.add('ok');
+      }
+      if (right) right.classList.add('show-ball');
+      later(function () { round++; if (round >= ROUNDS) finish(); else paint(); }, 1300);
+    }
+
+    function finish() {
+      var stars = score >= 3 ? 3 : (score >= 2 ? 2 : 1);
+      recordBest('watch', score);
+      showResult({
+        stars: stars,
+        title: score >= 3 ? '一直盯着，真厉害' : '换完了',
+        sub: '眼睛跟着杯子走，不要看别的杯子抢眼。',
+        stats: [
+          { k: '找对', v: score + ' / ' + ROUNDS },
+          { k: '本机最佳', v: (getBest('watch') || 0) + ' 分' }
+        ],
+        cat: 'attention'
+      });
+    }
+
+    paint();
+    return function () { timers.forEach(clearTimeout); };
+  });
+})(window.LJ);
+
+
+/* 亮点在哪：哪一格闪了一下 */
+(function (LJ) {
+  'use strict';
+  var startGame = LJ.startGame, addChip = LJ.addChip, showResult = LJ.showResult;
+  var recordBest = LJ.recordBest, getBest = LJ.getBest;
+
+  var TRIALS = 8, SIDE = 3;
+
+  LJ.register({
+    id: 'blink', cat: 'attention', name: '亮点在哪', icon: '💡',
+    desc: '哪一格闪了一下，点它', tag: '注意力', time: '1–2 分钟', bestMode: 'max', bestUnit: ' 分',
+    how: '九个格子里会有一格突然亮一下，马上就黑。看清楚是哪个，然后点它。'
+  }, function (root) {
+    var s = startGame(root, 'blink');
+    var trial = 0, score = 0, answer = -1, locked = true, timers = [];
+
+    var hudT = addChip(s.hud, '第几个', '1 / ' + TRIALS);
+    var hudS = addChip(s.hud, '答对', '0');
+
+    function later(fn, ms) { var t = setTimeout(fn, ms); timers.push(t); return t; }
+
+    function paint() {
+      if (trial >= TRIALS) { finish(); return; }
+      locked = true;
+      hudT.set((trial + 1) + ' / ' + TRIALS);
+      answer = Math.floor(Math.random() * 9);
+
+      var cells = '';
+      for (var i = 0; i < 9; i++) cells += '<button class="cell bl-cell" type="button" data-i="' + i + '"></button>';
+
+      s.stage.innerHTML =
+        '<p class="ask-line" id="blAsk">盯着格子，别眨眼</p>' +
+        '<div class="media-box"><div class="cell-grid bl-grid" id="blGrid">' + cells + '</div></div>' +
+        '<p class="stage-note" id="blNote">亮一下就没有了。</p>';
+
+      var g = document.getElementById('blGrid');
+      g.addEventListener('click', function (e) {
+        var b = e.target.closest('.cell');
+        if (b) pick(parseInt(b.getAttribute('data-i'), 10), b);
+      });
+
+      later(function () {
+        var c = g.querySelector('.bl-cell[data-i="' + answer + '"]');
+        if (c) c.classList.add('flash');
+        later(function () {
+          if (c) c.classList.remove('flash');
+          locked = false;
+          var a = document.getElementById('blAsk');
+          if (a) a.textContent = '刚才是哪一格亮的？点它';
+        }, 260);
+      }, 700);
+    }
+
+    function pick(i, btn) {
+      if (locked) return;
+      locked = true;
+      var right = s.stage.querySelector('.bl-cell[data-i="' + answer + '"]');
+      if (i === answer) {
+        score++; hudS.set(score);
+        btn.classList.add('ok'); LJ.fx.right();
+      } else {
+        btn.classList.add('bad'); LJ.shakeNode(btn); LJ.fx.wrong();
+        if (right) right.classList.add('ok');
+      }
+      if (right) right.classList.add('flash');
+      trial++;
+      later(paint, 900);
+    }
+
+    function finish() {
+      var stars = score >= 7 ? 3 : (score >= 5 ? 2 : 1);
+      recordBest('blink', score);
+      showResult({
+        stars: stars,
+        title: score >= 7 ? '一次都没看漏' : '看完了',
+        sub: '眼睛先看中间那一格，用余光照顾四周，比满屏乱扫容易。',
+        stats: [
+          { k: '答对', v: score + ' / ' + TRIALS },
+          { k: '本机最佳', v: (getBest('blink') || 0) + ' 分' }
+        ],
+        cat: 'attention'
+      });
+    }
+
+    paint();
+    return function () { timers.forEach(clearTimeout); };
+  });
+})(window.LJ);
+
+
+/* 听到就点：高音点，低音忍住 */
+(function (LJ) {
+  'use strict';
+  var startGame = LJ.startGame, addChip = LJ.addChip, showResult = LJ.showResult;
+  var recordBest = LJ.recordBest, getBest = LJ.getBest;
+
+  var TRIALS = 12, WINDOW = 1500, HIGH = 880, LOW = 392;
+
+  LJ.register({
+    id: 'listenhit', cat: 'attention', name: '听到就点', icon: '🔔',
+    desc: '高音点一下，低音忍住不点', tag: '注意力', time: '2 分钟', bestMode: 'max', bestUnit: ' 分',
+    how: '会响两种声音：高高的「叮」就点一下，低低的「咚」就不要点。先听一遍再开始也行。'
+  }, function (root) {
+    var s = startGame(root, 'listenhit');
+    var trial = 0, score = 0, isHigh = false, locked = true, windowTimer = 0, nextTimer = 0, toneTimer = 0;
+
+    var hudT = addChip(s.hud, '第几个', '1 / ' + TRIALS);
+    var hudS = addChip(s.hud, '答对', '0');
+
+    function tone(freq) {
+      var ctx = LJ.ac();
+      if (!ctx) return;
+      try { LJ.instrumentNote('piano', ctx.currentTime + 0.02, freq, 0.55); } catch (e) {}
+    }
+
+    function paint() {
+      if (trial >= TRIALS) { finish(); return; }
+      hudT.set((trial + 1) + ' / ' + TRIALS);
+      isHigh = Math.random() < 0.5;
+
+      s.stage.innerHTML =
+        '<p class="ask-line" id="lhAsk">听声音：高的点，低的不点</p>' +
+        '<div class="media-box listen-box mini"><div class="listen-dot" id="lhDot">🎵</div></div>' +
+        '<div class="listen-hit" id="lhHit"><span>点这里</span></div>' +
+        '<p class="stage-note" id="lhNote">听不清就先点一下小喇叭试试。</p>';
+
+      document.getElementById('lhHit').addEventListener('pointerdown', function () { hit(true); });
+      document.getElementById('lhDot').addEventListener('click', function () {
+        tone(isHigh ? HIGH : LOW);
+      });
+
+      clearTimeout(toneTimer); clearTimeout(windowTimer);
+      locked = false;
+      toneTimer = setTimeout(function () { tone(isHigh ? HIGH : LOW); }, 550);
+      windowTimer = setTimeout(function () { hit(false); }, 550 + WINDOW);
+    }
+
+    function hit(tapped) {
+      if (locked) return;
+      locked = true;
+      clearTimeout(windowTimer); clearTimeout(toneTimer);
+      var ok = isHigh ? tapped : !tapped;
+      var note = document.getElementById('lhNote');
+      var dot = document.getElementById('lhDot');
+      if (ok) {
+        score++; hudS.set(score); LJ.fx.right();
+        if (dot) dot.classList.add('ok');
+        if (note) note.textContent = isHigh ? '对，高音要快点。' : '低音忍住了，很好。';
+      } else {
+        LJ.fx.wrong();
+        if (dot) dot.classList.add('bad');
+        if (note) note.textContent = isHigh ? '这是高音，要点一下。' : '这是低音，不该点。';
+      }
+      trial++;
+      nextTimer = setTimeout(paint, 820);
+    }
+
+    function finish() {
+      var stars = score >= 11 ? 3 : (score >= 8 ? 2 : 1);
+      recordBest('listenhit', score);
+      showResult({
+        stars: stars,
+        title: score >= 11 ? '耳朵真灵' : '听完了',
+        sub: '先听完再动手，比抢着点更容易对。',
+        stats: [
+          { k: '答对', v: score + ' / ' + TRIALS },
+          { k: '本机最佳', v: (getBest('listenhit') || 0) + ' 分' }
+        ],
+        cat: 'attention'
+      });
+    }
+
+    paint();
+    return function () { clearTimeout(windowTimer); clearTimeout(nextTimer); clearTimeout(toneTimer); };
+  });
+})(window.LJ);
+
+
+/* 听力游戏的声音小工具：能控制音量、左右声道、节奏快慢。
+   底层的 LJ.instrumentNote 音量固定，这里补上更细的控制。 */
+(function (LJ) {
+  'use strict';
+
+  function ctxOK() { return LJ.ac(); }
+
+  /* 一个柔和的音：type 用 sine / triangle，适合给孩子听 */
+  function tone(freq, dur, gain, at, pan, type) {
+    var c = ctxOK();
+    if (!c) return;
+    var t = c.currentTime + (at || 0) + 0.03;
+    var o = c.createOscillator();
+    var g = c.createGain();
+    o.type = type || 'sine';
+    o.frequency.setValueAtTime(freq, t);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(gain || 0.2, t + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+
+    var node = g;
+    if (pan != null && (c.createStereoPanner || true)) {
+      try {
+        if (c.createStereoPanner) {
+          var p = c.createStereoPanner();
+          p.pan.value = Math.max(-1, Math.min(1, pan));
+          g.connect(p);
+          node = p;
+        }
+      } catch (e) {}
+    }
+    o.connect(g);
+    node.connect(c.destination);
+    o.start(t);
+    o.stop(t + dur + 0.06);
+  }
+
+  /* 鼓点：直接用核心库的鼓，音量靠延后播放时叠加控制不了，所以自己合成一个短促的闷响 */
+  function drum(at) {
+    var c = ctxOK();
+    if (!c) return;
+    var t = c.currentTime + (at || 0) + 0.03;
+    var o = c.createOscillator();
+    var g = c.createGain();
+    o.type = 'sine';
+    o.frequency.setValueAtTime(150, t);
+    o.frequency.exponentialRampToValueAtTime(55, t + 0.16);
+    g.gain.setValueAtTime(0.55, t);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.2);
+    o.connect(g); g.connect(c.destination);
+    o.start(t); o.stop(t + 0.22);
+  }
+
+  /* 一串音：freqs 频率数组，gap 间隔秒 */
+  function seq(freqs, gap, dur, gain, at) {
+    freqs.forEach(function (f, i) {
+      tone(f, dur || 0.3, gain == null ? 0.2 : gain, (at || 0) + i * gap);
+    });
+  }
+
+  /* 鼓点串 */
+  function drums(n, gap, at) {
+    for (var i = 0; i < n; i++) drum((at || 0) + i * gap);
+  }
+
+  LJ.S = { tone: tone, drum: drum, seq: seq, drums: drums };
 })(window.LJ);
 
 
@@ -3861,6 +5074,482 @@ window.LJ = window.LJ || {};
 })(window.LJ);
 
 
+/* 比高低：第二个音比第一个高还是低 */
+(function (LJ) {
+  'use strict';
+  var startGame = LJ.startGame, addChip = LJ.addChip, showResult = LJ.showResult;
+  var recordBest = LJ.recordBest, getBest = LJ.getBest, shuffle = LJ.shuffle;
+
+  var ROUNDS = 8, BASE = 440;
+
+  LJ.register({
+    id: 'pitch', cat: 'hearing', name: '比高低', icon: '🎚️',
+    desc: '听两个音，第二个比第一个高还是低', tag: '听力', time: '2 分钟', bestMode: 'max', bestUnit: ' 分',
+    how: '会先后响两个音。听第二个比第一个更高（更尖），还是更低（更沉）。点下面的「高」或「低」。'
+  }, function (root) {
+    var s = startGame(root, 'pitch');
+    var round = 0, score = 0, up = true, locked = true, timer = 0;
+
+    var hudR = addChip(s.hud, '第几题', '1 / ' + ROUNDS);
+    var hudS = addChip(s.hud, '答对', '0');
+
+    function play() {
+      var f1 = BASE + (Math.random() * 200 - 100);
+      up = Math.random() < 0.5;
+      var gap = 90 + Math.random() * 130;
+      var f2 = up ? f1 + gap : f1 - gap;
+      var c = LJ.ac();
+      if (!c) return;
+      LJ.S.tone(f1, 0.55, 0.22, 0, 0, 'triangle');
+      LJ.S.tone(f2, 0.55, 0.22, 0.8, 0, 'triangle');
+    }
+
+    function paint() {
+      locked = true;
+      hudR.set((round + 1) + ' / ' + ROUNDS);
+      s.stage.innerHTML =
+        '<p class="ask-line">听两个音，第二个是<b>更高</b>还是<b>更低</b></p>' +
+        '<div class="media-box"><button class="sound-play" type="button" id="playBtn">🔊</button></div>' +
+        '<div class="option-grid two" id="po">' +
+          '<button class="option-btn" type="button" data-v="up"><span>⬆️</span><span>高</span></button>' +
+          '<button class="option-btn" type="button" data-v="down"><span>⬇️</span><span>低</span></button>' +
+        '</div>' +
+        '<p class="stage-note" id="pNote">点喇叭可以再听一次。</p>';
+
+      document.getElementById('playBtn').addEventListener('click', play);
+      document.getElementById('po').addEventListener('click', function (e) {
+        var b = e.target.closest('.option-btn');
+        if (b) pick(b.getAttribute('data-v'), b);
+      });
+      timer = setTimeout(function () { play(); locked = false; }, 350);
+    }
+
+    function pick(v, btn) {
+      if (locked) return;
+      locked = true;
+      var ok = (v === 'up') === up;
+      var note = document.getElementById('pNote');
+      if (ok) {
+        score++; hudS.set(score); btn.classList.add('ok'); LJ.fx.right();
+        if (note) note.textContent = '对，第二个音更' + (up ? '高' : '低') + '。';
+      } else {
+        btn.classList.add('bad'); LJ.shakeNode(btn); LJ.fx.wrong();
+        if (note) note.textContent = '第二个音其实更' + (up ? '高' : '低') + '。';
+      }
+      timer = setTimeout(function () { round++; if (round >= ROUNDS) finish(); else paint(); }, 950);
+    }
+
+    function finish() {
+      var stars = score >= 7 ? 3 : (score >= 5 ? 2 : 1);
+      recordBest('pitch', score);
+      showResult({
+        stars: stars,
+        title: score >= 7 ? '耳朵很灵' : '听完了',
+        sub: '高音听起来「尖」，低音听起来「沉」。可以用手比划高低帮助判断。',
+        stats: [{ k: '答对', v: score + ' / ' + ROUNDS }, { k: '本机最佳', v: (getBest('pitch') || 0) + ' 分' }],
+        cat: 'hearing'
+      });
+    }
+
+    paint();
+    return function () { clearTimeout(timer); };
+  });
+})(window.LJ);
+
+
+/* 大声小声：这个声音是响还是轻 */
+(function (LJ) {
+  'use strict';
+  var startGame = LJ.startGame, addChip = LJ.addChip, showResult = LJ.showResult;
+  var recordBest = LJ.recordBest, getBest = LJ.getBest;
+
+  var ROUNDS = 8;
+
+  LJ.register({
+    id: 'loud', cat: 'hearing', name: '大声小声', icon: '🔉',
+    desc: '听一听，这个声音是响还是轻', tag: '听力', time: '1–2 分钟', bestMode: 'max', bestUnit: ' 分',
+    how: '会响一声。听它是响亮的（像敲鼓），还是很轻的（像小声说话）。点「响」或「轻」。'
+  }, function (root) {
+    var s = startGame(root, 'loud');
+    var round = 0, score = 0, loud = true, locked = true, timer = 0;
+
+    var hudR = addChip(s.hud, '第几题', '1 / ' + ROUNDS);
+    var hudS = addChip(s.hud, '答对', '0');
+
+    function play() {
+      loud = Math.random() < 0.5;
+      LJ.S.tone(523.25, 0.6, loud ? 0.33 : 0.045, 0, 0, 'sine');
+    }
+
+    function paint() {
+      locked = true;
+      hudR.set((round + 1) + ' / ' + ROUNDS);
+      s.stage.innerHTML =
+        '<p class="ask-line">这一声是<b>响</b>还是<b>轻</b></p>' +
+        '<div class="media-box"><button class="sound-play" type="button" id="playBtn">🔊</button></div>' +
+        '<div class="option-grid two" id="lo">' +
+          '<button class="option-btn" type="button" data-v="loud"><span>📢</span><span>响</span></button>' +
+          '<button class="option-btn" type="button" data-v="soft"><span>🤫</span><span>轻</span></button>' +
+        '</div>' +
+        '<p class="stage-note" id="lNote">点喇叭可以再听一次。</p>';
+
+      document.getElementById('playBtn').addEventListener('click', play);
+      document.getElementById('lo').addEventListener('click', function (e) {
+        var b = e.target.closest('.option-btn');
+        if (b) pick(b.getAttribute('data-v'), b);
+      });
+      timer = setTimeout(function () { play(); locked = false; }, 350);
+    }
+
+    function pick(v, btn) {
+      if (locked) return;
+      locked = true;
+      var ok = (v === 'loud') === loud;
+      var note = document.getElementById('lNote');
+      if (ok) {
+        score++; hudS.set(score); btn.classList.add('ok'); LJ.fx.right();
+        if (note) note.textContent = '对，这声很' + (loud ? '响' : '轻') + '。';
+      } else {
+        btn.classList.add('bad'); LJ.shakeNode(btn); LJ.fx.wrong();
+        if (note) note.textContent = '这声其实是' + (loud ? '响' : '轻') + '的。';
+      }
+      timer = setTimeout(function () { round++; if (round >= ROUNDS) finish(); else paint(); }, 900);
+    }
+
+    function finish() {
+      var stars = score >= 7 ? 3 : (score >= 5 ? 2 : 1);
+      recordBest('loud', score);
+      showResult({
+        stars: stars,
+        title: score >= 7 ? '听得真仔细' : '听完了',
+        sub: '玩之前可以约定：手机音量不变，只靠耳朵听差别。',
+        stats: [{ k: '答对', v: score + ' / ' + ROUNDS }, { k: '本机最佳', v: (getBest('loud') || 0) + ' 分' }],
+        cat: 'hearing'
+      });
+    }
+
+    paint();
+    return function () { clearTimeout(timer); };
+  });
+})(window.LJ);
+
+
+/* 长还是短：这个声音拖得长，还是一下就没了 */
+(function (LJ) {
+  'use strict';
+  var startGame = LJ.startGame, addChip = LJ.addChip, showResult = LJ.showResult;
+  var recordBest = LJ.recordBest, getBest = LJ.getBest;
+
+  var ROUNDS = 8;
+
+  LJ.register({
+    id: 'length', cat: 'hearing', name: '长还是短', icon: '🪈',
+    desc: '声音拖得长，还是一下就没了', tag: '听力', time: '1–2 分钟', bestMode: 'max', bestUnit: ' 分',
+    how: '会响一声。听它是长长的一声（像吹笛子拖长音），还是短短的一下（像敲一下）。'
+  }, function (root) {
+    var s = startGame(root, 'length');
+    var round = 0, score = 0, longOne = true, locked = true, timer = 0;
+
+    var hudR = addChip(s.hud, '第几题', '1 / ' + ROUNDS);
+    var hudS = addChip(s.hud, '答对', '0');
+
+    function play() {
+      longOne = Math.random() < 0.5;
+      LJ.S.tone(659.25, longOne ? 1.5 : 0.16, 0.2, 0, 0, 'triangle');
+    }
+
+    function paint() {
+      locked = true;
+      hudR.set((round + 1) + ' / ' + ROUNDS);
+      s.stage.innerHTML =
+        '<p class="ask-line">这一声是<b>长</b>还是<b>短</b></p>' +
+        '<div class="media-box"><button class="sound-play" type="button" id="playBtn">🔊</button></div>' +
+        '<div class="option-grid two" id="le">' +
+          '<button class="option-btn" type="button" data-v="long"><span>➖</span><span>长</span></button>' +
+          '<button class="option-btn" type="button" data-v="short"><span>•</span><span>短</span></button>' +
+        '</div>' +
+        '<p class="stage-note" id="leNote">点喇叭可以再听一次。</p>';
+
+      document.getElementById('playBtn').addEventListener('click', play);
+      document.getElementById('le').addEventListener('click', function (e) {
+        var b = e.target.closest('.option-btn');
+        if (b) pick(b.getAttribute('data-v'), b);
+      });
+      timer = setTimeout(function () { play(); locked = false; }, 350);
+    }
+
+    function pick(v, btn) {
+      if (locked) return;
+      locked = true;
+      var ok = (v === 'long') === longOne;
+      var note = document.getElementById('leNote');
+      if (ok) {
+        score++; hudS.set(score); btn.classList.add('ok'); LJ.fx.right();
+        if (note) note.textContent = '对，这声很' + (longOne ? '长' : '短') + '。';
+      } else {
+        btn.classList.add('bad'); LJ.shakeNode(btn); LJ.fx.wrong();
+        if (note) note.textContent = '这声其实是' + (longOne ? '长' : '短') + '的。';
+      }
+      timer = setTimeout(function () { round++; if (round >= ROUNDS) finish(); else paint(); }, 900);
+    }
+
+    function finish() {
+      var stars = score >= 7 ? 3 : (score >= 5 ? 2 : 1);
+      recordBest('length', score);
+      showResult({
+        stars: stars,
+        title: score >= 7 ? '长短分得清' : '听完了',
+        sub: '可以边听边用手画：长音画一条长线，短音点一下。',
+        stats: [{ k: '答对', v: score + ' / ' + ROUNDS }, { k: '本机最佳', v: (getBest('length') || 0) + ' 分' }],
+        cat: 'hearing'
+      });
+    }
+
+    paint();
+    return function () { clearTimeout(timer); };
+  });
+})(window.LJ);
+
+
+/* 听几下：鼓点敲了几下 */
+(function (LJ) {
+  'use strict';
+  var startGame = LJ.startGame, addChip = LJ.addChip, showResult = LJ.showResult;
+  var recordBest = LJ.recordBest, getBest = LJ.getBest, shuffle = LJ.shuffle;
+
+  var ROUNDS = 6;
+
+  LJ.register({
+    id: 'beats', cat: 'hearing', name: '听几下', icon: '🥁',
+    desc: '鼓点敲了几下，数出来', tag: '听力', time: '2 分钟', bestMode: 'max', bestUnit: ' 分',
+    how: '会连着敲几下鼓，数一数一共几下，再点下面对应的数字。可以再听一次。'
+  }, function (root) {
+    var s = startGame(root, 'beats');
+    var round = 0, score = 0, n = 3, locked = true, timer = 0;
+
+    var hudR = addChip(s.hud, '第几题', '1 / ' + ROUNDS);
+    var hudS = addChip(s.hud, '答对', '0');
+
+    function play() {
+      LJ.S.drums(n, 0.5, 0.1);
+    }
+
+    function paint() {
+      locked = true;
+      n = 3 + Math.floor(Math.random() * 4);
+      hudR.set((round + 1) + ' / ' + ROUNDS);
+      var opts = shuffle([3, 4, 5, 6]).map(function (v) {
+        return '<button class="option-btn" type="button" data-v="' + v + '"><span>' + v + '</span></button>';
+      }).join('');
+
+      s.stage.innerHTML =
+        '<p class="ask-line">一共敲了<b>几下</b>？</p>' +
+        '<div class="media-box"><button class="sound-play" type="button" id="playBtn">🥁</button></div>' +
+        '<div class="option-grid" id="be">' + opts + '</div>' +
+        '<p class="stage-note" id="beNote">可以跟着鼓点掰手指头数。</p>';
+
+      document.getElementById('playBtn').addEventListener('click', play);
+      document.getElementById('be').addEventListener('click', function (e) {
+        var b = e.target.closest('.option-btn');
+        if (b) pick(parseInt(b.getAttribute('data-v'), 10), b);
+      });
+      timer = setTimeout(function () { play(); locked = false; }, 350);
+    }
+
+    function pick(v, btn) {
+      if (locked) return;
+      locked = true;
+      var note = document.getElementById('beNote');
+      if (v === n) {
+        score++; hudS.set(score); btn.classList.add('ok'); LJ.fx.right();
+        if (note) note.textContent = '对，一共 ' + n + ' 下。';
+      } else {
+        btn.classList.add('bad'); LJ.shakeNode(btn); LJ.fx.wrong();
+        if (note) note.textContent = '其实是 ' + n + ' 下，再听一遍数数看。';
+      }
+      timer = setTimeout(function () { round++; if (round >= ROUNDS) finish(); else paint(); }, 1100);
+    }
+
+    function finish() {
+      var stars = score >= 5 ? 3 : (score >= 3 ? 2 : 1);
+      recordBest('beats', score);
+      showResult({
+        stars: stars,
+        title: score >= 5 ? '数得又快又准' : '听完了',
+        sub: '数鼓点的时候，用手指轻点桌子，一下一个，不容易乱。',
+        stats: [{ k: '答对', v: score + ' / ' + ROUNDS }, { k: '本机最佳', v: (getBest('beats') || 0) + ' 分' }],
+        cat: 'hearing'
+      });
+    }
+
+    paint();
+    return function () { clearTimeout(timer); };
+  });
+})(window.LJ);
+
+
+/* 一样吗：两段小旋律是不是同一段 */
+(function (LJ) {
+  'use strict';
+  var startGame = LJ.startGame, addChip = LJ.addChip, showResult = LJ.showResult;
+  var recordBest = LJ.recordBest, getBest = LJ.getBest, shuffle = LJ.shuffle;
+
+  var ROUNDS = 8, SCALE = [523.25, 587.33, 659.25, 698.46, 783.99];
+
+  LJ.register({
+    id: 'tune', cat: 'hearing', name: '一样吗', icon: '🎵',
+    desc: '两小段旋律，是不是同一个', tag: '听力', time: '2 分钟', bestMode: 'max', bestUnit: ' 分',
+    how: '会先响三个音，停一下，再响三个音。听第二段和第一段是不是一模一样。'
+  }, function (root) {
+    var s = startGame(root, 'tune');
+    var round = 0, score = 0, same = true, locked = true, timer = 0;
+
+    var hudR = addChip(s.hud, '第几题', '1 / ' + ROUNDS);
+    var hudS = addChip(s.hud, '答对', '0');
+
+    function play() {
+      var a = shuffle(SCALE).slice(0, 3);
+      same = Math.random() < 0.5;
+      var b = a.slice();
+      if (!same) {
+        var i = Math.floor(Math.random() * 3);
+        var alt = shuffle(SCALE).filter(function (f) { return f !== a[i]; })[0];
+        b[i] = alt;
+      }
+      LJ.S.seq(a, 0.42, 0.34, 0.2, 0.05);
+      LJ.S.seq(b, 0.42, 0.34, 0.2, 2.0);
+    }
+
+    function paint() {
+      locked = true;
+      hudR.set((round + 1) + ' / ' + ROUNDS);
+      s.stage.innerHTML =
+        '<p class="ask-line">第二段和第一段<b>一样</b>吗</p>' +
+        '<div class="media-box"><button class="sound-play" type="button" id="playBtn">🔊</button></div>' +
+        '<div class="option-grid two" id="tu">' +
+          '<button class="option-btn" type="button" data-v="same"><span>🟰</span><span>一样</span></button>' +
+          '<button class="option-btn" type="button" data-v="diff"><span>🔀</span><span>不一样</span></button>' +
+        '</div>' +
+        '<p class="stage-note" id="tuNote">点喇叭把两段都再听一次。</p>';
+
+      document.getElementById('playBtn').addEventListener('click', play);
+      document.getElementById('tu').addEventListener('click', function (e) {
+        var b = e.target.closest('.option-btn');
+        if (b) pick(b.getAttribute('data-v'), b);
+      });
+      timer = setTimeout(function () { play(); locked = false; }, 350);
+    }
+
+    function pick(v, btn) {
+      if (locked) return;
+      locked = true;
+      var ok = (v === 'same') === same;
+      var note = document.getElementById('tuNote');
+      if (ok) {
+        score++; hudS.set(score); btn.classList.add('ok'); LJ.fx.right();
+        if (note) note.textContent = same ? '对，两段一模一样。' : '对，中间有一个音变了。';
+      } else {
+        btn.classList.add('bad'); LJ.shakeNode(btn); LJ.fx.wrong();
+        if (note) note.textContent = same ? '其实两段是一样的。' : '其实中间有一个音变了。';
+      }
+      timer = setTimeout(function () { round++; if (round >= ROUNDS) finish(); else paint(); }, 1000);
+    }
+
+    function finish() {
+      var stars = score >= 7 ? 3 : (score >= 5 ? 2 : 1);
+      recordBest('tune', score);
+      showResult({
+        stars: stars,
+        title: score >= 7 ? '听得很细' : '听完了',
+        sub: '听的时候可以用手指按顺序点三下，把三个音「记在手」上。',
+        stats: [{ k: '答对', v: score + ' / ' + ROUNDS }, { k: '本机最佳', v: (getBest('tune') || 0) + ' 分' }],
+        cat: 'hearing'
+      });
+    }
+
+    paint();
+    return function () { clearTimeout(timer); };
+  });
+})(window.LJ);
+
+
+/* 快还是慢：鼓点是急还是缓 */
+(function (LJ) {
+  'use strict';
+  var startGame = LJ.startGame, addChip = LJ.addChip, showResult = LJ.showResult;
+  var recordBest = LJ.recordBest, getBest = LJ.getBest;
+
+  var ROUNDS = 8;
+
+  LJ.register({
+    id: 'tempo', cat: 'hearing', name: '快还是慢', icon: '⏱️',
+    desc: '听节奏是急急忙忙还是慢悠悠', tag: '听力', time: '1–2 分钟', bestMode: 'max', bestUnit: ' 分',
+    how: '会连敲四下鼓。听这四下是快快地敲，还是慢慢地敲。点「快」或「慢」。'
+  }, function (root) {
+    var s = startGame(root, 'tempo');
+    var round = 0, score = 0, fast = true, locked = true, timer = 0;
+
+    var hudR = addChip(s.hud, '第几题', '1 / ' + ROUNDS);
+    var hudS = addChip(s.hud, '答对', '0');
+
+    function play() {
+      fast = Math.random() < 0.5;
+      LJ.S.drums(4, fast ? 0.22 : 0.68, 0.08);
+    }
+
+    function paint() {
+      locked = true;
+      hudR.set((round + 1) + ' / ' + ROUNDS);
+      s.stage.innerHTML =
+        '<p class="ask-line">这四下鼓是<b>快</b>还是<b>慢</b></p>' +
+        '<div class="media-box"><button class="sound-play" type="button" id="playBtn">🥁</button></div>' +
+        '<div class="option-grid two" id="te">' +
+          '<button class="option-btn" type="button" data-v="fast"><span>🐇</span><span>快</span></button>' +
+          '<button class="option-btn" type="button" data-v="slow"><span>🐢</span><span>慢</span></button>' +
+        '</div>' +
+        '<p class="stage-note" id="teNote">点喇叭可以再听一次。</p>';
+
+      document.getElementById('playBtn').addEventListener('click', play);
+      document.getElementById('te').addEventListener('click', function (e) {
+        var b = e.target.closest('.option-btn');
+        if (b) pick(b.getAttribute('data-v'), b);
+      });
+      timer = setTimeout(function () { play(); locked = false; }, 350);
+    }
+
+    function pick(v, btn) {
+      if (locked) return;
+      locked = true;
+      var ok = (v === 'fast') === fast;
+      var note = document.getElementById('teNote');
+      if (ok) {
+        score++; hudS.set(score); btn.classList.add('ok'); LJ.fx.right();
+        if (note) note.textContent = '对，这四下很' + (fast ? '快' : '慢') + '。';
+      } else {
+        btn.classList.add('bad'); LJ.shakeNode(btn); LJ.fx.wrong();
+        if (note) note.textContent = '这四下其实挺' + (fast ? '快' : '慢') + '的。';
+      }
+      timer = setTimeout(function () { round++; if (round >= ROUNDS) finish(); else paint(); }, 950);
+    }
+
+    function finish() {
+      var stars = score >= 7 ? 3 : (score >= 5 ? 2 : 1);
+      recordBest('tempo', score);
+      showResult({
+        stars: stars,
+        title: score >= 7 ? '快慢听得出' : '听完了',
+        sub: '快慢是音乐里很重要的东西：摇篮曲慢，进行曲快。',
+        stats: [{ k: '答对', v: score + ' / ' + ROUNDS }, { k: '本机最佳', v: (getBest('tempo') || 0) + ' 分' }],
+        cat: 'hearing'
+      });
+    }
+
+    paint();
+    return function () { clearTimeout(timer); };
+  });
+})(window.LJ);
+
+
 /* 分类
    游戏只在本文件里：数据用 LJ.register 声明，玩法写在 mount 函数里。 */
 (function () {
@@ -4068,6 +5757,492 @@ window.LJ = window.LJ || {};
   
     }
   );
+})(window.LJ);
+
+
+/* 说得对吗：一句话，判断对还是不对 */
+(function (LJ) {
+  'use strict';
+  var startGame = LJ.startGame, addChip = LJ.addChip, showResult = LJ.showResult;
+  var recordBest = LJ.recordBest, getBest = LJ.getBest, shuffle = LJ.shuffle;
+
+  var BANK = [
+    { e: '🐟🌊', t: '鱼生活在水里', ok: true },
+    { e: '🐟☁️', t: '鱼会飞上天', ok: false },
+    { e: '🐦🪽', t: '鸟有翅膀', ok: true },
+    { e: '🐘🐜', t: '大象比蚂蚁小', ok: false },
+    { e: '🌞🌅', t: '太阳从东边升起', ok: true },
+    { e: '🧊🔥', t: '冰摸起来是热的', ok: false },
+    { e: '🐄🥛', t: '牛奶是牛身上来的', ok: true },
+    { e: '🐧🏜️', t: '企鹅住在沙漠里', ok: false },
+    { e: '🍌💛', t: '香蕉是黄色的', ok: true },
+    { e: '🚗☁️', t: '汽车在天上开', ok: false },
+    { e: '🌧️☔', t: '下雨天会淋湿', ok: true },
+    { e: '🐱🐶', t: '猫会汪汪叫', ok: false }
+  ];
+  var ROUNDS = 8;
+
+  LJ.register({
+    id: 'rightwrong', cat: 'judge', name: '说得对吗', icon: '✅',
+    desc: '听一句话，判断它对不对', tag: '判断力', time: '2 分钟', bestMode: 'max', bestUnit: ' 分',
+    how: '每句话配一张图。想一想这句话说得对不对：对就点「对」，不对就点「不对」。'
+  }, function (root) {
+    var s = startGame(root, 'rightwrong');
+    var round = 0, score = 0, list = shuffle(BANK).slice(0, ROUNDS), locked = true, timer = 0;
+
+    var hudR = addChip(s.hud, '第几句', '1 / ' + ROUNDS);
+    var hudS = addChip(s.hud, '答对', '0');
+
+    function paint() {
+      locked = true;
+      hudR.set((round + 1) + ' / ' + ROUNDS);
+      var q = list[round];
+      s.stage.innerHTML =
+        '<div class="media-box"><div class="judge-card"><span>' + q.e + '</span></div></div>' +
+        '<p class="judge-sentence">' + q.t + '</p>' +
+        '<div class="option-grid two" id="rw">' +
+          '<button class="option-btn" type="button" data-v="1"><span>✅</span><span>对</span></button>' +
+          '<button class="option-btn" type="button" data-v="0"><span>❌</span><span>不对</span></button>' +
+        '</div>' +
+        '<p class="stage-note" id="rwNote">先在心里说一遍这句话，再判断。</p>';
+
+      document.getElementById('rw').addEventListener('click', function (e) {
+        var b = e.target.closest('.option-btn');
+        if (b) pick(b.getAttribute('data-v') === '1', b, q);
+      });
+    }
+
+    function pick(v, btn, q) {
+      if (locked) return;
+      locked = true;
+      var note = document.getElementById('rwNote');
+      if (v === q.ok) {
+        score++; hudS.set(score); btn.classList.add('ok'); LJ.fx.right();
+        if (note) note.textContent = '对，这句话' + (q.ok ? '没说错' : '说错了') + '。';
+      } else {
+        btn.classList.add('bad'); LJ.shakeNode(btn); LJ.fx.wrong();
+        if (note) note.textContent = '这句话其实是' + (q.ok ? '对的' : '错的') + '。';
+      }
+      timer = setTimeout(function () { round++; if (round >= ROUNDS) finish(); else paint(); }, 950);
+    }
+
+    function finish() {
+      var stars = score >= 7 ? 3 : (score >= 5 ? 2 : 1);
+      recordBest('rightwrong', score);
+      showResult({
+        stars: stars,
+        title: score >= 7 ? '判断得很稳' : '判断完了',
+        sub: '判断对错时，让孩子说出「因为……」，理由比答案更重要。',
+        stats: [{ k: '答对', v: score + ' / ' + ROUNDS }, { k: '本机最佳', v: (getBest('rightwrong') || 0) + ' 分' }],
+        cat: 'judge'
+      });
+    }
+
+    paint();
+    return function () { clearTimeout(timer); };
+  });
+})(window.LJ);
+
+
+/* 可以吗：这件事能不能做 */
+(function (LJ) {
+  'use strict';
+  var startGame = LJ.startGame, addChip = LJ.addChip, showResult = LJ.showResult;
+  var recordBest = LJ.recordBest, getBest = LJ.getBest, shuffle = LJ.shuffle;
+
+  var BANK = [
+    { e: '🔌', t: '用手指戳插座的小孔', ok: false },
+    { e: '🚦', t: '红灯亮着的时候过马路', ok: false },
+    { e: '🧼', t: '吃饭前先洗手', ok: true },
+    { e: '🔥', t: '用手去摸热锅', ok: false },
+    { e: '🚗', t: '坐车时系好安全带', ok: true },
+    { e: '🪟', t: '爬到窗台上玩', ok: false },
+    { e: '🏊', t: '一个人去深水区游泳', ok: false },
+    { e: '🚪', t: '陌生人来敲门，不给他开', ok: true },
+    { e: '🍬', t: '捡起地上的糖放进嘴里', ok: false },
+    { e: '🪥', t: '早晚都刷牙', ok: true },
+    { e: '🪜', t: '把椅子叠起来够高处的东西', ok: false },
+    { e: '🚸', t: '过马路先看左右有没有车', ok: true }
+  ];
+  var ROUNDS = 8;
+
+  LJ.register({
+    id: 'safe', cat: 'judge', name: '可以吗', icon: '🛡️',
+    desc: '这件事能做，还是不能做', tag: '判断力', time: '2 分钟', bestMode: 'max', bestUnit: ' 分',
+    how: '看图和这句话，判断这件事安不安全：可以做点「可以」，不能做点「不可以」。'
+  }, function (root) {
+    var s = startGame(root, 'safe');
+    var round = 0, score = 0, list = shuffle(BANK).slice(0, ROUNDS), locked = true, timer = 0;
+
+    var hudR = addChip(s.hud, '第几件', '1 / ' + ROUNDS);
+    var hudS = addChip(s.hud, '答对', '0');
+
+    function paint() {
+      locked = true;
+      hudR.set((round + 1) + ' / ' + ROUNDS);
+      var q = list[round];
+      s.stage.innerHTML =
+        '<div class="media-box"><div class="judge-card"><span>' + q.e + '</span></div></div>' +
+        '<p class="judge-sentence">' + q.t + '</p>' +
+        '<div class="option-grid two" id="sf">' +
+          '<button class="option-btn" type="button" data-v="1"><span>👍</span><span>可以</span></button>' +
+          '<button class="option-btn" type="button" data-v="0"><span>✋</span><span>不可以</span></button>' +
+        '</div>' +
+        '<p class="stage-note" id="sfNote">想一想：会不会受伤？会不会影响别人？</p>';
+
+      document.getElementById('sf').addEventListener('click', function (e) {
+        var b = e.target.closest('.option-btn');
+        if (b) pick(b.getAttribute('data-v') === '1', b, q);
+      });
+    }
+
+    function pick(v, btn, q) {
+      if (locked) return;
+      locked = true;
+      var note = document.getElementById('sfNote');
+      if (v === q.ok) {
+        score++; hudS.set(score); btn.classList.add('ok'); LJ.fx.right();
+        if (note) note.textContent = q.ok ? '对，这件事可以做。' : '对，这件事很危险。';
+      } else {
+        btn.classList.add('bad'); LJ.shakeNode(btn); LJ.fx.wrong();
+        if (note) note.textContent = q.ok ? '其实这件事是可以做的。' : '其实这件事不能做，会受伤。';
+      }
+      timer = setTimeout(function () { round++; if (round >= ROUNDS) finish(); else paint(); }, 1000);
+    }
+
+    function finish() {
+      var stars = score >= 7 ? 3 : (score >= 5 ? 2 : 1);
+      recordBest('safe', score);
+      showResult({
+        stars: stars,
+        title: score >= 7 ? '安全小卫士' : '判断完了',
+        sub: '遇到拿不准的，教孩子一个标准：会不会让自己或别人受伤。',
+        stats: [{ k: '答对', v: score + ' / ' + ROUNDS }, { k: '本机最佳', v: (getBest('safe') || 0) + ' 分' }],
+        cat: 'judge'
+      });
+    }
+
+    paint();
+    return function () { clearTimeout(timer); };
+  });
+})(window.LJ);
+
+
+/* 穿什么：这种天气、这个场合，带哪样东西 */
+(function (LJ) {
+  'use strict';
+  var startGame = LJ.startGame, addChip = LJ.addChip, showResult = LJ.showResult;
+  var recordBest = LJ.recordBest, getBest = LJ.getBest, shuffle = LJ.shuffle;
+
+  var BANK = [
+    { s: '☔', t: '下雨天要出门', opts: [{ e: '🌂', n: '雨伞', ok: true }, { e: '🕶️', n: '墨镜' }, { e: '🏊', n: '泳圈' }] },
+    { s: '❄️', t: '下雪天要出门', opts: [{ e: '🧣', n: '围巾', ok: true }, { e: '🪭', n: '扇子' }, { e: '🩳', n: '短裤' }] },
+    { s: '☀️', t: '夏天中午出门', opts: [{ e: '👒', n: '遮阳帽', ok: true }, { e: '🧥', n: '棉袄' }, { e: '🧤', n: '手套' }] },
+    { s: '🏫', t: '要去上学', opts: [{ e: '🎒', n: '书包', ok: true }, { e: '🛏️', n: '枕头' }, { e: '🍳', n: '锅' }] },
+    { s: '🌧️', t: '雨后有水坑', opts: [{ e: '👢', n: '雨靴', ok: true }, { e: '🩴', n: '拖鞋' }, { e: '👞', n: '皮鞋' }] },
+    { s: '🛏️', t: '准备睡觉', opts: [{ e: '👕', n: '睡衣', ok: true }, { e: '🎒', n: '书包' }, { e: '⚽', n: '足球' }] }
+  ];
+
+  LJ.register({
+    id: 'wear', cat: 'judge', name: '穿什么', icon: '🌂',
+    desc: '看天气和场合，选对要带的东西', tag: '判断力', time: '2 分钟', bestMode: 'max', bestUnit: ' 分',
+    how: '先看今天是什么天气、要去做什么，再从三样东西里挑出最合适的一样。'
+  }, function (root) {
+    var s = startGame(root, 'wear');
+    var round = 0, score = 0, list = shuffle(BANK), locked = true, timer = 0;
+
+    var hudR = addChip(s.hud, '第几题', '1 / ' + BANK.length);
+    var hudS = addChip(s.hud, '答对', '0');
+
+    function paint() {
+      locked = true;
+      hudR.set((round + 1) + ' / ' + BANK.length);
+      var q = list[round];
+      var opts = shuffle(q.opts).map(function (o) {
+        return '<button class="option-btn" type="button" data-v="' + o.n + '"><span>' + o.e + '</span><span>' + o.n + '</span></button>';
+      }).join('');
+
+      s.stage.innerHTML =
+        '<div class="media-box"><div class="judge-card"><span>' + q.s + '</span></div></div>' +
+        '<p class="judge-sentence">' + q.t + '，要带什么？</p>' +
+        '<div class="option-grid three" id="wr">' + opts + '</div>' +
+        '<p class="stage-note" id="wrNote">想一想那时候会冷、会热，还是会湿。</p>';
+
+      document.getElementById('wr').addEventListener('click', function (e) {
+        var b = e.target.closest('.option-btn');
+        if (b) pick(b.getAttribute('data-v'), b, q);
+      });
+    }
+
+    function pick(v, btn, q) {
+      if (locked) return;
+      locked = true;
+      var right = q.opts.filter(function (o) { return o.ok; })[0];
+      var note = document.getElementById('wrNote');
+      if (v === right.n) {
+        score++; hudS.set(score); btn.classList.add('ok'); LJ.fx.right();
+        if (note) note.textContent = '对，' + q.t + '，' + right.n + '正合适。';
+      } else {
+        btn.classList.add('bad'); LJ.shakeNode(btn); LJ.fx.wrong();
+        if (note) note.textContent = '应该是「' + right.n + '」。';
+      }
+      timer = setTimeout(function () { round++; if (round >= list.length) finish(); else paint(); }, 1000);
+    }
+
+    function finish() {
+      var stars = score >= 5 ? 3 : (score >= 3 ? 2 : 1);
+      recordBest('wear', score);
+      showResult({
+        stars: stars,
+        title: score >= 5 ? '很会照顾自己' : '选完了',
+        sub: '出门前让孩子自己看一眼天气，比大人替他决定更有用。',
+        stats: [{ k: '答对', v: score + ' / ' + BANK.length }, { k: '本机最佳', v: (getBest('wear') || 0) + ' 分' }],
+        cat: 'judge'
+      });
+    }
+
+    paint();
+    return function () { clearTimeout(timer); };
+  });
+})(window.LJ);
+
+
+/* 谁用得着：这个东西是谁的工具 */
+(function (LJ) {
+  'use strict';
+  var startGame = LJ.startGame, addChip = LJ.addChip, showResult = LJ.showResult;
+  var recordBest = LJ.recordBest, getBest = LJ.getBest, shuffle = LJ.shuffle;
+
+  var BANK = [
+    { e: '🩺', t: '听诊器', opts: [{ e: '👩‍⚕️', n: '医生', ok: true }, { e: '👨‍🍳', n: '厨师' }, { e: '👷', n: '工人' }] },
+    { e: '🚒', t: '消防车', opts: [{ e: '👨‍🚒', n: '消防员', ok: true }, { e: '👩‍🏫', n: '老师' }, { e: '🧑‍🌾', n: '农民' }] },
+    { e: '🍳', t: '锅和铲子', opts: [{ e: '👨‍🍳', n: '厨师', ok: true }, { e: '👮', n: '警察' }, { e: '🧑‍🚀', n: '宇航员' }] },
+    { e: '✂️', t: '剪刀和梳子', opts: [{ e: '💇', n: '理发师', ok: true }, { e: '👨‍⚕️', n: '医生' }, { e: '🧑‍🏭', n: '工人' }] },
+    { e: '🚌', t: '方向盘和公交站牌', opts: [{ e: '🧑‍✈️', n: '司机', ok: true }, { e: '👩‍🌾', n: '农民' }, { e: '👨‍🎨', n: '画家' }] },
+    { e: '📚', t: '黑板和粉笔', opts: [{ e: '👩‍🏫', n: '老师', ok: true }, { e: '👨‍🚒', n: '消防员' }, { e: '🧑‍🍳', n: '厨师' }] }
+  ];
+
+  LJ.register({
+    id: 'who', cat: 'judge', name: '谁用得着', icon: '🧰',
+    desc: '这个工具是谁在用的', tag: '判断力', time: '2 分钟', bestMode: 'max', bestUnit: ' 分',
+    how: '看中间这个工具，想想谁每天要用它，再从三个人里选出来。'
+  }, function (root) {
+    var s = startGame(root, 'who');
+    var round = 0, score = 0, list = shuffle(BANK), locked = true, timer = 0;
+
+    var hudR = addChip(s.hud, '第几题', '1 / ' + BANK.length);
+    var hudS = addChip(s.hud, '答对', '0');
+
+    function paint() {
+      locked = true;
+      hudR.set((round + 1) + ' / ' + BANK.length);
+      var q = list[round];
+      var opts = shuffle(q.opts).map(function (o) {
+        return '<button class="option-btn" type="button" data-v="' + o.n + '"><span>' + o.e + '</span><span>' + o.n + '</span></button>';
+      }).join('');
+
+      s.stage.innerHTML =
+        '<div class="media-box"><div class="judge-card"><span>' + q.e + '</span></div></div>' +
+        '<p class="judge-sentence">' + q.t + '，是谁用的？</p>' +
+        '<div class="option-grid three" id="wh">' + opts + '</div>' +
+        '<p class="stage-note" id="whNote">想一想：谁会每天带着它上班。</p>';
+
+      document.getElementById('wh').addEventListener('click', function (e) {
+        var b = e.target.closest('.option-btn');
+        if (b) pick(b.getAttribute('data-v'), b, q);
+      });
+    }
+
+    function pick(v, btn, q) {
+      if (locked) return;
+      locked = true;
+      var right = q.opts.filter(function (o) { return o.ok; })[0];
+      var note = document.getElementById('whNote');
+      if (v === right.n) {
+        score++; hudS.set(score); btn.classList.add('ok'); LJ.fx.right();
+        if (note) note.textContent = '对，' + right.n + '要用' + q.t + '。';
+      } else {
+        btn.classList.add('bad'); LJ.shakeNode(btn); LJ.fx.wrong();
+        if (note) note.textContent = '这是' + right.n + '的工具。';
+      }
+      timer = setTimeout(function () { round++; if (round >= list.length) finish(); else paint(); }, 1000);
+    }
+
+    function finish() {
+      var stars = score >= 5 ? 3 : (score >= 3 ? 2 : 1);
+      recordBest('who', score);
+      showResult({
+        stars: stars,
+        title: score >= 5 ? '知道好多职业' : '选完了',
+        sub: '可以顺手问一句：这个工具为什么只有他会用？',
+        stats: [{ k: '答对', v: score + ' / ' + BANK.length }, { k: '本机最佳', v: (getBest('who') || 0) + ' 分' }],
+        cat: 'judge'
+      });
+    }
+
+    paint();
+    return function () { clearTimeout(timer); };
+  });
+})(window.LJ);
+
+
+/* 放哪里：东西用完该回到哪 */
+(function (LJ) {
+  'use strict';
+  var startGame = LJ.startGame, addChip = LJ.addChip, showResult = LJ.showResult;
+  var recordBest = LJ.recordBest, getBest = LJ.getBest, shuffle = LJ.shuffle;
+
+  var BANK = [
+    { e: '🥛', t: '喝剩的牛奶', opts: [{ e: '🧊', n: '冰箱', ok: true }, { e: '🧺', n: '衣柜' }, { e: '📚', n: '书架' }] },
+    { e: '👕', t: '洗干净的T恤', opts: [{ e: '🧺', n: '衣柜', ok: true }, { e: '🧊', n: '冰箱' }, { e: '🗑️', n: '垃圾桶' }] },
+    { e: '📖', t: '看完的绘本', opts: [{ e: '📚', n: '书架', ok: true }, { e: '🧊', n: '冰箱' }, { e: '🪣', n: '水桶' }] },
+    { e: '🍎', t: '吃完的苹果核', opts: [{ e: '🗑️', n: '垃圾桶', ok: true }, { e: '📚', n: '书架' }, { e: '🧺', n: '衣柜' }] },
+    { e: '🧸', t: '玩完的玩具', opts: [{ e: '🧺', n: '玩具箱', ok: true }, { e: '🧊', n: '冰箱' }, { e: '🪣', n: '水桶' }] },
+    { e: '🥄', t: '吃完饭的碗', opts: [{ e: '🪣', n: '水槽', ok: true }, { e: '📚', n: '书架' }, { e: '🧺', n: '衣柜' }] }
+  ];
+
+  LJ.register({
+    id: 'where', cat: 'judge', name: '放哪里', icon: '📦',
+    desc: '这个东西用完，该放回哪', tag: '判断力', time: '2 分钟', bestMode: 'max', bestUnit: ' 分',
+    how: '看手里的东西，想想它平时放在家里的哪里，从三个地方里挑一个。'
+  }, function (root) {
+    var s = startGame(root, 'where');
+    var round = 0, score = 0, list = shuffle(BANK), locked = true, timer = 0;
+
+    var hudR = addChip(s.hud, '第几件', '1 / ' + BANK.length);
+    var hudS = addChip(s.hud, '放对', '0');
+
+    function paint() {
+      locked = true;
+      hudR.set((round + 1) + ' / ' + BANK.length);
+      var q = list[round];
+      var opts = shuffle(q.opts).map(function (o) {
+        return '<button class="option-btn" type="button" data-v="' + o.n + '"><span>' + o.e + '</span><span>' + o.n + '</span></button>';
+      }).join('');
+
+      s.stage.innerHTML =
+        '<div class="media-box"><div class="judge-card"><span>' + q.e + '</span></div></div>' +
+        '<p class="judge-sentence">' + q.t + '，放回哪里？</p>' +
+        '<div class="option-grid three" id="we">' + opts + '</div>' +
+        '<p class="stage-note" id="weNote">想不出来就想想：平时在哪个房间见到它。</p>';
+
+      document.getElementById('we').addEventListener('click', function (e) {
+        var b = e.target.closest('.option-btn');
+        if (b) pick(b.getAttribute('data-v'), b, q);
+      });
+    }
+
+    function pick(v, btn, q) {
+      if (locked) return;
+      locked = true;
+      var right = q.opts.filter(function (o) { return o.ok; })[0];
+      var note = document.getElementById('weNote');
+      if (v === right.n) {
+        score++; hudS.set(score); btn.classList.add('ok'); LJ.fx.right();
+        if (note) note.textContent = '对，' + q.t + '要放' + right.n + '。';
+      } else {
+        btn.classList.add('bad'); LJ.shakeNode(btn); LJ.fx.wrong();
+        if (note) note.textContent = '它应该放' + right.n + '。';
+      }
+      timer = setTimeout(function () { round++; if (round >= list.length) finish(); else paint(); }, 1000);
+    }
+
+    function finish() {
+      var stars = score >= 5 ? 3 : (score >= 3 ? 2 : 1);
+      recordBest('where', score);
+      showResult({
+        stars: stars,
+        title: score >= 5 ? '很会收拾' : '放完了',
+        sub: '这类题最好的延伸，是让他真的把东西放回去一次。',
+        stats: [{ k: '放对', v: score + ' / ' + BANK.length }, { k: '本机最佳', v: (getBest('where') || 0) + ' 分' }],
+        cat: 'judge'
+      });
+    }
+
+    paint();
+    return function () { clearTimeout(timer); };
+  });
+})(window.LJ);
+
+
+/* 哪个重：两样东西比轻重 */
+(function (LJ) {
+  'use strict';
+  var startGame = LJ.startGame, addChip = LJ.addChip, showResult = LJ.showResult;
+  var recordBest = LJ.recordBest, getBest = LJ.getBest, shuffle = LJ.shuffle;
+
+  var BANK = [
+    { a: { e: '🐘', n: '大象' }, b: { e: '🪶', n: '羽毛' }, heavy: 'a' },
+    { a: { e: '🚗', n: '汽车' }, b: { e: '🚲', n: '自行车' }, heavy: 'a' },
+    { a: { e: '🍉', n: '西瓜' }, b: { e: '🍇', n: '葡萄' }, heavy: 'a' },
+    { a: { e: '🐳', n: '鲸鱼' }, b: { e: '🐟', n: '小鱼' }, heavy: 'a' },
+    { a: { e: '📄', n: '一张纸' }, b: { e: '📚', n: '一摞书' }, heavy: 'b' },
+    { a: { e: '🥚', n: '鸡蛋' }, b: { e: '🧱', n: '砖头' }, heavy: 'b' },
+    { a: { e: '🐜', n: '蚂蚁' }, b: { e: '🐶', n: '小狗' }, heavy: 'b' },
+    { a: { e: '🎈', n: '气球' }, b: { e: '⚽', n: '足球' }, heavy: 'b' }
+  ];
+
+  LJ.register({
+    id: 'heavy', cat: 'judge', name: '哪个重', icon: '⚖️',
+    desc: '两样东西，哪个更重', tag: '判断力', time: '1–2 分钟', bestMode: 'max', bestUnit: ' 分',
+    how: '屏幕上并排两样东西，哪个更重就点哪个。想想抱得动抱不动。'
+  }, function (root) {
+    var s = startGame(root, 'heavy');
+    var round = 0, score = 0, list = shuffle(BANK), locked = true, timer = 0;
+
+    var hudR = addChip(s.hud, '第几题', '1 / ' + BANK.length);
+    var hudS = addChip(s.hud, '答对', '0');
+
+    function paint() {
+      locked = true;
+      hudR.set((round + 1) + ' / ' + BANK.length);
+      var q = list[round];
+      s.stage.innerHTML =
+        '<p class="ask-line">哪个<b>更重</b>？点它</p>' +
+        '<div class="media-box"><div class="judge-pair" id="hp">' +
+          '<button type="button" data-v="a"><span>' + q.a.e + '</span>' + q.a.n + '</button>' +
+          '<button type="button" data-v="b"><span>' + q.b.e + '</span>' + q.b.n + '</button>' +
+        '</div></div>' +
+        '<p class="stage-note" id="hpNote">想想：哪个抱起来更费劲。</p>';
+
+      document.getElementById('hp').addEventListener('click', function (e) {
+        var b = e.target.closest('button');
+        if (b) pick(b.getAttribute('data-v'), b, q);
+      });
+    }
+
+    function pick(v, btn, q) {
+      if (locked) return;
+      locked = true;
+      var note = document.getElementById('hpNote');
+      var rightName = q[q.heavy].n;
+      if (v === q.heavy) {
+        score++; hudS.set(score); btn.classList.add('ok'); LJ.fx.right();
+        if (note) note.textContent = '对，' + rightName + '更重。';
+      } else {
+        btn.classList.add('bad'); LJ.shakeNode(btn); LJ.fx.wrong();
+        if (note) note.textContent = rightName + '更重一些。';
+        var r = s.stage.querySelector('.judge-pair button[data-v="' + q.heavy + '"]');
+        if (r) r.classList.add('ok');
+      }
+      timer = setTimeout(function () { round++; if (round >= list.length) finish(); else paint(); }, 950);
+    }
+
+    function finish() {
+      var stars = score >= 7 ? 3 : (score >= 5 ? 2 : 1);
+      recordBest('heavy', score);
+      showResult({
+        stars: stars,
+        title: score >= 7 ? '轻重分得清' : '比完了',
+        sub: '重的东西不一定大：一袋棉花比一块铁轻，可以拿家里的东西试试。',
+        stats: [{ k: '答对', v: score + ' / ' + BANK.length }, { k: '本机最佳', v: (getBest('heavy') || 0) + ' 分' }],
+        cat: 'judge'
+      });
+    }
+
+    paint();
+    return function () { clearTimeout(timer); };
+  });
 })(window.LJ);
 
 
