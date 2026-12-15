@@ -703,7 +703,8 @@ h1{
 .color-cell{min-height:64px;background:#fff}
 
 /* 翻牌配对 */
-.flip-grid{grid-template-columns:repeat(4,1fr);max-width:380px}
+.flip-grid{grid-template-columns:repeat(3,1fr);max-width:320px}
+@media(min-width:620px){.flip-grid{grid-template-columns:repeat(6,1fr);max-width:520px}}
 .flip-card{min-height:66px;background:linear-gradient(150deg,#EEF3FD,#E3ECFC);color:#8FA3C4}
 .flip-card.open{background:#fff;color:var(--ink)}
 .flip-card.ok{background:#DCF5E7;box-shadow:inset 0 0 0 2px #22B573}
@@ -737,14 +738,15 @@ h1{
 .mem-3{grid-template-columns:repeat(3,1fr);max-width:330px}
 .mem-4{grid-template-columns:repeat(4,1fr);max-width:360px}
 .mem-cell span{font-size:clamp(22px,6.4vw,30px)}
-.mem-cell.lit{background:#FFE9A8;box-shadow:inset 0 0 0 3px #F2A21B}
+.mem-cell.lit{background:linear-gradient(160deg,#FFD35C,#F2A21B);box-shadow:inset 0 0 0 3px #E28800,0 6px 14px rgba(242,162,27,.35)}
+.mem-cell.lit span{color:#fff}
 .mem-mask{
   position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
-  background:rgba(246,249,255,.96);backdrop-filter:blur(2px);
+  background:rgba(246,249,255,.9);backdrop-filter:blur(2px);pointer-events:none;
   font-size:14px;font-weight:900;color:var(--ink3);
   opacity:0;pointer-events:none;transition:opacity .18s;
 }
-.mem-mask.on{opacity:1;pointer-events:auto}
+.mem-mask.on{opacity:1}
 
 .seq-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;width:min(320px,74vw)}
 .seq-cell{
@@ -753,7 +755,7 @@ h1{
   box-shadow:inset 0 0 0 2px rgba(255,255,255,.9),0 10px 20px -18px rgba(21,32,55,.8);
   transition:background .16s,transform .16s;
 }
-.seq-cell span{font-size:22px;font-weight:900;color:rgba(21,32,55,.28)}
+.seq-cell span{font-size:24px;font-weight:900;color:rgba(21,32,55,.5)}
 .seq-cell.lit{background:var(--c,#2D7FF9);transform:scale(.97)}
 .seq-cell.lit span{color:#fff}
 .seq-cell.hit{box-shadow:inset 0 0 0 3px var(--c,#2D7FF9)}
@@ -766,6 +768,7 @@ h1{
 }
 .digit-show.hide{opacity:.28}
 .hide-until{visibility:hidden}
+.gone{display:none}
 
 .sch-grid{max-width:330px}
 .sch-cell{min-height:78px}
@@ -875,19 +878,21 @@ h1{
 .judge-pair button.bad{background:#FFEDED;box-shadow:inset 0 0 0 2px #FF6B6B}
 .judge-tip{font-size:12.5px;color:var(--ink3);text-align:center;margin:10px 0 0}
 
-/* 记住刚才：看图的倒计时条 */
-.mem-bar{
-  width:min(300px,74vw);height:8px;margin:14px auto 0;border-radius:999px;overflow:hidden;
-  background:#E7EEF9;box-shadow:inset 0 1px 2px rgba(21,32,55,.06);
-}
-.mem-bar i{
-  display:block;height:100%;width:100%;
-  background:linear-gradient(90deg,#00A6A6,#2D7FF9);
-  transform-origin:left center;animation:memBar linear forwards;
-}
-@keyframes memBar{from{transform:scaleX(1)}to{transform:scaleX(0)}}
-.memory-box{min-height:118px;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;place-items:center}
+.memory-box{min-height:116px;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;place-items:center}
 .memory-box span{font-size:clamp(34px,9.6vw,54px);line-height:1}
+
+/* 记忆类：孩子记好后自己点开始 */
+.go-btn{
+  display:block;margin:18px auto 4px;min-width:min(268px,80vw);height:58px;padding:0 34px;
+  border:0;border-radius:20px;cursor:pointer;
+  font-size:21px;font-weight:800;letter-spacing:.5px;color:#fff;
+  background:linear-gradient(135deg,#2D7FF9,#12B8A6);
+  box-shadow:0 10px 20px rgba(45,127,249,.24);
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation;
+}
+.go-btn:active{transform:translateY(1px);box-shadow:0 6px 12px rgba(45,127,249,.22)}
+@media (max-width:420px){.go-btn{height:54px;font-size:19px;min-width:min(240px,72vw)}}
+.go-btn + .stage-note{text-align:center;margin-top:12px}
 
 </style>
 </head>
@@ -3339,32 +3344,29 @@ window.LJ = window.LJ || {};
     how: '先看四个图案，记住它们。图案藏起来后，从下面的格子里把这四个挑出来。'
   }, function (root) {
     var s = startGame(root, 'memory');
-    var rounds = 3, round = 0, right = 0, errors = 0, showTimer = 0;
+    var rounds = 3, round = 0, right = 0, errors = 0;
 
     var hudR = addChip(s.hud, '第几轮', '1 / ' + rounds);
     var hudS = addChip(s.hud, '记对', '0');
-
-    /* 每一轮给多少时间看：第一轮宽一点，后面略紧，但不低于 3.4 秒 */
-    var SHOW_MS = [4200, 3800, 3400];
 
     function paint() {
       hudR.set((round + 1) + ' / ' + rounds);
       var pool = shuffle(POOL);
       var target = pool.slice(0, 4);
-      var extra = pool.slice(4, 8);
+      var extra = pool.slice(4, 6);
       var left = target.slice();
-      var wait = SHOW_MS[round] || SHOW_MS[SHOW_MS.length - 1];
 
       s.stage.innerHTML =
         '<p class="ask-line">看好这四个，记住它们</p>' +
         '<div class="media-box memory-box" id="memBox">' +
           target.map(function (e) { return '<span>' + e + '</span>'; }).join('') +
         '</div>' +
-        '<div class="mem-bar"><i style="animation-duration:' + wait + 'ms"></i></div>' +
-        '<p class="stage-note" id="memTip">慢慢看，蓝条走完就藏起来。</p>';
+        '<button class="go-btn" type="button" id="memGo">我记好了</button>' +
+        '<p class="stage-note">记住了再点按钮，不着急。</p>';
 
-      clearTimeout(showTimer);
-      showTimer = setTimeout(function () {
+      document.getElementById('memGo').addEventListener('click', reveal);
+
+      function reveal() {
         if (!document.getElementById('memBox')) return;
         hudS.set(right + ' / ' + (round + 1) * 4);
 
@@ -3381,7 +3383,7 @@ window.LJ = window.LJ || {};
         s.stage.querySelectorAll('#memGrid .cell').forEach(function (b) {
           b.addEventListener('click', function () { pick(b, b.getAttribute('data-e'), left); });
         });
-      }, wait);
+      }
     }
 
     function pick(btn, e, left) {
@@ -3424,7 +3426,7 @@ window.LJ = window.LJ || {};
     }
 
     paint();
-    return function () { clearTimeout(showTimer); };
+    return function () {};
   });
 })(window.LJ);
 
@@ -3441,10 +3443,10 @@ window.LJ = window.LJ || {};
   LJ.register({
     id: 'pair', cat: 'memory', name: '翻牌配对', icon: '🃏',
     desc: '记住位置，把一样的配成一对', tag: '记忆力', time: '3 分钟', bestMode: 'min', bestUnit: ' 步',
-    how: '八张牌，每样东西各两张。一次翻两张，一样的就配成一对。步数越少越厉害。'
+    how: '六张牌，每样东西各两张。一次翻两张，一样的就配成一对。步数越少越厉害。'
   }, function (root) {
     var s = startGame(root, 'pair');
-    var picks = shuffle(POOL).slice(0, 4);
+    var picks = shuffle(POOL).slice(0, 3);
     var deck = shuffle(picks.concat(picks)).map(function (e, i) {
       return { e: e, id: i, open: false, done: false };
     });
@@ -3452,7 +3454,7 @@ window.LJ = window.LJ || {};
     var steps = 0, matched = 0, first = null, locked = false;
 
     var hudStep = addChip(s.hud, '步数', '0');
-    var hudPair = addChip(s.hud, '配对', '0 / 4');
+    var hudPair = addChip(s.hud, '配对', '0 / 3');
 
     s.stage.innerHTML =
       '<p class="ask-line">把一样的配成一对</p>' +
@@ -3487,10 +3489,10 @@ window.LJ = window.LJ || {};
         btn.classList.add('ok');
         first.btn.classList.add('ok');
         matched++;
-        hudPair.set(matched + ' / 4');
+        hudPair.set(matched + ' / 3');
         LJ.fx.right();
         first = null;
-        if (matched === 4) setTimeout(finish, 620);
+        if (matched === 3) setTimeout(finish, 620);
       } else {
         locked = true;
         btn.classList.add('bad');
@@ -3511,11 +3513,11 @@ window.LJ = window.LJ || {};
     }
 
     function finish() {
-      var stars = steps <= 6 ? 3 : (steps <= 9 ? 2 : 1);
+      var stars = steps <= 4 ? 3 : (steps <= 6 ? 2 : 1);
       recordBest('pair', steps);
       showResult({
         stars: stars,
-        title: steps <= 6 ? '记性和眼力都很好' : '全部配好啦',
+        title: steps <= 4 ? '记性和眼力都很好' : '全部配好啦',
         sub: '用了 ' + steps + ' 步。步数越少，说明记得越牢。',
         stats: [
           { k: '步数', v: steps + ' 步' },
@@ -3545,7 +3547,7 @@ window.LJ = window.LJ || {};
     how: '先看这一排东西，记住它们。等一下其中一个会不见，告诉我少了哪个。'
   }, function (root) {
     var s = startGame(root, 'missing');
-    var total = 6, idx = 0, correct = 0, showTimer = 0, locked = false;
+    var total = 6, idx = 0, correct = 0, locked = false;
 
     var hudQ = addChip(s.hud, '第几题', '1 / ' + total);
     var hudScore = addChip(s.hud, '答对', '0');
@@ -3564,15 +3566,17 @@ window.LJ = window.LJ || {};
         '<div class="media-box slot-row" id="slotRow">' +
           items.map(function (e) { return '<span>' + e + '</span>'; }).join('') +
         '</div>' +
-        '<p class="stage-note" id="missTip">记住每个位置上的东西…</p>';
+        '<button class="go-btn" type="button" id="missGo">我记好了</button>' +
+        '<p class="stage-note" id="missTip">记住了再点按钮，慢慢看。</p>';
 
-      clearTimeout(showTimer);
-      showTimer = setTimeout(function () {
+      document.getElementById('missGo').addEventListener('click', reveal);
+
+      function reveal() {
         if (!document.getElementById('slotRow')) return;
         var rest = items.slice();
         rest.splice(goneIdx, 1);
 
-        var opts = shuffle([gone].concat(pool.slice(5, 8)));
+        var opts = shuffle([gone].concat(pool.slice(5, 7)));
 
         s.stage.innerHTML =
           '<p class="ask-line">少了一个，是哪个？</p>' +
@@ -3589,7 +3593,7 @@ window.LJ = window.LJ || {};
         s.stage.querySelectorAll('#missOpts .option-btn').forEach(function (b) {
           b.addEventListener('click', function () { choose(b.getAttribute('data-v'), b, gone); });
         });
-      }, 2200);
+      }
     }
 
     function choose(v, btn, gone) {
@@ -3630,7 +3634,7 @@ window.LJ = window.LJ || {};
     }
 
     paint();
-    return function () { clearTimeout(showTimer); };
+    return function () {};
   });
 })(window.LJ);
 
@@ -3662,11 +3666,11 @@ window.LJ = window.LJ || {};
 
       var pool = shuffle(POOL);
       twin = pool[0];
-      cards = shuffle([twin, twin].concat(pool.slice(1, 9)));   // 10 张，恰好一对
+      cards = shuffle([twin, twin].concat(pool.slice(1, 7)));   // 8 张，恰好一对
 
       s.stage.innerHTML =
         '<p class="ask-line">哪两个 <b>完全一样</b>？</p>' +
-        '<div class="cell-grid" id="repGrid" style="grid-template-columns:repeat(5,1fr)">' +
+        '<div class="cell-grid" id="repGrid" style="grid-template-columns:repeat(4,1fr)">' +
           cards.map(function (e, i) {
             return '<button class="cell" type="button" data-i="' + i + '">' + e + '</button>';
           }).join('') +
@@ -3742,7 +3746,7 @@ window.LJ = window.LJ || {};
     { c: '#FF7A45', s: '#FFEDE4' },
     { c: '#7C5CFF', s: '#EFEAFF' }
   ];
-  var LEN = [3, 4, 5];
+  var LEN = [3, 3, 4];
 
   LJ.register({
     id: 'seq', cat: 'memory', name: '记顺序', icon: '🎼',
@@ -3766,7 +3770,8 @@ window.LJ = window.LJ || {};
       s.stage.innerHTML =
         '<p class="ask-line" id="seqAsk">看好顺序，马上轮到你</p>' +
         '<div class="media-box"><div class="seq-grid" id="seqGrid"></div></div>' +
-        '<p class="stage-note" id="seqNote">这一轮一共 ' + n + ' 下。</p>';
+        '<button class="go-btn hide-until" type="button" id="seqGo">我记好了，开始</button>' +
+        '<p class="stage-note" id="seqNote">这一轮一共 ' + n + ' 下，先看，别急着点。</p>';
 
       var g = document.getElementById('seqGrid');
       TONE.forEach(function (t, i) {
@@ -3780,19 +3785,29 @@ window.LJ = window.LJ || {};
         g.appendChild(b);
       });
 
-      seq.forEach(function (v, k) { later(function () { lit(v); }, 620 * k + 450); });
+      seq.forEach(function (v, k) { later(function () { lit(v); }, 740 * k + 520); });
       later(function () {
-        locked = false;
         var a = document.getElementById('seqAsk');
-        if (a) a.textContent = '轮到你啦，按顺序点 ' + seq.length + ' 下';
-      }, 620 * seq.length + 700);
+        if (a) a.textContent = '都亮完了，记住顺序了吗？';
+        var go = document.getElementById('seqGo');
+        if (!go) return;
+        go.classList.remove('hide-until');
+        go.addEventListener('click', function () {
+          locked = false;
+          go.remove();
+          var q = document.getElementById('seqAsk');
+          if (q) q.textContent = '按顺序点 ' + seq.length + ' 下';
+          var nt = document.getElementById('seqNote');
+          if (nt) nt.textContent = '一下一下点，点错也没关系。';
+        });
+      }, 740 * seq.length + 700);
     }
 
     function lit(i) {
       var b = s.stage.querySelector('.seq-cell[data-i="' + i + '"]');
       if (!b) return;
       b.classList.add('lit');
-      setTimeout(function () { b.classList.remove('lit'); }, 400);
+      setTimeout(function () { b.classList.remove('lit'); }, 580);
     }
 
     function tap(i, b) {
@@ -3813,14 +3828,14 @@ window.LJ = window.LJ || {};
     }
 
     function finish() {
-      var stars = score >= 10 ? 3 : (score >= 7 ? 2 : 1);
+      var stars = score >= 9 ? 3 : (score >= 6 ? 2 : 1);
       recordBest('seq', score);
       showResult({
         stars: stars,
-        title: score >= 10 ? '顺序全记住了' : '记完啦',
+        title: score >= 9 ? '顺序全记住了' : '记完啦',
         sub: '可以边看边在心里数「一、二、三」，或者给每个格子起个名字。',
         stats: [
-          { k: '得分', v: score + ' / 12' },
+          { k: '得分', v: score + ' / 10' },
           { k: '本机最佳', v: (getBest('seq') || 0) + ' 分' }
         ],
         cat: 'memory'
@@ -3870,14 +3885,19 @@ window.LJ = window.LJ || {};
         '<p class="ask-line" id="wcAsk">记住这九个，位置也要记</p>' +
         '<div class="media-box mem-box"><div class="cell-grid mem-3" id="wcGrid">' + cells + '</div>' +
           '<div class="mem-mask" id="wcMask"><span>盖住一下…</span></div></div>' +
-        '<p class="stage-note" id="wcNote">等一下会换掉其中一个。</p>';
+        '<button class="go-btn" type="button" id="wcGo">我记好了</button>' +
+        '<p class="stage-note" id="wcNote">记住以后点按钮，会换掉其中一个。</p>';
 
       document.getElementById('wcGrid').addEventListener('click', function (e) {
         var b = e.target.closest('.cell');
         if (b) pick(parseInt(b.getAttribute('data-i'), 10), b);
       });
 
-      later(function () {
+      document.getElementById('wcGo').addEventListener('click', reveal);
+
+      function reveal() {
+        var go = document.getElementById('wcGo');
+        if (go) go.remove();
         var mask = document.getElementById('wcMask');
         if (mask) mask.classList.add('on');
         later(function () {
@@ -3892,7 +3912,7 @@ window.LJ = window.LJ || {};
           var n = document.getElementById('wcNote');
           if (n) n.textContent = '只看图案本身，位置没有变。';
         }, 620);
-      }, 2500);
+      }
     }
 
     function pick(i, btn) {
@@ -3937,7 +3957,7 @@ window.LJ = window.LJ || {};
   var startGame = LJ.startGame, addChip = LJ.addChip, showResult = LJ.showResult;
   var recordBest = LJ.recordBest, getBest = LJ.getBest, shuffle = LJ.shuffle;
 
-  var LEN = [3, 3, 4, 4, 5];
+  var LEN = [3, 3, 3, 4, 4];
 
   LJ.register({
     id: 'digits', cat: 'memory', name: '记数字', icon: '🔢',
@@ -3983,27 +4003,34 @@ window.LJ = window.LJ || {};
       s.stage.innerHTML =
         '<p class="ask-line">看仔细，这串数字是什么</p>' +
         '<div class="media-box"><div class="digit-show" id="digitShow">' + answer + '</div></div>' +
-        '<div class="option-grid hide-until" id="digitOpts">' +
+        '<div class="option-grid gone" id="digitOpts">' +
           opts.map(function (d) {
             return '<button class="option-btn" type="button" data-v="' + d + '"><span>' + d + '</span></button>';
           }).join('') +
         '</div>' +
-        '<p class="stage-note" id="digitNote">嘴里念一遍，比光看记得牢。</p>';
+        '<button class="go-btn" type="button" id="digitGo">我记好了</button>' +
+        '<p class="stage-note" id="digitNote">念一遍再点按钮，记得更牢。</p>';
 
       document.getElementById('digitOpts').addEventListener('click', function (e) {
         var b = e.target.closest('.option-btn');
         if (b) pick(b.getAttribute('data-v'), b);
       });
 
-      later(function () {
+      document.getElementById('digitGo').addEventListener('click', reveal);
+
+      function reveal() {
+        var go = document.getElementById('digitGo');
+        if (go) go.remove();
         var d = document.getElementById('digitShow');
         if (d) { d.classList.add('hide'); d.textContent = '· · ·'; }
+        var ask = s.stage.querySelector('.ask-line');
+        if (ask) ask.textContent = '刚才那一串，是哪个？';
         var note = document.getElementById('digitNote');
-        if (note) note.textContent = '刚才那一串是哪个？';
+        if (note) note.textContent = '想好了就点，点错也会告诉你答案。';
         var opts = document.getElementById('digitOpts');
-        if (opts) opts.classList.remove('hide-until');
+        if (opts) opts.classList.remove('gone');
         locked = false;
-      }, 2100);
+      }
     }
 
     function pick(v, btn) {
@@ -4050,12 +4077,12 @@ window.LJ = window.LJ || {};
   var startGame = LJ.startGame, addChip = LJ.addChip, showResult = LJ.showResult;
   var recordBest = LJ.recordBest, getBest = LJ.getBest, shuffle = LJ.shuffle;
 
-  var ROUNDS = [3, 4, 5];
+  var ROUNDS = [2, 3, 4];
 
   LJ.register({
     id: 'wherewas', cat: 'memory', name: '记位置', icon: '📍',
     desc: '记住亮过的格子，再点出来', tag: '记忆力', time: '2 分钟', bestMode: 'max', bestUnit: ' 分',
-    how: '十六个格子里会亮起几个，记住亮在哪。格子盖住以后，把刚才亮过的位置点出来。'
+    how: '九个格子里会亮起几个，记住亮在哪。格子盖住以后，把刚才亮过的位置点出来。'
   }, function (root) {
     var s = startGame(root, 'wherewas');
     var round = 0, score = 0, picked = [], lights = [], locked = true, timers = [];
@@ -4069,18 +4096,18 @@ window.LJ = window.LJ || {};
       locked = true; picked = [];
       hudR.set((round + 1) + ' / ' + ROUNDS.length);
       var n = ROUNDS[round];
-      lights = shuffle([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]).slice(0, n);
+      lights = shuffle([0, 1, 2, 3, 4, 5, 6, 7, 8]).slice(0, n);
 
       var cells = '';
-      for (var i = 0; i < 16; i++) {
+      for (var i = 0; i < 9; i++) {
         cells += '<button class="cell mem-cell" type="button" data-i="' + i + '"><span></span></button>';
       }
 
       s.stage.innerHTML =
         '<p class="ask-line" id="wwAsk">看清亮起来的格子</p>' +
-        '<div class="media-box mem-box"><div class="cell-grid mem-4" id="wwGrid">' + cells + '</div>' +
-          '<div class="mem-mask" id="wwMask"><span>盖住了，点刚才亮过的</span></div></div>' +
-        '<p class="stage-note" id="wwNote">一共 ' + n + ' 格，可以先记「左边两个、中间一个」。</p>';
+        '<div class="media-box mem-box"><div class="cell-grid mem-3" id="wwGrid">' + cells + '</div></div>' +
+        '<button class="go-btn" type="button" id="wwGo">我记好了</button>' +
+        '<p class="stage-note" id="wwNote">一共 ' + n + ' 格，记好再点按钮。</p>';
 
       var g = document.getElementById('wwGrid');
       lights.forEach(function (i) {
@@ -4092,13 +4119,21 @@ window.LJ = window.LJ || {};
         if (b) tap(parseInt(b.getAttribute('data-i'), 10), b);
       });
 
-      later(function () {
-        var m = document.getElementById('wwMask');
-        if (m) m.classList.add('on');
+      document.getElementById('wwGo').addEventListener('click', reveal);
+
+      function reveal() {
+        var go = document.getElementById('wwGo');
+        if (go) go.remove();
+        s.stage.querySelectorAll('.mem-cell.lit').forEach(function (c) {
+          c.classList.remove('lit');
+          c.classList.add('was');
+        });
         var a = document.getElementById('wwAsk');
         if (a) a.textContent = '点出刚才亮过的 ' + n + ' 格';
+        var n2 = document.getElementById('wwNote');
+        if (n2) n2.textContent = '点错也没关系，慢慢想。';
         locked = false;
-      }, 1600);
+      }
     }
 
     function tap(i, btn) {
