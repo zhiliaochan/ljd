@@ -678,12 +678,8 @@ h1{
     ctx.lineWidth = S.lw;
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
-    if (done) {
-      ctx.strokeStyle = S.color;
-      ctx.globalAlpha = 0.95;
-      pathOf(ctx, S); ctx.stroke();
-      ctx.globalAlpha = 1;
-    } else {
+    if (!done) {
+      // 没描之前才是虚线轨道；描完就只剩孩子自己的笔迹
       ctx.strokeStyle = '#E4E9F1';
       ctx.setLineDash([1, 13]);
       pathOf(ctx, S); ctx.stroke();
@@ -733,19 +729,41 @@ h1{
     var qx = x1 + t * dx, qy = y1 + t * dy;
     return Math.hypot(px - qx, py - qy);
   }
-  function mark(a, b) {
-    var t = S.tol + 3, added = false;
+  var lastIdx = -1;
+  function nearestIdx(x, y) {
+    var best = -1, bd = 1e12;
     for (var i = 0; i < PTS.length; i++) {
-      if (covered[i]) continue;
-      if (segDist(PTS[i][0], PTS[i][1], a[0], a[1], b[0], b[1]) < t) { covered[i] = true; added = true; }
+      var dx = PTS[i][0] - x, dy = PTS[i][1] - y, d = dx * dx + dy * dy;
+      if (d < bd) { bd = d; best = i; }
     }
-    if (added) {
-      var c = 0;
-      for (var j = 0; j < covered.length; j++) if (covered[j]) c++;
-      rate = c / PTS.length;
-      bar.style.width = Math.min(100, Math.round(rate * 100)) + '%';
-      if (rate >= 0.9 && !done) finish();
+    return {i: best, d: Math.sqrt(bd)};
+  }
+  function recalc() {
+    var c = 0;
+    for (var j = 0; j < covered.length; j++) if (covered[j]) c++;
+    rate = c / PTS.length;
+    bar.style.width = Math.min(100, Math.floor(rate * 100)) + "%";
+    if (rate >= 0.98 && !done) finish();
+  }
+  // 只认手指真正走过的那一段弧，不按「离得近」外扩
+  function markAt(x, y) {
+    var r = nearestIdx(x, y);
+    if (r.d > S.tol) { lastIdx = -1; return; }
+    var n = PTS.length, i0 = r.i, i;
+    if (lastIdx < 0) {
+      covered[i0] = true;
+    } else {
+      var fwd = (i0 - lastIdx + n) % n, bwd = (lastIdx - i0 + n) % n;
+      if (fwd > 20 && bwd > 20) {
+        covered[i0] = true;
+      } else if (fwd <= bwd) {
+        for (i = 0; i <= fwd; i++) covered[(lastIdx + i) % n] = true;
+      } else {
+        for (i = 0; i <= bwd; i++) covered[(lastIdx - i + n) % n] = true;
+      }
     }
+    lastIdx = i0;
+    recalc();
   }
   function finish() {
     done = true;
@@ -769,24 +787,28 @@ h1{
   }
 
   cv.addEventListener('pointerdown', function (e) {
-    if (done) return;
     e.preventDefault();
     try { cv.setPointerCapture(e.pointerId); } catch (err) {}
     drawing = true;
     last = pos(e);
-    mark(last, last);
+    lastIdx = -1;
+    markAt(last[0], last[1]);
     render();
   });
   cv.addEventListener('pointermove', function (e) {
-    if (!drawing || done) return;
+    if (!drawing) return;
     e.preventDefault();
-    var p = pos(e);
-    drawSeg(last, p);
-    mark(last, p);
-    last = p;
+    // 手指快速滑动时浏览器会合并事件，把合并掉的中间点也要回来
+    var list = (e.getCoalescedEvents && e.getCoalescedEvents().length) ? e.getCoalescedEvents() : [e];
+    for (var i = 0; i < list.length; i++) {
+      var p = pos(list[i]);
+      drawSeg(last, p);
+      markAt(p[0], p[1]);
+      last = p;
+    }
     render();
   });
-  function up() { drawing = false; last = null; }
+  function up() { drawing = false; last = null; lastIdx = -1; }
   cv.addEventListener('pointerup', up);
   cv.addEventListener('pointercancel', up);
   cv.addEventListener('pointerleave', up);
@@ -794,7 +816,7 @@ h1{
   function reset() {
     tctx.setTransform(DPR, 0, 0, DPR, 0, 0);
     tctx.clearRect(0, 0, W, W);
-    done = false; drawing = false; last = null;
+    done = false; drawing = false; last = null; lastIdx = -1;
     card.classList.remove('done');
     bar.style.width = '0%';
     buildPts();
