@@ -11,7 +11,7 @@
     font-style: normal;
     font-weight: 400;
     font-display: swap;
-    src: url("assets/zcool-qingke-huangyou.ttf") format("truetype");
+    src: url("play/assets/zcool-qingke-huangyou.ttf") format("truetype");
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -248,7 +248,50 @@
     background: linear-gradient(135deg, #ffb26b, #ef8a5e);
   }
 
-  .contact-row .val { word-break: break-all; }
+  .contact-row .val {
+    flex: 1 1 auto;
+    min-width: 0;
+    word-break: normal;
+    overflow-wrap: break-word;
+    font-size: 13px;
+    letter-spacing: -.1px;
+  }
+
+  /* 可点击复制的一行 */
+  .contact-row[data-copy] {
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+  }
+
+  .contact-row[data-copy]:active { transform: scale(.987); }
+
+  .contact-row .tap {
+    flex: none;
+    margin-left: 6px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    line-height: 1.4;
+    letter-spacing: .5px;
+    color: #c07a4a;
+    background: #fff2e6;
+    border: 1px solid #f6dfc9;
+    transition: color .2s, background .2s, border-color .2s;
+    white-space: nowrap;
+  }
+
+  @media (max-width:355px) {
+    .contact-row { padding: 11px 12px; gap: 9px; }
+    .contact-row .val { font-size: 12px; }
+    .contact-row .tap { padding: 3px 8px; font-size: 11px; }
+  }
+
+  .contact-row.copied .tap {
+    color: #14915f;
+    background: #e8f8f0;
+    border-color: #c5ecd9;
+  }
 
   /* 底部 */
   footer {
@@ -330,13 +373,15 @@
     <section class="card">
       <h2>联系我们</h2>
       <div class="contact-list">
-        <a class="contact-row" href="mailto:ruanjianjiaoliiu@126.com">
+        <div class="contact-row" data-copy="ruanjianjiaoliu@126.com" role="button" tabindex="0" aria-label="复制邮箱 ruanjianjiaoliu@126.com">
           <span class="ico">信</span>
-          <span class="val">ruanjianjiaoliiu@126.com</span>
-        </a>
-        <div class="contact-row">
+          <span class="val">ruanjianjiaoliu@<wbr>126.com</span>
+          <span class="tap">复制</span>
+        </div>
+        <div class="contact-row" data-copy="18653131929" role="button" tabindex="0" aria-label="复制微信号 18653131929">
           <span class="ico">微</span>
           <span class="val">微信：18653131929</span>
+          <span class="tap">复制</span>
         </div>
       </div>
       <p style="margin-top:14px;font-size:13.5px;color:#8b7d6f;">想了解课程安排、想约一次试听，邮件或微信都可以，我们会尽快回复。</p>
@@ -346,5 +391,55 @@
 
     <footer>家栋教培工作室 · 陪伴每一个小小的进步</footer>
   </div>
+
+  <script>
+    // 点一下复制手机号/微信号
+    document.querySelectorAll('.contact-row[data-copy]').forEach(function (row) {
+      var tap = row.querySelector('.tap');
+      var raw = (row.getAttribute('data-copy') || '').trim();
+      var timer = null;
+
+      function flash(ok) {
+        row.classList.add('copied');
+        tap.textContent = ok ? '已复制 ✓' : '请长按复制';
+        clearTimeout(timer);
+        timer = setTimeout(function () {
+          row.classList.remove('copied');
+          tap.textContent = '复制';
+        }, 1900);
+      }
+
+      function legacy() {
+        var ok = false;
+        var ta = document.createElement('textarea');
+        ta.value = raw;
+        ta.setAttribute('readonly', '');
+        ta.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;';
+        document.body.appendChild(ta);
+        try {
+          ta.select();
+          ta.setSelectionRange(0, raw.length);
+          ok = document.execCommand('copy');
+        } catch (e) { ok = false; }
+        document.body.removeChild(ta);
+        flash(ok);
+      }
+
+      function copy() {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(raw).then(function () {
+            flash(true);
+          }).catch(legacy);
+        } else {
+          legacy();
+        }
+      }
+
+      row.addEventListener('click', copy);
+      row.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); copy(); }
+      });
+    });
+  </script>
 </body>
 </html>
