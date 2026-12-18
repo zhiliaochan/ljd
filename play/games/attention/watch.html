@@ -987,6 +987,18 @@ window.LJ = window.LJ || {};
   function recordBest(id, value) {
     var m = LJ.META[id];
     if (!m) return false;
+
+    /* 练习记录：玩过几局、最近一次成绩、最近时间（成绩单页读取） */
+    try {
+      var raw = localStorage.getItem('lj_play_' + id);
+      var p = raw ? JSON.parse(raw) : {};
+      if (!p || typeof p !== 'object') p = {};
+      p.n = (p.n || 0) + 1;
+      p.last = value;
+      p.t = Date.now();
+      localStorage.setItem('lj_play_' + id, JSON.stringify(p));
+    } catch (e) {}
+
     var cur = getBest(id);
     var better = (cur == null) || (m.bestMode === 'min' ? value < cur : value > cur);
     if (better) {
@@ -1471,7 +1483,7 @@ window.LJ = window.LJ || {};
 
   LJ.register({
     id: 'watch', cat: 'attention', name: '盯住它', icon: '🥛',
-    desc: '三个杯子换来换去，盯住球在哪', tag: '注意力', time: '2 分钟', bestMode: 'max', bestUnit: ' 分',
+    desc: '三个杯子换来换去，盯住球在哪', tag: '注意力', time: '2 分钟', age: '4–7 岁', bestMode: 'max', bestUnit: ' 分',
     how: '球藏在一个杯子下面。杯子会换来换去三次，换完以后点你认为有球的那个。'
   }, function (root) {
     var s = startGame(root, 'watch');

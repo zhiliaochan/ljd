@@ -987,6 +987,18 @@ window.LJ = window.LJ || {};
   function recordBest(id, value) {
     var m = LJ.META[id];
     if (!m) return false;
+
+    /* 练习记录：玩过几局、最近一次成绩、最近时间（成绩单页读取） */
+    try {
+      var raw = localStorage.getItem('lj_play_' + id);
+      var p = raw ? JSON.parse(raw) : {};
+      if (!p || typeof p !== 'object') p = {};
+      p.n = (p.n || 0) + 1;
+      p.last = value;
+      p.t = Date.now();
+      localStorage.setItem('lj_play_' + id, JSON.stringify(p));
+    } catch (e) {}
+
     var cur = getBest(id);
     var better = (cur == null) || (m.bestMode === 'min' ? value < cur : value > cur);
     if (better) {
@@ -1472,7 +1484,7 @@ window.LJ = window.LJ || {};
 
   LJ.register({
     id: 'missing', cat: 'memory', name: '少了哪个', icon: '❓',
-    desc: '一排东西里，哪一个不见了', tag: '记忆力', time: '2 分钟', bestMode: 'max', bestUnit: ' 分',
+    desc: '一排东西里，哪一个不见了', tag: '记忆力', time: '2 分钟', age: '3–5 岁', bestMode: 'max', bestUnit: ' 分',
     how: '先看这一排东西，记住它们。等一下其中一个会不见，告诉我少了哪个。'
   }, function (root) {
     var s = startGame(root, 'missing');

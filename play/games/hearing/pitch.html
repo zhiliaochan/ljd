@@ -987,6 +987,18 @@ window.LJ = window.LJ || {};
   function recordBest(id, value) {
     var m = LJ.META[id];
     if (!m) return false;
+
+    /* 练习记录：玩过几局、最近一次成绩、最近时间（成绩单页读取） */
+    try {
+      var raw = localStorage.getItem('lj_play_' + id);
+      var p = raw ? JSON.parse(raw) : {};
+      if (!p || typeof p !== 'object') p = {};
+      p.n = (p.n || 0) + 1;
+      p.last = value;
+      p.t = Date.now();
+      localStorage.setItem('lj_play_' + id, JSON.stringify(p));
+    } catch (e) {}
+
     var cur = getBest(id);
     var better = (cur == null) || (m.bestMode === 'min' ? value < cur : value > cur);
     if (better) {
@@ -1540,7 +1552,7 @@ window.LJ = window.LJ || {};
 
   LJ.register({
     id: 'pitch', cat: 'hearing', name: '比高低', icon: '🎚️',
-    desc: '听两个音，第二个比第一个高还是低', tag: '听力', time: '2 分钟', bestMode: 'max', bestUnit: ' 分',
+    desc: '听两个音，第二个比第一个高还是低', tag: '听力', time: '2 分钟', age: '3–5 岁', bestMode: 'max', bestUnit: ' 分',
     how: '会先后响两个音。听第二个比第一个更高（更尖），还是更低（更沉）。点下面的「高」或「低」。'
   }, function (root) {
     var s = startGame(root, 'pitch');

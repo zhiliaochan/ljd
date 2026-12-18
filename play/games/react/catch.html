@@ -987,6 +987,18 @@ window.LJ = window.LJ || {};
   function recordBest(id, value) {
     var m = LJ.META[id];
     if (!m) return false;
+
+    /* 练习记录：玩过几局、最近一次成绩、最近时间（成绩单页读取） */
+    try {
+      var raw = localStorage.getItem('lj_play_' + id);
+      var p = raw ? JSON.parse(raw) : {};
+      if (!p || typeof p !== 'object') p = {};
+      p.n = (p.n || 0) + 1;
+      p.last = value;
+      p.t = Date.now();
+      localStorage.setItem('lj_play_' + id, JSON.stringify(p));
+    } catch (e) {}
+
     var cur = getBest(id);
     var better = (cur == null) || (m.bestMode === 'min' ? value < cur : value > cur);
     if (better) {
@@ -1472,7 +1484,7 @@ window.LJ = window.LJ || {};
   var ac = LJ.ac, instrumentNote = LJ.instrumentNote, playMelody = LJ.playMelody, clickSound = LJ.clickSound;
 
   LJ.register(
-{id:'catch', cat:'react', name:'接果果', icon:'🍎', desc:'移动篮子，接住掉下来的果子', tag:'反应', time:'1 分钟', bestMode:'max', bestUnit:' 个',
+{id:'catch', cat:'react', name:'接果果', icon:'🍎', desc:'移动篮子，接住掉下来的果子', tag:'反应', time:'1 分钟', age: '3–6 岁', bestMode:'max', bestUnit:' 个',
       how:'用手指在画面上左右滑动，或者按键盘左右键，让篮子接住果子。掉下去 3 个就结束，能撑满 45 秒最好。'},
     function (root) {
       var s = startGame(root, 'catch');

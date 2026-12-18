@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>红 · 小小逻辑岛</title>
-<meta name="description" content="红：字和颜色打架，只回答颜色。适合 4–7 岁，免费、不用注册。">
+<title>说什么颜色 · 小小逻辑岛</title>
+<meta name="description" content="说什么颜色：字和颜色打架，只回答颜色。适合 4–7 岁，免费、不用注册。">
 <style>
 html{background:#F4F7FF}
 :root{
@@ -987,6 +987,18 @@ window.LJ = window.LJ || {};
   function recordBest(id, value) {
     var m = LJ.META[id];
     if (!m) return false;
+
+    /* 练习记录：玩过几局、最近一次成绩、最近时间（成绩单页读取） */
+    try {
+      var raw = localStorage.getItem('lj_play_' + id);
+      var p = raw ? JSON.parse(raw) : {};
+      if (!p || typeof p !== 'object') p = {};
+      p.n = (p.n || 0) + 1;
+      p.last = value;
+      p.t = Date.now();
+      localStorage.setItem('lj_play_' + id, JSON.stringify(p));
+    } catch (e) {}
+
     var cur = getBest(id);
     var better = (cur == null) || (m.bestMode === 'min' ? value < cur : value > cur);
     if (better) {
@@ -1477,7 +1489,7 @@ window.LJ = window.LJ || {};
 
   LJ.register({
     id: 'colorword', cat: 'attention', name: '说什么颜色', icon: '🎨',
-    desc: '字和颜色打架，只回答颜色', tag: '注意力', time: '2 分钟', bestMode: 'max', bestUnit: ' 分',
+    desc: '字和颜色打架，只回答颜色', tag: '注意力', time: '2 分钟', age: '6–8 岁', bestMode: 'max', bestUnit: ' 分',
     how: '屏幕上会出现一个颜色的字，但字用的可能是别的颜色。不要念字，只说「这个字是什么颜色」。'
   }, function (root) {
     var s = startGame(root, 'colorword');

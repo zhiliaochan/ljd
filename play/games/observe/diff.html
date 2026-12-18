@@ -987,6 +987,18 @@ window.LJ = window.LJ || {};
   function recordBest(id, value) {
     var m = LJ.META[id];
     if (!m) return false;
+
+    /* 练习记录：玩过几局、最近一次成绩、最近时间（成绩单页读取） */
+    try {
+      var raw = localStorage.getItem('lj_play_' + id);
+      var p = raw ? JSON.parse(raw) : {};
+      if (!p || typeof p !== 'object') p = {};
+      p.n = (p.n || 0) + 1;
+      p.last = value;
+      p.t = Date.now();
+      localStorage.setItem('lj_play_' + id, JSON.stringify(p));
+    } catch (e) {}
+
     var cur = getBest(id);
     var better = (cur == null) || (m.bestMode === 'min' ? value < cur : value > cur);
     if (better) {
@@ -1524,7 +1536,7 @@ window.LJ = window.LJ || {};
   var ac = LJ.ac, instrumentNote = LJ.instrumentNote, playMelody = LJ.playMelody, clickSound = LJ.clickSound;
 
   LJ.register(
-{id:'diff', cat:'observe', name:'找不同', icon:'🔍', desc:'两幅图藏着 5 处不同，全部找出来', tag:'观察力', time:'2–3 分钟', bestMode:'min', bestUnit:'秒',
+{id:'diff', cat:'observe', name:'找不同', icon:'🔍', desc:'两幅图藏着 5 处不同，全部找出来', tag:'观察力', time:'2–3 分钟', age: '3–5 岁', bestMode:'min', bestUnit:'秒',
       how:'左右两张图有 5 处不一样。找到一处就点一下，两张图会一起标绿；点错了会轻轻摇一摇。'},
     function (root) {
       var s = startGame(root, 'diff');

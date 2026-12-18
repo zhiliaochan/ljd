@@ -987,6 +987,18 @@ window.LJ = window.LJ || {};
   function recordBest(id, value) {
     var m = LJ.META[id];
     if (!m) return false;
+
+    /* 练习记录：玩过几局、最近一次成绩、最近时间（成绩单页读取） */
+    try {
+      var raw = localStorage.getItem('lj_play_' + id);
+      var p = raw ? JSON.parse(raw) : {};
+      if (!p || typeof p !== 'object') p = {};
+      p.n = (p.n || 0) + 1;
+      p.last = value;
+      p.t = Date.now();
+      localStorage.setItem('lj_play_' + id, JSON.stringify(p));
+    } catch (e) {}
+
     var cur = getBest(id);
     var better = (cur == null) || (m.bestMode === 'min' ? value < cur : value > cur);
     if (better) {
@@ -1471,7 +1483,7 @@ window.LJ = window.LJ || {};
 
   LJ.register({
     id: 'digits', cat: 'memory', name: '记数字', icon: '🔢',
-    desc: '看一眼数字，选出刚才那一串', tag: '记忆力', time: '2 分钟', bestMode: 'max', bestUnit: ' 分',
+    desc: '看一眼数字，选出刚才那一串', tag: '记忆力', time: '2 分钟', age: '5–8 岁', bestMode: 'max', bestUnit: ' 分',
     how: '屏幕上会闪出一串数字，看清楚。数字藏起来后，从下面四个里选出刚才那一串。'
   }, function (root) {
     var s = startGame(root, 'digits');

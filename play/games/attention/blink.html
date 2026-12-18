@@ -987,6 +987,18 @@ window.LJ = window.LJ || {};
   function recordBest(id, value) {
     var m = LJ.META[id];
     if (!m) return false;
+
+    /* 练习记录：玩过几局、最近一次成绩、最近时间（成绩单页读取） */
+    try {
+      var raw = localStorage.getItem('lj_play_' + id);
+      var p = raw ? JSON.parse(raw) : {};
+      if (!p || typeof p !== 'object') p = {};
+      p.n = (p.n || 0) + 1;
+      p.last = value;
+      p.t = Date.now();
+      localStorage.setItem('lj_play_' + id, JSON.stringify(p));
+    } catch (e) {}
+
     var cur = getBest(id);
     var better = (cur == null) || (m.bestMode === 'min' ? value < cur : value > cur);
     if (better) {
@@ -1471,7 +1483,7 @@ window.LJ = window.LJ || {};
 
   LJ.register({
     id: 'blink', cat: 'attention', name: '亮点在哪', icon: '💡',
-    desc: '哪一格闪了一下，点它', tag: '注意力', time: '1–2 分钟', bestMode: 'max', bestUnit: ' 分',
+    desc: '哪一格闪了一下，点它', tag: '注意力', time: '1–2 分钟', age: '3–5 岁', bestMode: 'max', bestUnit: ' 分',
     how: '九个格子里会有一格突然亮一下，马上就黑。看清楚是哪个，然后点它。'
   }, function (root) {
     var s = startGame(root, 'blink');

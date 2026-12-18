@@ -987,6 +987,18 @@ window.LJ = window.LJ || {};
   function recordBest(id, value) {
     var m = LJ.META[id];
     if (!m) return false;
+
+    /* 练习记录：玩过几局、最近一次成绩、最近时间（成绩单页读取） */
+    try {
+      var raw = localStorage.getItem('lj_play_' + id);
+      var p = raw ? JSON.parse(raw) : {};
+      if (!p || typeof p !== 'object') p = {};
+      p.n = (p.n || 0) + 1;
+      p.last = value;
+      p.t = Date.now();
+      localStorage.setItem('lj_play_' + id, JSON.stringify(p));
+    } catch (e) {}
+
     var cur = getBest(id);
     var better = (cur == null) || (m.bestMode === 'min' ? value < cur : value > cur);
     if (better) {
@@ -1541,7 +1553,7 @@ window.LJ = window.LJ || {};
   var ac = LJ.ac, instrumentNote = LJ.instrumentNote, playMelody = LJ.playMelody, clickSound = LJ.clickSound;
 
   LJ.register(
-{id:'instrument', cat:'hearing', name:'找乐器', icon:'🎻', desc:'听一段旋律，猜出是哪种乐器', tag:'听力', time:'2 分钟', bestMode:'max', bestUnit:' 分',
+{id:'instrument', cat:'hearing', name:'找乐器', icon:'🎻', desc:'听一段旋律，猜出是哪种乐器', tag:'听力', time:'2 分钟', age: '3–6 岁', bestMode:'max', bestUnit:' 分',
       how:'点一下播放，听这段旋律用什么乐器演奏，再从四个选项里选。四个乐器的音色很不一样：钢琴清亮、小提琴绵长、吉他短促、鼓是咚咚声。'},
     function (root) {
       var s = startGame(root, 'instrument');

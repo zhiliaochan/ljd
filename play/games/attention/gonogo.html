@@ -987,6 +987,18 @@ window.LJ = window.LJ || {};
   function recordBest(id, value) {
     var m = LJ.META[id];
     if (!m) return false;
+
+    /* 练习记录：玩过几局、最近一次成绩、最近时间（成绩单页读取） */
+    try {
+      var raw = localStorage.getItem('lj_play_' + id);
+      var p = raw ? JSON.parse(raw) : {};
+      if (!p || typeof p !== 'object') p = {};
+      p.n = (p.n || 0) + 1;
+      p.last = value;
+      p.t = Date.now();
+      localStorage.setItem('lj_play_' + id, JSON.stringify(p));
+    } catch (e) {}
+
     var cur = getBest(id);
     var better = (cur == null) || (m.bestMode === 'min' ? value < cur : value > cur);
     if (better) {
@@ -1473,7 +1485,7 @@ window.LJ = window.LJ || {};
 
   LJ.register({
     id: 'gonogo', cat: 'attention', name: '该不该点', icon: '🐾',
-    desc: '小动物才点，水果要忍住', tag: '注意力', time: '2 分钟', bestMode: 'max', bestUnit: ' 分',
+    desc: '小动物才点，水果要忍住', tag: '注意力', time: '2 分钟', age: '3–5 岁', bestMode: 'max', bestUnit: ' 分',
     how: '看中间出现的东西：是小动物就快点它，是水果或别的东西就不要点，等它自己消失。'
   }, function (root) {
     var s = startGame(root, 'gonogo');
@@ -1553,7 +1565,7 @@ window.LJ = window.LJ || {};
   LJ.TOTAL = 51;
   LJ.CAT_HREF = "../../attention.html";
   LJ.ALL_HREF = '../../play.html';
-  LJ.NEXT = {"id":"colorword","name":"红","href":"../attention/colorword.html"};
+  LJ.NEXT = {"id":"colorword","name":"说什么颜色","href":"../attention/colorword.html"};
   LJ.boot();
 
   var app = document.getElementById('app');

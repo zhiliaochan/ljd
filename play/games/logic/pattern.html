@@ -987,6 +987,18 @@ window.LJ = window.LJ || {};
   function recordBest(id, value) {
     var m = LJ.META[id];
     if (!m) return false;
+
+    /* 练习记录：玩过几局、最近一次成绩、最近时间（成绩单页读取） */
+    try {
+      var raw = localStorage.getItem('lj_play_' + id);
+      var p = raw ? JSON.parse(raw) : {};
+      if (!p || typeof p !== 'object') p = {};
+      p.n = (p.n || 0) + 1;
+      p.last = value;
+      p.t = Date.now();
+      localStorage.setItem('lj_play_' + id, JSON.stringify(p));
+    } catch (e) {}
+
     var cur = getBest(id);
     var better = (cur == null) || (m.bestMode === 'min' ? value < cur : value > cur);
     if (better) {
@@ -1472,7 +1484,7 @@ window.LJ = window.LJ || {};
   var ac = LJ.ac, instrumentNote = LJ.instrumentNote, playMelody = LJ.playMelody, clickSound = LJ.clickSound;
 
   LJ.register(
-{id:'pattern', cat:'logic', name:'找规律', icon: '🧮', desc:'看图形排队的顺序，猜下一个', tag:'逻辑', time:'2–3 分钟', bestMode:'max', bestUnit:' 分',
+{id:'pattern', cat:'logic', name:'找规律', icon: '🧮', desc:'看图形排队的顺序，猜下一个', tag:'逻辑', time:'2–3 分钟', age: '3–6 岁', bestMode:'max', bestUnit:' 分',
       how:'图形按一定顺序排队，最后一个变成问号。先读出前面的顺序，再猜问号处应该是什么。'},
     function (root) {
       var s = startGame(root, 'pattern');

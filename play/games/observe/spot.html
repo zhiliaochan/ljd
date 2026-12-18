@@ -987,6 +987,18 @@ window.LJ = window.LJ || {};
   function recordBest(id, value) {
     var m = LJ.META[id];
     if (!m) return false;
+
+    /* 练习记录：玩过几局、最近一次成绩、最近时间（成绩单页读取） */
+    try {
+      var raw = localStorage.getItem('lj_play_' + id);
+      var p = raw ? JSON.parse(raw) : {};
+      if (!p || typeof p !== 'object') p = {};
+      p.n = (p.n || 0) + 1;
+      p.last = value;
+      p.t = Date.now();
+      localStorage.setItem('lj_play_' + id, JSON.stringify(p));
+    } catch (e) {}
+
     var cur = getBest(id);
     var better = (cur == null) || (m.bestMode === 'min' ? value < cur : value > cur);
     if (better) {
@@ -1524,7 +1536,7 @@ window.LJ = window.LJ || {};
 
   LJ.register({
     id: 'spot', cat: 'observe', name: '找一找', icon: '🔦',
-    desc: '一堆东西里，把目标都点出来', tag: '观察力', time: '2 分钟', bestMode: 'min', bestUnit: ' 次错',
+    desc: '一堆东西里，把目标都点出来', tag: '观察力', time: '2 分钟', age: '3–5 岁', bestMode: 'min', bestUnit: ' 次错',
     how: '格子里混着很多东西。把指定的那一种全都点出来，一共三个。'
   }, function (root) {
     var s = startGame(root, 'spot');

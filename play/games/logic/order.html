@@ -987,6 +987,18 @@ window.LJ = window.LJ || {};
   function recordBest(id, value) {
     var m = LJ.META[id];
     if (!m) return false;
+
+    /* 练习记录：玩过几局、最近一次成绩、最近时间（成绩单页读取） */
+    try {
+      var raw = localStorage.getItem('lj_play_' + id);
+      var p = raw ? JSON.parse(raw) : {};
+      if (!p || typeof p !== 'object') p = {};
+      p.n = (p.n || 0) + 1;
+      p.last = value;
+      p.t = Date.now();
+      localStorage.setItem('lj_play_' + id, JSON.stringify(p));
+    } catch (e) {}
+
     var cur = getBest(id);
     var better = (cur == null) || (m.bestMode === 'min' ? value < cur : value > cur);
     if (better) {
@@ -1472,7 +1484,7 @@ window.LJ = window.LJ || {};
   var ac = LJ.ac, instrumentNote = LJ.instrumentNote, playMelody = LJ.playMelody, clickSound = LJ.clickSound;
 
   LJ.register(
-{id:'order', cat:'logic', name:'排排座', icon:'🪑', desc:'按大小顺序，把队伍排整齐', tag:'逻辑', time:'2 分钟', bestMode:'min', bestUnit:'秒',
+{id:'order', cat:'logic', name:'排排座', icon:'🪑', desc:'按大小顺序，把队伍排整齐', tag:'逻辑', time:'2 分钟', age: '4–7 岁', bestMode:'min', bestUnit:'秒',
       how:'按题目要求，从小到大或从大到小依次点击。点对了会标上号码，点错了整队重来。'},
     function (root) {
       var s = startGame(root, 'order');

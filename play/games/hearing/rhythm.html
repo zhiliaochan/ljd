@@ -987,6 +987,18 @@ window.LJ = window.LJ || {};
   function recordBest(id, value) {
     var m = LJ.META[id];
     if (!m) return false;
+
+    /* 练习记录：玩过几局、最近一次成绩、最近时间（成绩单页读取） */
+    try {
+      var raw = localStorage.getItem('lj_play_' + id);
+      var p = raw ? JSON.parse(raw) : {};
+      if (!p || typeof p !== 'object') p = {};
+      p.n = (p.n || 0) + 1;
+      p.last = value;
+      p.t = Date.now();
+      localStorage.setItem('lj_play_' + id, JSON.stringify(p));
+    } catch (e) {}
+
     var cur = getBest(id);
     var better = (cur == null) || (m.bestMode === 'min' ? value < cur : value > cur);
     if (better) {
@@ -1541,7 +1553,7 @@ window.LJ = window.LJ || {};
   var ac = LJ.ac, instrumentNote = LJ.instrumentNote, playMelody = LJ.playMelody, clickSound = LJ.clickSound;
 
   LJ.register(
-{id:'rhythm', cat:'hearing', name:'打拍子', icon:'🥁', desc:'跟着节拍点 8 下，看看准不准', tag:'听力', time:'1–2 分钟', bestMode:'max', bestUnit:'%',
+{id:'rhythm', cat:'hearing', name:'打拍子', icon:'🥁', desc:'跟着节拍点 8 下，看看准不准', tag:'听力', time:'1–2 分钟', age: '3–6 岁', bestMode:'max', bestUnit:'%',
       how:'先听 4 拍前奏（第一拍更响），然后跟着圆圈里的节奏点 8 下。点得越贴近节拍，得分越高。'},
     function (root) {
       var s = startGame(root, 'rhythm');

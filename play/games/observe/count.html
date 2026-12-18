@@ -987,6 +987,18 @@ window.LJ = window.LJ || {};
   function recordBest(id, value) {
     var m = LJ.META[id];
     if (!m) return false;
+
+    /* 练习记录：玩过几局、最近一次成绩、最近时间（成绩单页读取） */
+    try {
+      var raw = localStorage.getItem('lj_play_' + id);
+      var p = raw ? JSON.parse(raw) : {};
+      if (!p || typeof p !== 'object') p = {};
+      p.n = (p.n || 0) + 1;
+      p.last = value;
+      p.t = Date.now();
+      localStorage.setItem('lj_play_' + id, JSON.stringify(p));
+    } catch (e) {}
+
     var cur = getBest(id);
     var better = (cur == null) || (m.bestMode === 'min' ? value < cur : value > cur);
     if (better) {
@@ -1524,7 +1536,7 @@ window.LJ = window.LJ || {};
 
   LJ.register({
     id: 'count', cat: 'observe', name: '数一数', icon: '🔢',
-    desc: '一眼看出有几个，点数字', tag: '观察力', time: '2 分钟', bestMode: 'max', bestUnit: ' 分',
+    desc: '一眼看出有几个，点数字', tag: '观察力', time: '2 分钟', age: '3–4 岁', bestMode: 'max', bestUnit: ' 分',
     how: '中间会出现一堆一样的东西。数一数有几个，再点下面的数字。'
   }, function (root) {
     var s = startGame(root, 'count');
@@ -1615,7 +1627,7 @@ window.LJ = window.LJ || {};
   LJ.TOTAL = 51;
   LJ.CAT_HREF = "../../observe.html";
   LJ.ALL_HREF = '../../play.html';
-  LJ.NEXT = {"id":"shapeCount","name":"圆","href":"../observe/shapeCount.html"};
+  LJ.NEXT = {"id":"shapeCount","name":"数图形","href":"../observe/shapeCount.html"};
   LJ.boot();
 
   var app = document.getElementById('app');
