@@ -4,7 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>佳栋成长乐园</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23ff7a3d'/%3E%3Ctext x='50' y='60' font-size='54' text-anchor='middle' fill='%23fff' font-family='sans-serif'%3E乐%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://sf3-scmcdn-cn.feishucdn.com" crossorigin>
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=ZCOOL+QingKe+HuangYou&display=swap">
 <style>
@@ -14,7 +13,7 @@
     font-style: normal;
     font-weight: 400;
     font-display: swap;
-    src: url("play/assets/zcool-qingke-huangyou.ttf") format("truetype");
+    src: url("assets/zcool-qingke-huangyou.ttf") format("truetype");
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -27,7 +26,7 @@
     flex-direction: column;
     align-items: center;
     justify-content: space-between;
-    padding: 24px 18px 22px;
+    padding: 40px 20px 28px;
     overflow-x: hidden;
     position: relative;
   }
@@ -104,13 +103,38 @@
     letter-spacing: 3px;
   }
 
-  /* 四个圆圈 */
+  /* 精选问答入口（标题下方、圆圈上方） */
+  .qa-entry {
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 22px 0 0;
+    padding: 10px 26px;
+    border-radius: 999px;
+    border: 1px solid rgba(120,100,80,.22);
+    background: rgba(255,255,255,.7);
+    color: #4a6fa5;
+    font-size: clamp(14px, 2.2vw, 16px);
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-decoration: none;
+    transition: background .25s, color .25s, transform .25s, box-shadow .25s;
+  }
+  .qa-entry:hover {
+    background: #fff;
+    color: #1d4ed8;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px rgba(90,130,190,.22);
+  }
+
+  /* 六个圆圈 */
   .stage {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: clamp(18px, 3.4vw, 42px);
     z-index: 1;
-    margin: 14px 0;
+    margin: 26px 0 34px;
   }
 
   .circle {
@@ -216,136 +240,6 @@
 
   .contact a:hover { color: #1d4ed8; }
 
-  .unlock-note {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    margin-left: 10px;
-    padding: 7px 14px;
-    border-radius: 999px;
-    border: 1px solid rgba(180,150,120,.4);
-    background: rgba(255,255,255,.8);
-    font-family: inherit;
-    font-size: 12.5px;
-    font-weight: 600;
-    color: #8a6a45;
-    cursor: pointer;
-    transition: .2s;
-  }
-  .unlock-note:hover { background: #fff; color: #c2560f; border-color: rgba(194,86,15,.4); }
-  html.lj-unlocked .unlock-note { color: #0B8A55; border-color: rgba(11,138,85,.35); background: rgba(226,247,236,.9); }
-
-
-  /* ===== 公告栏 ===== */
-  .notice {
-    width: 100%;
-    max-width: 560px;
-    z-index: 1;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    margin: clamp(10px, 2vw, 16px) 0 0;
-  }
-  .notice:empty { display: none; }
-
-  .notice-item {
-    display: flex;
-    align-items: flex-start;
-    gap: 11px;
-    padding: 13px 13px 13px 14px;
-    border-radius: 18px;
-    background: rgba(255,255,255,.88);
-    border: 1px solid rgba(200,170,140,.34);
-    box-shadow: 0 12px 26px -20px rgba(120,80,40,.55);
-    -webkit-backdrop-filter: blur(8px);
-    backdrop-filter: blur(8px);
-    animation: noticeIn .5s cubic-bezier(.34,1.4,.64,1) both;
-  }
-  @keyframes noticeIn {
-    from { opacity: 0; transform: translateY(-10px) scale(.98); }
-    to   { opacity: 1; transform: none; }
-  }
-
-  .notice-ico {
-    flex: none;
-    width: 32px; height: 32px;
-    border-radius: 11px;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 16px;
-    line-height: 1;
-  }
-  .notice-item.t-update .notice-ico { background: #e6f0ff; }
-  .notice-item.t-info   .notice-ico { background: #fff3d9; }
-  .notice-item.t-warn   .notice-ico { background: #ffe5e5; }
-
-  .notice-main { flex: 1; min-width: 0; }
-
-  .notice-title {
-    display: flex; align-items: center; gap: 7px;
-    font-size: 14.5px;
-    font-weight: 800;
-    color: #4a3623;
-    line-height: 1.35;
-  }
-  .notice-badge {
-    flex: none;
-    font-size: 10px;
-    font-weight: 800;
-    padding: 2px 7px;
-    border-radius: 999px;
-    letter-spacing: .02em;
-  }
-  .t-update .notice-badge { background: #2f8bff; color: #fff; }
-  .t-info   .notice-badge { background: #fde9b3; color: #8a6a12; }
-  .t-warn   .notice-badge { background: #ef4444; color: #fff; }
-
-  .notice-body {
-    margin: 5px 0 0;
-    font-size: 12.8px;
-    line-height: 1.72;
-    color: #7a6449;
-    word-break: break-word;
-  }
-
-  .notice-go {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    margin-top: 9px;
-    padding: 7px 14px;
-    border-radius: 999px;
-    font-size: 12.5px;
-    font-weight: 800;
-    color: #fff;
-    text-decoration: none;
-    background: linear-gradient(135deg, #ff8a3d, #ff5a8a);
-    box-shadow: 0 10px 20px -14px rgba(255,110,90,.95);
-  }
-  .notice-go:active { transform: scale(.98); }
-
-  .notice-item.is-fresh {
-    border-color: rgba(255,140,60,.5);
-    background: linear-gradient(180deg, #fff8f2 0%, rgba(255,255,255,.92) 70%);
-    box-shadow: 0 16px 32px -20px rgba(240,110,50,.62);
-  }
-
-  .notice-ul {
-    margin: 6px 0 0;
-    padding-left: 15px;
-    list-style: disc;
-  }
-  .notice-ul li {
-    font-size: 12.6px;
-    line-height: 1.7;
-    color: #7a6449;
-    margin-bottom: 1px;
-  }
-
-
-  @media (prefers-reduced-motion: reduce) {
-    .notice-item { animation: none; }
-  }
-
   @media (min-width: 760px) {
     .stage { grid-template-columns: repeat(3, 1fr); }
   }
@@ -367,18 +261,17 @@
     <span class="subtitle">玩中学 · 学中练 · 练中测</span>
   </header>
 
-
-  <!-- ===== 公告栏（内容改 notice.js） ===== -->
-  <section class="notice" id="noticeBox" aria-live="polite"></section>
+  <!-- ===== 精选问答入口：标题下方、圆圈上方 ===== -->
+  <a class="qa-entry" href="qa.html">📖 家长精选问答</a>
 
   <!-- ===== 功能圆圈 ===== -->
   <div class="stage">
-    <a class="circle c-wan" href="play/play.html"><span>玩</span></a>
-    <a class="circle c-xue" href="study/study.html"><span>学</span></a>
-    <a class="circle c-lian" href="exercise/exercise.html"><span>练</span></a>
-    <a class="circle c-ce" href="test/test.html"><span>测</span></a>
-    <a class="circle c-ting" href="listen/listen.html"><span>听</span></a>
-    <a class="circle c-kan" href="watch/watch.html"><span>看</span></a>
+    <a class="circle c-wan" href="wan.html"><span>玩</span></a>
+    <a class="circle c-xue" href="wan.html"><span>学</span></a>
+    <a class="circle c-lian" href="wan.html"><span>练</span></a>
+    <a class="circle c-ce" href="wan.html"><span>测</span></a>
+    <a class="circle c-ting" href="wan.html"><span>听</span></a>
+    <a class="circle c-kan" href="wan.html"><span>看</span></a>
   </div>
 
   <!-- ===== 底部信息 ===== -->
@@ -386,166 +279,7 @@
     <span class="brand">家栋教培工作室</span>
     <div class="contact">
       <a class="about" href="about.html">关于我们</a>
-      <button class="unlock-note" type="button" data-lj-unlock>已报名？输入解锁码</button>
     </div>
   </footer>
-  <script src="notice.js"></script>
-  <script>
-  (function () {
-    var box = document.getElementById('noticeBox');
-    if (!box) return;
-
-    var CFG = window.LJ_APP || {};
-    var today = new Date();
-    today.setHours(0, 0, 0, 0);
-    var ICON = { update: '\u2728', info: '\ud83d\udce2', warn: '\u26a0\ufe0f' };
-    var BADGE = { update: '\u66f4\u65b0', info: '\u901a\u77e5', warn: '\u91cd\u8981' };
-
-    /* 当前是不是 APP、装的是哪个版本：JS 接口 > UA > 网址参数 */
-    function appVersion() {
-      try {
-        if (window.JDApp) {
-          var v = typeof window.JDApp.version === 'function' ? window.JDApp.version() : window.JDApp.version;
-          if (v) return String(v).replace(/^v/i, '');
-        }
-      } catch (e) {}
-      var m = navigator.userAgent.match(/JDLjd\/([\d.]+)/i);
-      if (m) return m[1];
-      try {
-        var q = new URLSearchParams(location.search).get('v');
-        if (q && /^\d+(\.\d+)*$/.test(q)) return q;
-      } catch (e) {}
-      return null;
-    }
-
-    function cmp(a, b) {
-      var x = String(a).split('.'), y = String(b).split('.');
-      var n = Math.max(x.length, y.length);
-      for (var i = 0; i < n; i++) {
-        var pv = parseInt(x[i] || '0', 10) || 0;
-        var qv = parseInt(y[i] || '0', 10) || 0;
-        if (pv !== qv) return pv < qv ? -1 : 1;
-      }
-      return 0;
-    }
-
-    function esc(t) {
-      return String(t).replace(/[&<>"]/g, function (c) {
-        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
-      });
-    }
-
-    function bodyHtml(body) {
-      if (!body) return '';
-      if (Object.prototype.toString.call(body) === '[object Array]') {
-        return '<ul class="notice-ul">' + body.map(function (t) {
-          return '<li>' + esc(t) + '</li>';
-        }).join('') + '</ul>';
-      }
-      return esc(body);
-    }
-
-    function render(n, prepend) {
-      var type = ICON[n.type] ? n.type : 'info';
-      var el = document.createElement('div');
-      el.className = 'notice-item t-' + type + (n.fresh ? ' is-fresh' : '');
-      var go = '';
-      if (n.action && n.href) {
-        go = '<a class="notice-go" href="' + esc(n.href) + '"' +
-             (n.download ? ' download' : ' target="_blank" rel="noopener"') +
-             '>' + esc(n.action) + ' \u2192</a>';
-      }
-      el.innerHTML =
-        '<span class="notice-ico">' + ICON[type] + '</span>' +
-        '<div class="notice-main">' +
-          '<div class="notice-title"><span>' + esc(n.title) + '</span>' +
-            '<span class="notice-badge">' + esc(n.badge || BADGE[type]) + '</span></div>' +
-          '<p class="notice-body">' + bodyHtml(n.body) + '</p>' + go +
-        '</div>';
-      if (prepend && box.firstChild) box.insertBefore(el, box.firstChild);
-      else box.appendChild(el);
-    }
-
-    /* 1. 日常通知：网页和 APP 都看 */
-    var ver = appVersion();
-    var isApp = !!ver;
-    (window.LJ_NOTICE || []).slice(0, 3).forEach(function (n) {
-      if (!n || !n.id || !n.title) return;
-      if (n.only === 'app' && !isApp) return;
-      if (n.only === 'web' && isApp) return;
-      if (n.until) {
-        var u = new Date(n.until + 'T23:59:59');
-        if (!isNaN(u.getTime()) && u < today) return;
-      }
-      render(n, false);
-    });
-
-    /* 2. 只有 APP 才查新版本（网页版随时是最新的） */
-    if (!isApp) return;
-
-    /* 1.5 首次安装上报：只报一次，用来统计真实装机量 */
-    (function () {
-      var KEY = 'lj_install_ping';
-      try { if (localStorage.getItem(KEY)) return; } catch (e) { return; }
-      var EP = CFG.pingUrl;
-      if (!EP) return;
-
-      var did;
-      try {
-        did = localStorage.getItem('lj_did');
-        if (!did) {
-          did = 'd' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
-          localStorage.setItem('lj_did', did);
-        }
-      } catch (e) { did = 'x' + Date.now().toString(36); }
-
-      var ch = 'app';
-      try {
-        var q = new URLSearchParams(location.search).get('ch');
-        if (q) ch = q.slice(0, 24);
-      } catch (e) {}
-
-      var u = EP + (EP.indexOf('?') >= 0 ? '&' : '?') +
-              'act=install&v=' + encodeURIComponent(ver) +
-              '&id=' + encodeURIComponent(did) +
-              '&ch=' + encodeURIComponent(ch) +
-              '&t=' + Date.now();
-
-      fetch(u, { mode: 'no-cors', cache: 'no-store' })
-        .then(function () { try { localStorage.setItem(KEY, '1'); } catch (e) {} })
-        .catch(function () {});   /* 没网就不标记，下次打开再试 */
-    })();
-
-    function afterVer(d) {
-      if (!d || !d.latest) return;
-      if (cmp(ver, d.latest) >= 0) return;
-      render({
-        type: 'update',
-        badge: '\u65b0\u7248\u672c',
-        fresh: true,
-        title: '\u53d1\u73b0\u65b0\u7248\u672c ' + d.latest + '\uff08\u4f60\u88c5\u7684\u662f ' + ver + '\uff09',
-        body: d.notes && d.notes.length ? d.notes : '\u6709\u65b0\u7248\u672c\u53ef\u4ee5\u66f4\u65b0\u4e86\u3002',
-        action: '\u7acb\u5373\u66f4\u65b0' + (d.size ? ' \u00b7 ' + d.size : ''),
-        href: d.url || (CFG.fallback && CFG.fallback.url),
-        download: true
-      }, true);
-    }
-
-    if (!CFG.versionUrl) { afterVer(CFG.fallback); return; }
-
-    var done = false;
-    var timer = setTimeout(function () {
-      if (done) return;
-      done = true;
-      afterVer(CFG.fallback);
-    }, 2500);
-
-    fetch(CFG.versionUrl, { cache: 'no-store' })
-      .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
-      .then(function (d) { if (done) return; done = true; clearTimeout(timer); afterVer(d); })
-      .catch(function () { if (done) return; done = true; clearTimeout(timer); afterVer(CFG.fallback); });
-  })();
-  </script>
-<script src="lock.js"></script>
 </body>
 </html>

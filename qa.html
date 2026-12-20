@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>家长精选问答 - 佳栋成长乐园</title>
+<link rel="preconnect" href="https://sf3-scmcdn-cn.feishucdn.com" crossorigin>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=ZCOOL+QingKe+HuangYou&display=swap">
+<style>
+  @font-face {
+    font-family: "ZCOOL QingKe Local";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("assets/zcool-qingke-huangyou.ttf") format("truetype");
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    min-height: 100vh;
+    font-family: "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", "Noto Sans SC", sans-serif;
+    background: linear-gradient(160deg, #fff7e6 0%, #ffeaf2 45%, #e6f3ff 100%);
+    padding: 32px 20px 40px;
+    color: #3a332c;
+  }
+
+  .wrap { max-width: 700px; margin: 0 auto; }
+
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+  }
+
+  .back {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 18px;
+    border-radius: 999px;
+    border: 1px solid rgba(120,100,80,.28);
+    background: rgba(255,255,255,.62);
+    color: #6b5c4f;
+    font-size: 14px;
+    letter-spacing: 1px;
+    text-decoration: none;
+    transition: background .25s, color .25s, transform .25s;
+  }
+  .back:hover { background: #fff; color: #c2560f; transform: translateY(-2px); }
+
+  h1 {
+    font-family: "ZCOOL QingKe Local", "ZCOOL QingKe HuangYou", "站酷庆科黄油体", "PingFang SC", "Microsoft YaHei", sans-serif;
+    font-size: clamp(28px, 5.6vw, 40px);
+    font-weight: 400;
+    letter-spacing: 4px;
+    text-align: center;
+    background: linear-gradient(92deg, #ff7a1a, #ff3d7f 50%, #2f8bff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin-bottom: 6px;
+  }
+
+  .desc {
+    text-align: center;
+    color: #9a6b3d;
+    font-size: 14px;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+  }
+
+  /* 回答团队 */
+  .team {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 10px;
+    margin-bottom: 28px;
+  }
+  .team span {
+    padding: 5px 13px;
+    border-radius: 12px;
+    background: rgba(255,255,255,.72);
+    border: 1px solid rgba(200,170,140,.3);
+    color: #7a5a3a;
+    font-size: 13px;
+    letter-spacing: 1px;
+  }
+
+  .item {
+    background: rgba(255,255,255,.86);
+    border-radius: 16px;
+    margin-bottom: 16px;
+    overflow: hidden;
+    box-shadow: 0 6px 18px rgba(120,90,60,.12);
+  }
+
+  .tag {
+    display: inline-block;
+    background: #3498db;
+    color: #fff;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    letter-spacing: 1px;
+    margin: 14px 20px 0;
+  }
+
+  .q {
+    padding: 14px 20px;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: clamp(15px, 2.6vw, 17px);
+    color: #2c2620;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .q .arrow {
+    flex-shrink: 0;
+    color: #b98a5a;
+    font-size: 18px;
+    transition: transform .25s;
+  }
+  .q.open .arrow { transform: rotate(180deg); }
+
+  .a {
+    padding: 0 20px;
+    color: #4a4138;
+    line-height: 1.8;
+    font-size: clamp(14px, 2.4vw, 15px);
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height .3s ease, padding .3s ease;
+  }
+  .a.show { max-height: 500px; padding: 0 20px 18px 20px; }
+
+  .author-row { display: flex; justify-content: flex-end; margin-top: 10px; }
+  .author {
+    padding: 3px 12px;
+    border-radius: 12px;
+    font-size: 12px;
+    letter-spacing: 1px;
+  }
+  /* 10 类角色配色 */
+  .author-psy    { background:#ece4fb; color:#6b3fc4; }  /* 隽雅博士 · 儿童心理 */
+  .author-lead   { background:#e2edff; color:#2a63d6; }  /* 林园长 · 幼小衔接 */
+  .author-habit  { background:#fdeee0; color:#f05a1e; }  /* 韩老师 · 带班习惯 */
+  .author-lang   { background:#ffe7f0; color:#d13d7f; }  /* 苏老师 · 语言阅读 */
+  .author-health { background:#e2f6ec; color:#159a67; }  /* 陈医生 · 儿童保健 */
+  .author-social { background:#e0f4f6; color:#0e8f9c; }  /* 周老师 · 社交游戏 */
+  .author-focus  { background:#e6e9fb; color:#4a5fc1; }  /* 方老师 · 专注学习力 */
+  .author-sport  { background:#ffe6e1; color:#e0452e; }  /* 张老师 · 运动体能 */
+  .author-craft  { background:#fbf1dc; color:#a8761a; }  /* 李老师 · 手工灵巧手 */
+  .author-nutri  { background:#eef4d8; color:#7a9a1a; }  /* 王顾问 · 营养搭配 */
+
+  .tip {
+    margin-top: 28px;
+    text-align: center;
+    color: #8a7d70;
+    font-size: 13px;
+    line-height: 1.7;
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <a class="back" href="index.html">← 返回乐园</a>
+    </div>
+
+    <h1>家长精选问答</h1>
+    <p class="desc">来自家长们常问的育儿问题，整理成参考建议</p>
+
+    <div class="team">
+      <span>隽雅博士 · 儿童心理</span>
+      <span>林园长 · 幼小衔接</span>
+      <span>韩老师 · 带班习惯</span>
+      <span>苏老师 · 语言阅读</span>
+      <span>陈医生 · 儿童保健</span>
+      <span>周老师 · 社交游戏</span>
+      <span>方老师 · 专注学习力</span>
+      <span>张老师 · 运动体能</span>
+      <span>李老师 · 手工灵巧手</span>
+      <span>王顾问 · 营养搭配</span>
+    </div>
+
+    <!-- 条目模板：复制一段 .item 即可新增；回答人改 .author 及配色类 -->
+
+    <div class="item">
+      <span class="tag">专注力</span>
+      <div class="q">孩子坐不住，怎么引导？ <span class="arrow">▾</span></div>
+      <div class="a">先缩短任务时长，以孩子能坚持完成的时间为起点，完成后及时肯定；减少桌面多余玩具干扰，多用游戏化方式练习，不要反复催促指责。
+        <div class="author-row"><span class="author author-focus">回答 · 方老师</span></div>
+      </div>
+    </div>
+
+    <div class="item">
+      <span class="tag">专注力</span>
+      <div class="q">写一会儿就东张西望怎么办？ <span class="arrow">▾</span></div>
+      <div class="a">把任务拆成一小段一小段，做完一件再给下一件；周围只留当前要用的东西，完成后给一点放松时间，比全程盯着效果更好。
+        <div class="author-row"><span class="author author-focus">回答 · 方老师</span></div>
+      </div>
+    </div>
+
+    <div class="item">
+      <span class="tag">专注力</span>
+      <div class="q">做事容易半途而废，怎么培养坚持力？ <span class="arrow">▾</span></div>
+      <div class="a">先降低难度让孩子能完成一次，尝到成就感再慢慢加长；中途想放弃时陪他再坚持一小步，而不是直接替他做完。
+        <div class="author-row"><span class="author author-psy">回答 · 隽雅博士</span></div>
+      </div>
+    </div>
+
+    <div class="item">
+      <span class="tag">专注力</span>
+      <div class="q">做事拖拉磨蹭，催一下动一下？ <span class="arrow">▾</span></div>
+      <div class="a">把要求改成具体的小动作（“先把书翻到这一页”），用沙漏或倒计时给时间感；完成后及时反馈，少用反复催促代替指令。
+        <div class="author-row"><span class="author author-focus">回答 · 方老师</span></div>
+      </div>
+    </div>
+
+    <div class="item">
+      <span class="tag">专注力</span>
+      <div class="q">一点声音就分心，怎么办？ <span class="arrow">▾</span></div>
+      <div class="a">学习和玩耍时先减少背景杂音，分开“专注时间”和“自由时间”；用短时专注训练慢慢拉长，避免一边看电视一边做事。
+        <div class="author-row"><span class="author author-focus">回答 · 方老师</span></div>
+      </div>
+    </div>
+
+    <div class="item">
+      <span class="tag">专注力</span>
+      <div class="q">一遇到难题就想放弃？ <span class="arrow">▾</span></div>
+      <div class="a">先帮他把难题拆成能下手的小步，让他先尝到“做出来”的感觉；多肯定过程中的尝试，而不是只夸结果聪明。
+        <div class="author-row"><span class="author author-psy">回答 · 隽雅博士</span></div>
+      </div>
+    </div>
+
+    <div class="item">
+      <span class="tag">情绪管理</span>
+      <div class="q">孩子容易发脾气哭闹怎么办？ <span class="arrow">▾</span></div>
+      <div class="a">先接纳情绪，不要制止“不许哭”，等平静下来再沟通；帮孩子说出感受，慢慢教他表达需求，而不是靠哭闹解决问题。
+        <div class="author-row"><span class="author author-psy">回答 · 隽雅博士</span></div>
+      </div>
+    </div>
+
+    <div class="item">
+      <span class="tag">情绪管理</span>
+      <div class="q">受一点委屈就哭，怎么引导？ <span class="arrow">▾</span></div>
+      <div class="a">先共情他的难过，再陪他分清“哪些是误会、哪些是自己的责任”；事后教他一句能说出口的话，比一味安慰更能帮他长自信。
+        <div class="author-row"><span class="author author-social">回答 · 周老师</span></div>
+      </div>
+    </div>
+
+    <div class="item">
+      <span class="tag">情绪管理</span>
+      <div class="q">抢玩具就动手，怎么办？ <span class="arrow">▾</span></div>
+      <div class="a">第一时间拉开、制止打人，再蹲下来告诉孩子可以说“我也想玩，轮流好吗”；情绪平静后一起复盘，平时多玩需要轮流等待的小游戏。
+        <div class="author-row"><span class="author author-social">回答 · 周老师</span></div>
+      </div>
+    </div>
+
+    <div class="item">
+      <span class="tag">情绪管理</span>
+      <div class="q">胆小、怕黑怕生人怎么办？ <span class="arrow">▾</span></div>
+      <div class="a">不强迫他立刻面对，先陪伴、再慢慢靠近；用小故事和角色扮演降低恐惧，给他可控的安全感，害怕会随阅历逐渐减轻。
+        <div class="author-row"><span class="author author-psy">回答 · 隽雅博士</span></div>
+      </div>
+    </div>
+
+    <div class="item">
+      <span class="tag">情绪管理</span>
+      <div class="q">嫉妒弟弟妹妹被偏爱？ <span class="arrow">▾</span></div>
+      <div class="a">先承认他“也想被多关注”的心情，再留出只属于他的专属时间；不拿两个孩子比较，让他感受到爱不会被分走。
+        <div class="author-row"><span class="author author-psy">回答 · 隽雅博士</span></div>
+      </div>
+    </div>
+
+    <div class="item">
+      <span class="tag">情绪管理</span>
+      <div class="q">情绪上来谁劝都不听？ <span class="arrow">▾</span></div>
+      <div class="a">先离开冲突现场、陪他平复呼吸，等情绪降下来再讲道理；正在气头上时不辩论、不惩罚，事后再一起复盘刚才的事。
+        <div class="author-row"><span class="author author-psy">回答 · 隽雅博士</span></div>
+      </div>
+    </div>
+
+    <div class="item">
+      <span class="tag">情绪管理</span>
+      <div class="q">输了游戏就耍赖生气？ <span class="arrow">▾</span></div>
+      <div class="a">先接纳他的失落，再明确规则不能因输赢改变；平时玩一些轻松的小游戏，示范“输了也没关系，再来一局”，慢慢提升抗挫力。
+        <div class="author-row"><span class="author author-social">回答 · 周老师</span></div>
+      </div>
+    </div>
+
+    <div class="item">
+      <span class="tag">幼小衔接</span>
+      <div class="q">要不要提前学认字算数？ <span class="arrow">▾</span></div>
+      <div class="a">优先保护兴趣，重点培养倾听习惯、手部力量、规则意识；不建议超前大量刷题，避免提前厌学。
+        <div class="author-row"><span class="author author-lead">回答 · 林园长</span></div>
+      </div>
+    </div>
+
+    <div class="item">
+      <span class="tag">幼小衔接</span>
+      <div class="q">入学前要重点准备哪些能力？ <span class="arrow">▾</span></div>
+      <div class="a">重点是能听懂指令、自己穿衣如厕、整理物品、敢于提问，以及坐得住一小段时间；这些比提前认多少字更影响入学适应。
+        <div class="author-row"><span class="author author-lead">回答 · 林园长</span></div>
+      </div>
+    </div>
+
+    <div class="item">
+      <span class="tag">幼小衔接</span>
+      <div class="q">上课听不懂、坐不住，上小学跟得上吗？ <span class="arrow">▾</span></div>
+      <div class="a">先别贴“跟不上”的标签，回家把课堂内容拆成小游戏复习；注意力和规则感慢慢练，多数孩子一两个月就能适应，持续困难再找专业评估。
+        <div class="author-row"><span class="author author-psy">回答 · 隽雅博士</span></div>
+      </div>
+    </div>
+
+    <div class="item">
+      <span class="tag">幼小衔接</span>
+      <div class="q">要不要提前学拼音、写字？ <span class="arrow">▾</span></div>
+      <div class="a">可以做语音认读、握笔涂鸦等兴趣铺垫，但不建议机械抄写、提前刷拼音题；重点是手部力量和倾听习惯，避免开学后因重复学习而走神。
+        <div class="author-row"><span class="author author-lead">回答 · 林园长</span></div>
+      </div>
+    </div>
+
+    <div class="item">
+      <span class="tag">幼小衔接</span>
+      <div class="q">规则感差，小学能适应吗？ <span class="arrow">▾</span></div>
+      <div class="a">先在家建立固定作息和简单规则，练习排队、等待、举手发言；规则感可以在集体生活中慢慢养成，入园入托是很好的练习机会。
+        <div class="author-row"><span class="author author-lead">回答 · 林园长</span></div>
+      </div>
+    </div>
+
+    <div class="item">
+      <span class="tag">幼小衔接</span>
+      <div class="q">大班要不要报超前学习班？ <span class="arrow">▾</span></div>
+      <div class="a">比起超前学知识，更建议保留户外活动和自主游戏的时间；过度提前学习可能消磨学习兴趣，入学后的后劲往往来自习惯和好奇心。
+        <div class="author-row"><span class="author author-psy">回答 · 隽雅博士</span></div>
+      </div>
+    </div>
+
+    <div class="item">
+      <span class="tag">习惯养成</span>
+      <div class="q">吃饭慢、边吃边玩，怎么纠正？ <span class="arrow">▾</span></div>
+      <div class="a">固定餐桌和用餐时间，不收玩具、不开电视；时间到就收餐，不追喂。让孩子自己拿勺，吃完再自由活动，饿一两顿不必担心。
+        <div class="author-row"><span class="author author-health">回答 · 陈医生</span></div>
+      </div>
+    </div>
+
+    <div class="item">
+      <span class="tag">习惯养成</span>
+      <div class="q">晚上不肯睡、早上起不来怎么办？ <span class="arrow">▾</span></div>
+      <div class="a">提前半小时做安静过渡：调暗灯光、讲故事、收玩具；固定起床时间，早晨拉开窗帘、叫醒方式温柔一致，作息会逐渐往前调。
+        <div class="author-row"><span class="author author-habit">回答 · 韩老师</span></div>
+      </div>
+    </div>
+
+    <div class="item">
+      <span class="tag">习惯养成</span>
+      <div class="q">不爱收拾玩具，用完乱扔怎么办？ <span class="arrow">▾</span></div>
+      <div class="a">把“收玩具”变成游戏和固定流程，孩子玩完一起收；用具象的收纳筐和图片标签，鼓励他放回原位，而不是大人跟在后面替他收拾。
+        <div class="author-row"><span class="author author-habit">回答 · 韩老师</span></div>
+      </div>
+    </div>
+
+    <div class="item">
+      <span class="tag">习惯养成</span>
+      <div class="q">抗拒刷牙、洗漱怎么办？ <span class="arrow">▾</span></div>
+      <div class="a">把洗漱变成固定流程和小游戏，允许他自己动手；用儿歌、计时器增加趣味，家长和他一起刷，多鼓励少强迫，慢慢形成习惯。
+        <div class="author-row"><span class="author author-habit">回答 · 韩老师</span></div>
+      </div>
+    </div>
+
+    <div class="item">
+      <span class="tag">习惯养成</span>
+      <div class="q">上厕所憋不住、不会自主如厕？ <span class="arrow">▾</span></div>
+      <div class="a">先观察排便规律，定时提醒上厕所，不指责尿裤子；减少紧张，给孩子充足练习时间，若长期频繁尿裤或便秘，建议就医评估。
+        <div class="author-row"><span class="author author-health">回答 · 陈医生</span></div>
+      </div>
+    </div>
+
+    <div class="item">
+      <span class="tag">习惯养成</span>
+      <div class="q">做事丢三落四怎么办？ <span class="arrow">▾</span></div>
+      <div class="a">出门前列一张简单清单，睡前一起收拾第二天要用的东西；给物品固定位置，让他自己检查，家长少代劳，责任感会在反复练习中建立。
+        <div class="author-row"><span class="author author-habit">回答 · 韩老师</span></div>
+      </div>
+    </div>
+
+    <div class="item">
+      <span class="tag">习惯养成</span>
+      <div class="q">一回家就想先玩，不肯先做事？ <span class="arrow">▾</span></div>
+      <div class="a">把任务拆小、放在精力好的时候先做，完成后再安心玩；用固定流程（回家—喝水—小任务—自由玩）代替每天口头拉锯。
+        <div class="author-row"><span class="author author-habit">回答 · 韩老师</span></div>
+      </div>
+    </div>
+
+    <div class="item">
+      <span class="tag">社交合作</span>
+      <div class="q">孩子胆小，不敢和小朋友一起玩怎么办？ <span class="arrow">▾</span></div>
+      <div class="a">不强迫他立刻加入，先在旁边看、再一起玩熟悉的玩具；从一对一熟悉的小朋友开始，家长陪着互动，慢慢扩大社交圈。
+        <div class="author-row"><span class="author author-social">回答 · 周老师</span></div>
+      </div>
+    </div>
+
+    <div class="item">
+      <span class="tag">社交合作</span>
+      <div class="q">被同伴孤立或抢不到玩具，怎么帮他？ <span class="arrow">▾</span></div>
+      <div class="a">先安抚情绪，再教他具体办法：主动加入、交换玩具、轮流等待；回家复盘被拒绝的情况，练习表达和求助，必要时和老师沟通配合。
+        <div class="author-row"><span class="author author-social">回答 · 周老师</span></div>
+      </div>
+    </div>
+
+    <div class="item">
+      <span class="tag">社交合作</span>
+      <div class="q">不爱分享、护着自己东西怎么办？ <span class="arrow">▾</span></div>
+      <div class="a">先尊重他对物品的安全感，不强迫交出心爱玩具；从轮流借玩具、交换玩起，让他体验分享后关系更好，而不是被贴上“小气”标签。
+        <div class="author-row"><span class="author author-social">回答 · 周老师</span></div>
+      </div>
+    </div>
+
+    <div class="item">
+      <span class="tag">社交合作</span>
+      <div class="q">总爱告状、打小报告怎么办？ <span class="arrow">▾</span></div>
+      <div class="a">先肯定他想维护规则的心思，再教他自己能解决的小事先尝试；区分“需要大人帮忙的危险事”和“可以自己沟通的小事”。
+        <div class="author-row"><span class="author author-social">回答 · 周老师</span></div>
+      </div>
+    </div>
+
+    <div class="item">
+      <span class="tag">社交合作</span>
+      <div class="q">跟朋友玩容易起冲突？ <span class="arrow">▾</span></div>
+      <div class="a">陪他复盘冲突经过，练习先说“我不喜欢这样”；多安排合作类游戏，体验一起完成任务的乐趣，冲突往往在熟悉和互信中减少。
+        <div class="author-row"><span class="author author-social">回答 · 周老师</span></div>
+      </div>
+    </div>
+
+    <div class="item">
+      <span class="tag">社交合作</span>
+      <div class="q">不敢主动表达需求？ <span class="arrow">▾</span></div>
+      <div class="a">在家先练习开口要东西、说想法，再逐步过渡到外面；给他几句现成的话（“我可以一起玩吗”“请还给我”），练熟后胆子会慢慢变大。
+        <div class="author-row"><span class="author author-social">回答 · 周老师</span></div>
+      </div>
+    </div>
+
+    <div class="item">
+      <span class="tag">语言表达</span>
+      <div class="q">孩子说话少、表达不清，怎么引导？ <span class="arrow">▾</span></div>
+      <div class="a">多和他面对面说话，放慢语速、重复关键词；鼓励他用句子说需求，而不是一哭就满足。多念儿歌、绘本，听得多了自然愿意开口。
+        <div class="author-row"><span class="author author-lang">回答 · 苏老师</span></div>
+      </div>
+    </div>
+
+    <div class="item">
+      <span class="tag">语言表达</span>
+      <div class="q">只靠动作和哭闹表达需求怎么办？ <span class="arrow">▾</span></div>
+      <div class="a">不急着替他做，停顿等他开口；先说出口的需求再满足，并把正确说法示范一遍。长期坚持，孩子会发现“说话比哭闹更有用”。
+        <div class="author-row"><span class="author author-lang">回答 · 苏老师</span></div>
+      </div>
+    </div>
+
+    <div class="item">
+      <span class="tag">语言表达</span>
+      <div class="q">说话结巴、偶尔口吃怎么办？ <span class="arrow">▾</span></div>
+      <div class="a">先放慢自己的语速、耐心听完，不打断、不纠正；减少紧张和催促。若口吃持续加重或伴随缩颈、眨眼等动作，建议尽早找专业人员评估。
+        <div class="author-row"><span class="author author-health">回答 · 陈医生</span></div>
+      </div>
+    </div>
+
+    <div class="item">
+      <span class="tag">语言表达</span>
+      <div class="q">不爱念儿歌、讲故事？ <span class="arrow">▾</span></div>
+      <div class="a">从他喜欢的动画角色或生活场景切入，先跟着念再慢慢接龙；不要求表演式背诵，日常对话和绘本共读本身就是最好的语言练习。
+        <div class="author-row"><span class="author author-lang">回答 · 苏老师</span></div>
+      </div>
+    </div>
+
+    <div class="item">
+      <span class="tag">语言表达</span>
+      <div class="q">词汇量少、句子短怎么办？ <span class="arrow">▾</span></div>
+      <div class="a">在他说“要”时，帮他扩成完整句子并复述；多描述身边事物和动作，少用“吃饭饭”这类叠词，丰富输入，表达自然会变长变完整。
+        <div class="author-row"><span class="author author-lang">回答 · 苏老师</span></div>
+      </div>
+    </div>
+
+    <div class="item">
+      <span class="tag">生活自理</span>
+      <div class="q">多大可以自己穿衣、洗漱、吃饭？ <span class="arrow">▾</span></div>
+      <div class="a">3 岁左右逐步自己吃饭、脱简单衣物，4-5 岁练习穿衣、洗漱、整理书包；允许慢和不熟练，多给练习机会，少包办代替。
+        <div class="author-row"><span class="author author-health">回答 · 陈医生</span></div>
+      </div>
+    </div>
+
+    <div class="item">
+      <span class="tag">阅读兴趣</span>
+      <div class="q">不爱看书，怎么培养阅读习惯？ <span class="arrow">▾</span></div>
+      <div class="a">从孩子感兴趣的画面、绘本入手，每天固定亲子共读十几分钟；家长自己也少看手机、陪他翻书，把阅读变成放松的亲子时间，而非任务。
+        <div class="author-row"><span class="author author-lang">回答 · 苏老师</span></div>
+      </div>
+    </div>
+
+    <div class="item">
+      <span class="tag">阅读兴趣</span>
+      <div class="q">只看图画、反复翻同一本怎么办？ <span class="arrow">▾</span></div>
+      <div class="a">反复读同一本是这个年龄正常的安全感需求，可以顺着他讲，再慢慢在旁边加一点新细节；同类主题多备几本，自然扩展阅读面。
+        <div class="author-row"><span class="author author-lang">回答 · 苏老师</span></div>
+      </div>
+    </div>
+
+    <div class="item">
+      <span class="tag">阅读兴趣</span>
+      <div class="q">看书坐不住几分钟？ <span class="arrow">▾</span></div>
+      <div class="a">先从他最感兴趣的薄绘本、短故事开始，读到兴趣点就停下；把阅读和温馨的睡前、午后时间绑定，时长随注意力自然拉长，不硬逼。
+        <div class="author-row"><span class="author author-lang">回答 · 苏老师</span></div>
+      </div>
+    </div>
+
+    <div class="item">
+      <span class="tag">规则意识</span>
+      <div class="q">总爱说“不”、故意对着干，怎么办？ <span class="arrow">▾</span></div>
+      <div class="a">这是孩子在练习自主，少用命令，给有限选择（“先收玩具还是先洗澡”）；规则保持一致、温柔坚定，避免事事对抗。
+        <div class="author-row"><span class="author author-habit">回答 · 韩老师</span></div>
+      </div>
+    </div>
+
+    <div class="item">
+      <span class="tag">规则意识</span>
+      <div class="q">在公共场所乱跑、失控怎么办？ <span class="arrow">▾</span></div>
+      <div class="a">出门前先讲清楚规则和安全约定，人多的地方牵手；失控时先带离现场平复，再讲规则，回家后复盘。日常多练习等候和跟随。
+        <div class="author-row"><span class="author author-lead">回答 · 林园长</span></div>
+      </div>
+    </div>
+
+    <div class="item">
+      <span class="tag">规则意识</span>
+      <div class="q">答应的事转头就忘？ <span class="arrow">▾</span></div>
+      <div class="a">把承诺变成简短的约定写下来或画成图，完成后给正向反馈；规则要少而明确，反复提醒同一套标准，比临时加码更有效。
+        <div class="author-row"><span class="author author-habit">回答 · 韩老师</span></div>
+      </div>
+    </div>
+
+    <div class="item">
+      <span class="tag">行为习惯</span>
+      <div class="q">电视、短视频停不下来，怎么管？ <span class="arrow">▾</span></div>
+      <div class="a">提前约定时长并提前预告结束，到点收屏；用户外游戏、手工、亲子陪伴填充空闲时间。家长带头减少刷屏，孩子才容易跟着做。
+        <div class="author-row"><span class="author author-health">回答 · 陈医生</span></div>
+      </div>
+    </div>
+
+    <div class="item">
+      <span class="tag">行为习惯</span>
+      <div class="q">沉迷手机游戏怎么办？ <span class="arrow">▾</span></div>
+      <div class="a">先约定可玩时段和时长，到点一起收；用棋盘、搭建、户外等有互动的活动替代独自刷屏，家长陪玩时尽量不边看手机。
+        <div class="author-row"><span class="author author-health">回答 · 陈医生</span></div>
+      </div>
+    </div>
+
+    <div class="item">
+      <span class="tag">行为习惯</span>
+      <div class="q">走路含胸低头、姿势不好？ <span class="arrow">▾</span></div>
+      <div class="a">先留意桌椅高度、书包重量和看屏幕距离；每天安排跑跳、拉伸、挺胸抬头的小游戏，多做舒展运动，若长期姿势异常可找专业人员评估。
+        <div class="author-row"><span class="author author-sport">回答 · 张老师</span></div>
+      </div>
+    </div>
+
+    <div class="item">
+      <span class="tag">运动体能</span>
+      <div class="q">不爱动、总宅家看屏幕怎么办？ <span class="arrow">▾</span></div>
+      <div class="a">从他感兴趣的户外活动切入：骑车、追泡泡、拍球、散步，先陪他一起玩；把运动变成每天固定的亲子时间，比要求“出去锻炼”更容易坚持。
+        <div class="author-row"><span class="author author-sport">回答 · 张老师</span></div>
+      </div>
+    </div>
+
+    <div class="item">
+      <span class="tag">运动体能</span>
+      <div class="q">动作不协调、跑跳显得笨拙？ <span class="arrow">▾</span></div>
+      <div class="a">多练基础大动作：攀爬、跳跃、平衡、投掷，循序渐进；避免和别人比较，在游戏中反复练习，协调性会随年龄和锻炼逐步提高。
+        <div class="author-row"><span class="author author-sport">回答 · 张老师</span></div>
+      </div>
+    </div>
+
+    <div class="item">
+      <span class="tag">运动体能</span>
+      <div class="q">胆小、不敢滑滑梯和攀爬？ <span class="arrow">▾</span></div>
+      <div class="a">先在低处练习，家长在旁保护并示范；不推他上去，陪他先观察再尝试，每一小步都给鼓励，安全感建立后自然敢参与。
+        <div class="author-row"><span class="author author-sport">回答 · 张老师</span></div>
+      </div>
+    </div>
+
+    <div class="item">
+      <span class="tag">运动体能</span>
+      <div class="q">精力旺盛、晚上睡不着？ <span class="arrow">▾</span></div>
+      <div class="a">白天安排足量户外活动和跑跳，释放多余精力；傍晚后减少剧烈运动和屏幕刺激，配合固定睡前流程，作息会更平稳。
+        <div class="author-row"><span class="author author-sport">回答 · 张老师</span></div>
+      </div>
+    </div>
+
+    <div class="item">
+      <span class="tag">手工灵巧手</span>
+      <div class="q">手部力量弱、握笔费力？ <span class="arrow">▾</span></div>
+      <div class="a">先练捏、揉、撕、夹、串珠等动手游戏，锻炼手指力量和灵活性；握笔不必太早，先做涂鸦和画线，力量够了再过渡到写字。
+        <div class="author-row"><span class="author author-craft">回答 · 李老师</span></div>
+      </div>
+    </div>
+
+    <div class="item">
+      <span class="tag">手工灵巧手</span>
+      <div class="q">不爱画画、撕贴和手工？ <span class="arrow">▾</span></div>
+      <div class="a">从撕纸、揉泥、拼贴这类没“对错”的游戏入手，让他先觉得好玩；不要求作品像不像，重点是让手做起来，兴趣会慢慢被带动。
+        <div class="author-row"><span class="author author-craft">回答 · 李老师</span></div>
+      </div>
+    </div>
+
+    <div class="item">
+      <span class="tag">手工灵巧手</span>
+      <div class="q">精细动作差、扣纽扣串珠困难？ <span class="arrow">▾</span></div>
+      <div class="a">日常多安排扣扣子、夹豆子、拧瓶盖、穿珠子等小游戏；动作允许慢，反复练习后手眼协调会改善，长期明显落后可做发育评估。
+        <div class="author-row"><span class="author author-craft">回答 · 李老师</span></div>
+      </div>
+    </div>
+
+    <div class="item">
+      <span class="tag">手工灵巧手</span>
+      <div class="q">能用动手游戏练专注力吗？ <span class="arrow">▾</span></div>
+      <div class="a">可以。拼图、搭建、折纸、串珠都需要手眼配合，孩子在完成一件小手作的过程中自然会集中注意力；关键是难度合适、做成后给肯定。
+        <div class="author-row"><span class="author author-craft">回答 · 李老师</span></div>
+      </div>
+    </div>
+
+    <div class="item">
+      <span class="tag">营养搭配</span>
+      <div class="q">三餐怎么搭配更利于长身体？ <span class="arrow">▾</span></div>
+      <div class="a">每餐尽量有主食、蔬菜和蛋白质（蛋、肉、豆制品），品种轮换；少油炸和重口味，节奏规律，早餐吃好、晚餐清淡，比单一进补更重要。
+        <div class="author-row"><span class="author author-nutri">回答 · 王顾问</span></div>
+      </div>
+    </div>
+
+    <div class="item">
+      <span class="tag">营养搭配</span>
+      <div class="q">挑食、偏食怎么办？ <span class="arrow">▾</span></div>
+      <div class="a">新食物少量多次出现，不强迫一口吃完；家长和孩子一起吃、做示范，把食材换成有趣造型，长期接触后接受度会慢慢提高。
+        <div class="author-row"><span class="author author-nutri">回答 · 王顾问</span></div>
+      </div>
+    </div>
+
+    <div class="item">
+      <span class="tag">营养搭配</span>
+      <div class="q">零食怎么安排才不影响正餐？ <span class="arrow">▾</span></div>
+      <div class="a">固定在两餐之间少量给零食，不边玩边吃；优先选水果、奶类、坚果等，少糖果、甜饮料和膨化食品，正餐前一小时不再进食。
+        <div class="author-row"><span class="author author-nutri">回答 · 王顾问</span></div>
+      </div>
+    </div>
+
+    <div class="item">
+      <span class="tag">营养搭配</span>
+      <div class="q">不爱喝水、总想喝饮料？ <span class="arrow">▾</span></div>
+      <div class="a">把水放在随手可见的位置，家长带头多喝水；用白水、淡奶替代甜饮料，不把饮料当奖励。少量多次补水，口味会慢慢回归清淡。
+        <div class="author-row"><span class="author author-nutri">回答 · 王顾问</span></div>
+      </div>
+    </div>
+
+    <div class="item">
+      <span class="tag">营养搭配</span>
+      <div class="q">孩子偏瘦、担心营养不够？ <span class="arrow">▾</span></div>
+      <div class="a">先看身高体重曲线和精神状态，而不只看单个体重；规律三餐加合理加餐，保证蛋白质和主食摄入，若长期增长缓慢建议结合医生评估。
+        <div class="author-row"><span class="author author-nutri">回答 · 王顾问</span></div>
+      </div>
+    </div>
+
+    <p class="tip">问答仅作为育儿参考，不替代专业医疗、心理评估。</p>
+  </div>
+
+<script>
+  document.querySelectorAll('.item').forEach(function (item) {
+    var q = item.querySelector('.q');
+    var a = item.querySelector('.a');
+    q.addEventListener('click', function () {
+      var open = a.classList.toggle('show');
+      q.classList.toggle('open', open);
+    });
+  });
+</script>
+</body>
+</html>
