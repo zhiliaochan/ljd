@@ -143,7 +143,8 @@ body{--brand:#7C5CFF;--brand2:#7C5CFF}
   };
   function audio(src, b){
     stopAll();
-    var a = new Audio(src); a._b = b;
+    var a = (typeof src === 'string') ? new Audio(src) : src; a._b = b;
+    try { a.currentTime = 0; } catch(e){}
     if(b) b.classList.add('on');
     a.addEventListener('ended', function(){ if(b) b.classList.remove('on'); if(cur === a) cur = null; });
     var pr = a.play();
@@ -158,19 +159,38 @@ body{--brand:#7C5CFF;--brand2:#7C5CFF}
     var eg = card.querySelector('.k-eg'); if(eg) out.push(eg.innerText.replace(/\s+/g,''));
     return out.join('。');
   }
+  /* 录音优先：同目录下 <课页名>-1.mp3、-2.mp3……按页内「听」的先后顺序编号。
+     找到就直接播真人录音，找不到才退回系统朗读。 */
+  var recBase = (location.pathname.split('/').pop() || '').replace(/\.html?$/i, '');
+  var recCache = {};
+  function recFor(n){
+    if (!recBase) return null;
+    if (n in recCache) return recCache[n];
+    var a = new Audio('./' + recBase + '-' + (n + 1) + '.mp3');
+    a.preload = 'auto'; a.__miss = false;
+    a.addEventListener('error', function(){
+      if (!a.__w) { a.__w = 1; a.src = './' + recBase + '-' + (n + 1) + '.wav'; a.load(); }
+      else { a.__miss = true; }
+    });
+    recCache[n] = a;
+    return a;
+  }
   var btns = document.querySelectorAll('.k-listen');
   for(var i=0;i<btns.length;i++){
-    (function(b){
+    (function(b, idx){
       b.addEventListener('click', function(){
         if(!on) return;
         var key = (b.dataset.src || '').replace(/^#/, '');
         if(b.classList.contains('on')){ stopAll(); return; }
         if(window.__S && window.__S[key]) return audio(window.__S[key], b);
+        var rc = recFor(idx);
+        if(rc && !rc.__miss) return audio(rc, b);
         var card = b.closest('.kcard');
         if(card) window.LJ_SAY(textOf(card), b);
       });
-    })(btns[i]);
+    })(btns[i], i);
   }
+  setTimeout(function(){ for(var k=0;k<btns.length;k++) recFor(k); }, 600);
   // 点图念名字：<span class="tap" data-say="红">🍎</span>
   var taps = document.querySelectorAll('.tap[data-say]');
   for(var j=0;j<taps.length;j++){

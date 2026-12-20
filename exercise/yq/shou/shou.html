@@ -70,9 +70,9 @@ body{--brand:#22B573;--brand2:#22B573}
     <a class="crumb" href="../yq.html">&larr;&ensp;园前</a>
     <div class="dir-head">
       <h1 class="lv-title"><span class="lv-dot" style="background:#22B573;box-shadow:0 0 0 4px #E6F6EE"></span>灵巧手</h1>
-      <p>动手的活：撕、搓、穿、贴。</p>
+      <p>剪、贴、捏、穿、搭积木、做小制作——手上要出活儿的都这儿。</p>
     </div>
-    <div class="plan-head"><b>这个科目的课</b><span>3 节 · 大人在旁边带着做</span></div>
+    <div class="plan-head"><b>这个科目的课</b><span>5 节 · 大人在旁边带着做</span></div>
     <div class="plan-list">
       <a class="plan-item" href="./sizhi.html" style="--c:#22B573">
         <span class="no">1</span>
@@ -87,6 +87,16 @@ body{--brand:#22B573;--brand2:#22B573}
       <a class="plan-item" href="./chuanzhu.html" style="--c:#22B573">
         <span class="no">3</span>
         <span class="txt"><h4>穿珠子</h4><p>大珠子、粗绳子，穿进去就是一次成功。</p></span>
+        <span class="arw">进去 →</span>
+      </a>
+      <a class="plan-item" href="./douzi.html" style="--c:#22B573">
+        <span class="no">4</span>
+        <span class="txt"><h4>一把豆子，两个碗</h4><p>拇指和食指一颗一颗捏，三根手指的力气从这里长出来。</p></span>
+        <span class="arw">进去 →</span>
+      </a>
+      <a class="plan-item" href="./jianzhi.html" style="--c:#22B573">
+        <span class="no">5</span>
+        <span class="txt"><h4>一刀剪</h4><p>圆头剪刀，先学剪断，不学剪形状。</p></span>
         <span class="arw">进去 →</span>
       </a>
     </div>
@@ -143,7 +153,8 @@ body{--brand:#22B573;--brand2:#22B573}
   };
   function audio(src, b){
     stopAll();
-    var a = new Audio(src); a._b = b;
+    var a = (typeof src === 'string') ? new Audio(src) : src; a._b = b;
+    try { a.currentTime = 0; } catch(e){}
     if(b) b.classList.add('on');
     a.addEventListener('ended', function(){ if(b) b.classList.remove('on'); if(cur === a) cur = null; });
     var pr = a.play();
@@ -158,19 +169,38 @@ body{--brand:#22B573;--brand2:#22B573}
     var eg = card.querySelector('.k-eg'); if(eg) out.push(eg.innerText.replace(/\s+/g,''));
     return out.join('。');
   }
+  /* 录音优先：同目录下 <课页名>-1.mp3、-2.mp3……按页内「听」的先后顺序编号。
+     找到就直接播真人录音，找不到才退回系统朗读。 */
+  var recBase = (location.pathname.split('/').pop() || '').replace(/\.html?$/i, '');
+  var recCache = {};
+  function recFor(n){
+    if (!recBase) return null;
+    if (n in recCache) return recCache[n];
+    var a = new Audio('./' + recBase + '-' + (n + 1) + '.mp3');
+    a.preload = 'auto'; a.__miss = false;
+    a.addEventListener('error', function(){
+      if (!a.__w) { a.__w = 1; a.src = './' + recBase + '-' + (n + 1) + '.wav'; a.load(); }
+      else { a.__miss = true; }
+    });
+    recCache[n] = a;
+    return a;
+  }
   var btns = document.querySelectorAll('.k-listen');
   for(var i=0;i<btns.length;i++){
-    (function(b){
+    (function(b, idx){
       b.addEventListener('click', function(){
         if(!on) return;
         var key = (b.dataset.src || '').replace(/^#/, '');
         if(b.classList.contains('on')){ stopAll(); return; }
         if(window.__S && window.__S[key]) return audio(window.__S[key], b);
+        var rc = recFor(idx);
+        if(rc && !rc.__miss) return audio(rc, b);
         var card = b.closest('.kcard');
         if(card) window.LJ_SAY(textOf(card), b);
       });
-    })(btns[i]);
+    })(btns[i], i);
   }
+  setTimeout(function(){ for(var k=0;k<btns.length;k++) recFor(k); }, 600);
   // 点图念名字：<span class="tap" data-say="红">🍎</span>
   var taps = document.querySelectorAll('.tap[data-say]');
   for(var j=0;j<taps.length;j++){
