@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>拔萝卜 · 故事 · 园前 · 佳栋成长乐园</title>
+<meta name="description" content="一个人拔不动，叫来大家一起拔。">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="../../../assets/site.css">
+<style>
+body{--brand:#7C5CFF;--brand2:#7C5CFF}
+
+.dir-head{margin:26px 0 6px}
+.dir-head h1{font-size:26px;font-weight:900;letter-spacing:-.02em;margin:0 0 6px}
+.dir-head p{color:var(--ink2,#5D6883);font-size:14px;margin:0}
+.plan-list{display:flex;flex-direction:column;gap:9px}
+.plan-item{display:flex;align-items:center;gap:11px;padding:13px 14px;border-radius:16px;background:rgba(255,255,255,.92);border:1px solid var(--line);text-decoration:none;color:inherit;box-shadow:var(--shadow);transition:.16s}
+.plan-item:active{transform:scale(.99)}
+.plan-item .no{flex:none;width:24px;height:24px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#fff;background:var(--c,#2D7FF9)}
+.plan-item .txt{flex:1;min-width:0}
+.plan-item h4{margin:0 0 1px;font-size:14.5px;font-weight:800;line-height:1.35}
+.plan-item p{margin:0;font-size:11.5px;color:var(--ink3)}
+.plan-item .arw{flex:none;font-size:11px;font-weight:700;color:var(--c,#2D7FF9)}
+.plan-tip{margin:14px 0 0;font-size:12px;line-height:1.8;color:var(--ink3)}
+.crumb{display:inline-flex;align-items:center;gap:6px;margin:20px 0 10px;font-size:12.5px;font-weight:800;color:var(--ink3);text-decoration:none}
+.crumb:hover{color:var(--brand)}
+.plan-head{display:flex;align-items:baseline;gap:8px;margin:14px 0 12px}
+.plan-head b{font-size:15px;font-weight:900}
+.plan-head span{font-size:12px;color:var(--ink3)}
+.lv-title{display:flex;align-items:center;gap:10px}
+.lv-dot{width:10px;height:10px;border-radius:3px;background:var(--brand);box-shadow:0 0 0 4px #EAF2FF}
+.tap{display:inline-flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:16px;background:#fff;border:1px solid var(--line);font-size:32px;cursor:pointer;transition:.16s;box-shadow:0 8px 16px -14px rgba(21,32,55,.5)}
+.tap:active,.tap.on{transform:scale(.93);border-color:var(--brand);background:#F3F8FF}
+.tap-wrap{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.watch-box{position:relative;border-radius:16px;overflow:hidden;background:#101828;aspect-ratio:16/9;margin-bottom:14px}
+.watch-box video{width:100%;height:100%;display:block}
+.clip-tip{padding:18px 16px;border-radius:14px;background:#FFF8EC;border:1px dashed #E9CFA4;font-size:13px;line-height:1.9;color:#7A5A2E;margin-bottom:14px}
+.clip-tip code{background:#fff;padding:1px 5px;border-radius:5px;font-size:12px}
+.ask-list{counter-reset:q;margin:0;padding:0;list-style:none}
+.ask-list li{counter-increment:q;position:relative;padding:10px 0 10px 34px;font-size:14px;line-height:1.8;color:var(--ink2);border-bottom:1px dashed var(--line)}
+.ask-list li:last-child{border-bottom:0}
+.ask-list li::before{content:'问' counter(q);position:absolute;left:0;top:11px;font-size:11px;font-weight:800;color:#fff;background:linear-gradient(135deg,#2D7FF9,#6D6BFF);padding:2px 5px;border-radius:6px}
+.lyric{font-size:15px;line-height:2.1;color:var(--ink2);margin:0;padding:0;list-style:none}
+.lyric li{padding-left:2px}
+.beat{color:#E8833A;font-weight:800}
+
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="nav-in">
+    <a class="home-btn" href="../yq.html" target="_top" aria-label="返回园前" title="返回园前"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M11 5l-7 7 7 7"/></svg></a>
+    <nav class="nav-links">
+      <a href="../../../index.html">首页</a>
+      <a href="../../../about.html">关于</a>
+    </nav>
+    <button class="sound-btn" id="soundBtn" type="button" aria-pressed="true" title="语音提示开关">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 9v6h3.5L13 19V5L7.5 9H4z"></path>
+        <path class="wave" d="M17 8.5a5 5 0 0 1 0 7"></path>
+        <path class="wave" d="M19.5 6a8.5 8.5 0 0 1 0 12"></path>
+        <path class="off-mark" d="M17 9.5l4 5M21 9.5l-4 5"></path>
+      </svg>
+      <span class="label">语音</span>
+    </button>
+  </div>
+</header>
+<div class="wrap">
+  <main>
+    <a class="crumb" href="./gushi.html">&larr;&ensp;故事</a>
+    <div class="dir-head">
+      <h1>拔萝卜</h1>
+      <p>一个人拔不动，叫来大家一起拔。</p>
+    </div>
+    <p class="k-tip">这一页是给大人看的：每一张卡右上角有「听」，点一下会念出来。</p>
+    <div class="k-intro">这个故事的结构孩子最爱：一遍一遍重复，最后一下成功。重复就是两岁多的学习方式。</div>
+    <div class="kcard" id="c1">
+      <div class="k-head"><span class="k-no">1</span><h2>一个接一个</h2>
+        <button class="k-listen" type="button" data-src="#c1" aria-label="听这一张"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h3.5L13 19V5L7.5 9H4z"/><path class="w" d="M17 8.5a5 5 0 0 1 0 7"/><path class="w" d="M19.5 6a8.5 8.5 0 0 1 0 12"/></svg><span>听</span></button></div>
+      <div class="k-vis"><span class="tap-wrap"><span class="tap" data-say="老爷爷">👴</span><span class="tap" data-say="老奶奶">👵</span><span class="tap" data-say="小姑娘">👧</span><span class="tap" data-say="小狗">🐶</span></span></div>
+      <ul class="k-say">
+        <li>老爷爷先拔，拔不动。</li>
+        <li>叫来老奶奶，还是拔不动。</li>
+        <li>一个叫一个，最后小老鼠也来了。</li>
+      </ul>
+      <div class="k-eg"><b>在家里这样做：</b>讲到谁，就让孩子指谁。手指跟着走，故事就不会断。</div>
+    </div>
+    <div class="kcard" id="c2">
+      <div class="k-head"><span class="k-no">2</span><h2>一起才拔得动</h2>
+        <button class="k-listen" type="button" data-src="#c2" aria-label="听这一张"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h3.5L13 19V5L7.5 9H4z"/><path class="w" d="M17 8.5a5 5 0 0 1 0 7"/><path class="w" d="M19.5 6a8.5 8.5 0 0 1 0 12"/></svg><span>听</span></button></div>
+      <div class="k-vis"><span class="cap">一个人不行，大家一起行</span></div>
+      <ul class="k-say">
+        <li>故事里没有谁特别厉害。</li>
+        <li>是大家一起用力才拔出来的。</li>
+        <li>这是两岁多能听懂的第一个「合作」。</li>
+      </ul>
+      <div class="k-eg"><b>在家里这样做：</b>真的拿一根绳子，全家一起拉。拉动了就喊「拔出来啦」。</div>
+    </div>
+    <div class="kcard" id="c3">
+      <div class="k-head"><span class="k-no">3</span><h2>重复就是节奏</h2>
+        <button class="k-listen" type="button" data-src="#c3" aria-label="听这一张"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h3.5L13 19V5L7.5 9H4z"/><path class="w" d="M17 8.5a5 5 0 0 1 0 7"/><path class="w" d="M19.5 6a8.5 8.5 0 0 1 0 12"/></svg><span>听</span></button></div>
+      <div class="k-vis"><span class="cap">拔萝卜，拔萝卜，嘿哟嘿哟……</span></div>
+      <ul class="k-say">
+        <li>每一段都一样，只换一个人。</li>
+        <li>孩子能预测下一句，就有安全感。</li>
+        <li>重复的故事要讲很多遍，别嫌烦。</li>
+      </ul>
+      <div class="k-eg"><b>在家里这样做：</b>讲到第三遍，故意停住，让他接「拔萝卜」。他会很得意。</div>
+    </div>
+    <div class="kcard" id="ly">
+      <div class="k-head"><span class="k-no">♪</span><h2>跟着念</h2>
+        <button class="k-listen" type="button" data-src="#ly" aria-label="听这一张"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h3.5L13 19V5L7.5 9H4z"/><path class="w" d="M17 8.5a5 5 0 0 1 0 7"/><path class="w" d="M19.5 6a8.5 8.5 0 0 1 0 12"/></svg><span>听</span></button></div>
+      <ul class="lyric">
+      <li>拔萝卜，拔萝卜，</li>
+      <li>嘿哟嘿哟拔萝卜。</li>
+      <li>嘿哟嘿哟拔不动，</li>
+      <li>老太婆，快快来，快来帮我们拔萝卜。</li>
+      </ul>
+      <div class="k-eg"><b>怎么念：</b>每一段换一个人，唱到「拔不动」就做个使劲往后倒的动作。孩子会笑，笑了就记住了。</div>
+    </div>
+    <div class="kcard" id="ask">
+      <div class="k-head"><span class="k-no">?</span><h2>看完问三句</h2>
+        <button class="k-listen" type="button" data-src="#ask" aria-label="听这一张"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h3.5L13 19V5L7.5 9H4z"/><path class="w" d="M17 8.5a5 5 0 0 1 0 7"/><path class="w" d="M19.5 6a8.5 8.5 0 0 1 0 12"/></svg><span>听</span></button></div>
+      <ul class="ask-list">
+      <li>第一个拔萝卜的是谁？</li>
+      <li>为什么一个人拔不动？</li>
+      <li>最后是谁来了才拔出来的？</li>
+      </ul>
+      <div class="k-eg"><b>注意：</b>孩子答不上来就自己说一遍，别追问。两岁多听故事，听的是声音和情绪，不是记住情节。</div>
+    </div>
+    <p class="k-foot">两三岁不要求做对，愿意动手、愿意开口就够了。</p>
+  </main>
+</div>
+<footer class="site-foot">
+  <div class="foot-in">
+    <div>
+      <div class="foot-brand"><span class="logo-dot"></span><span>佳栋成长乐园</span></div>
+      <p>家栋教培工作室做的幼小衔接思维小练习。不用注册、没有广告，打开就能玩。</p>
+    </div>
+  </div>
+  <div class="copy">家栋教培工作室 · 幼小衔接思维能力练习 · 建议每次 5–10 分钟</div>
+</footer>
+<script src="../../../lock.js"></script>
+<script>
+(function () {
+  var on = true;
+  try { on = localStorage.getItem('lj_sound') !== 'off'; } catch (e) {}
+  var btn = document.getElementById('soundBtn');
+  function paint(){ if(!btn) return; btn.classList.toggle('off', !on); btn.setAttribute('aria-pressed', on ? 'true' : 'false'); }
+  var cur = null;
+  function stopAll(){
+    if(cur){ try{ cur.pause(); cur.currentTime = 0; }catch(e){} if(cur._b) cur._b.classList.remove('on'); cur = null; }
+    try { if(window.speechSynthesis) speechSynthesis.cancel(); } catch(e){}
+    var l = document.querySelectorAll('.k-listen.on');
+    for(var i=0;i<l.length;i++) l[i].classList.remove('on');
+  }
+  if(btn) btn.addEventListener('click', function(){ on = !on; try{ localStorage.setItem('lj_sound', on?'on':'off'); }catch(e){} if(!on) stopAll(); paint(); });
+  paint();
+
+  function pickVoice(){
+    try {
+      var vs = speechSynthesis.getVoices() || [];
+      var zh = vs.filter(function(v){ return /^zh|Chinese/i.test(v.lang || ''); });
+      var f  = zh.filter(function(v){ return /female|女|Xiaoxiao|Xiaoyi|Yaoyao|Tingting|Huihui|Mei|Ling/i.test(v.name || ''); });
+      return f[0] || zh[0] || null;
+    } catch(e){ return null; }
+  }
+  window.LJ_SAY = function(text, b, rate){
+    if(!window.speechSynthesis) return;
+    try { speechSynthesis.cancel(); } catch(e){}
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = 'zh-CN'; u.rate = rate || 0.85; u.pitch = 1.12;
+    var v = pickVoice(); if(v) u.voice = v;
+    var started = false;
+    u.onstart = function(){ started = true; };
+    u.onend = u.onerror = function(){ if(b) b.classList.remove('on'); };
+    cur = { pause: function(){ try{ speechSynthesis.cancel(); }catch(e){} }, currentTime: 0, _b: b };
+    if(b) b.classList.add('on');
+    speechSynthesis.speak(u);
+    setTimeout(function(){ if(!started && b) b.classList.remove('on'); }, 1400);
+  };
+  function audio(src, b){
+    stopAll();
+    var a = new Audio(src); a._b = b;
+    if(b) b.classList.add('on');
+    a.addEventListener('ended', function(){ if(b) b.classList.remove('on'); if(cur === a) cur = null; });
+    var pr = a.play();
+    if(pr && pr.catch) pr.catch(function(){ if(b) b.classList.remove('on'); });
+    cur = a;
+  }
+  function textOf(card){
+    var out = [];
+    var h = card.querySelector('.k-head h2'); if(h) out.push(h.innerText.replace(/\s+/g,''));
+    var say = card.querySelectorAll('.k-say li');
+    for(var i=0;i<say.length;i++) out.push(say[i].innerText.replace(/\s+/g,''));
+    var eg = card.querySelector('.k-eg'); if(eg) out.push(eg.innerText.replace(/\s+/g,''));
+    return out.join('。');
+  }
+  var btns = document.querySelectorAll('.k-listen');
+  for(var i=0;i<btns.length;i++){
+    (function(b){
+      b.addEventListener('click', function(){
+        if(!on) return;
+        var key = (b.dataset.src || '').replace(/^#/, '');
+        if(b.classList.contains('on')){ stopAll(); return; }
+        if(window.__S && window.__S[key]) return audio(window.__S[key], b);
+        var card = b.closest('.kcard');
+        if(card) window.LJ_SAY(textOf(card), b);
+      });
+    })(btns[i]);
+  }
+  // 点图念名字：<span class="tap" data-say="红">🍎</span>
+  var taps = document.querySelectorAll('.tap[data-say]');
+  for(var j=0;j<taps.length;j++){
+    (function(t){
+      t.addEventListener('click', function(){
+        if(!on) return;
+        window.LJ_SAY(t.dataset.say, null, 0.8);
+        t.classList.add('on');
+        setTimeout(function(){ t.classList.remove('on'); }, 700);
+      });
+    })(taps[j]);
+  }
+})();
+</script>
+
+</body>
+</html>
