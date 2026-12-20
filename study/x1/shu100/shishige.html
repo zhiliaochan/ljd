@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>十个十个数 · 100 以内数 · 一年级 · 佳栋成长乐园</title>
+<meta name="description" content="一个一个数容易丢，十个十个地数，一百很快就到。">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="../../../assets/site.css">
+<style>
+body{--brand:#2D7FF9;--brand2:#6D6BFF}
+.dir-head{margin:26px 0 6px}
+.dir-head h1{font-size:26px;font-weight:900;letter-spacing:-.02em;margin:0 0 6px}
+.dir-head p{color:var(--ink2,#5D6883);font-size:14px;margin:0}
+.plan-list{display:flex;flex-direction:column;gap:9px}
+.plan-item{display:flex;align-items:center;gap:11px;padding:13px 14px;border-radius:16px;background:rgba(255,255,255,.92);border:1px solid var(--line);text-decoration:none;color:inherit;box-shadow:var(--shadow);transition:.16s}
+.plan-item:active{transform:scale(.99)}
+.plan-item .no{flex:none;width:24px;height:24px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#fff;background:var(--c,#2D7FF9)}
+.plan-item .txt{flex:1;min-width:0}
+.plan-item h4{margin:0 0 1px;font-size:14.5px;font-weight:800;line-height:1.35}
+.plan-item p{margin:0;font-size:11.5px;color:var(--ink3)}
+.plan-item .arw{flex:none;font-size:11px;font-weight:700;color:var(--c,#2D7FF9)}
+.plan-tip{margin:14px 0 0;font-size:12px;line-height:1.8;color:var(--ink3)}
+.crumb{display:inline-flex;align-items:center;gap:6px;margin:20px 0 10px;font-size:12.5px;font-weight:800;color:var(--ink3);text-decoration:none}
+.crumb:hover{color:var(--brand)}
+.plan-head{display:flex;align-items:baseline;gap:8px;margin:14px 0 12px}
+.plan-head b{font-size:15px;font-weight:900}
+.plan-head span{font-size:12px;color:var(--ink3)}
+.lv-title{display:flex;align-items:center;gap:10px}
+.lv-dot{width:10px;height:10px;border-radius:3px;background:var(--brand);box-shadow:0 0 0 4px #EAF2FF}
+
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="nav-in">
+    <a class="home-btn" href="../x1.html" target="_top" aria-label="返回一年级" title="返回一年级"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M11 5l-7 7 7 7"/></svg></a>
+    <nav class="nav-links">
+      <a href="../../../index.html">首页</a>
+      <a href="../../../about.html">关于</a>
+    </nav>
+    <button class="sound-btn" id="soundBtn" type="button" aria-pressed="true" title="语音提示开关">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 9v6h3.5L13 19V5L7.5 9H4z"></path>
+        <path class="wave" d="M17 8.5a5 5 0 0 1 0 7"></path>
+        <path class="wave" d="M19.5 6a8.5 8.5 0 0 1 0 12"></path>
+        <path class="off-mark" d="M17 9.5l4 5M21 9.5l-4 5"></path>
+      </svg>
+      <span class="label">语音</span>
+    </button>
+  </div>
+</header>
+<div class="wrap">
+  <main>
+    <a class="crumb" href="./shu100.html">&larr;&ensp;100 以内数</a>
+    <div class="dir-head">
+      <h1>十个十个数</h1>
+      <p>一个一个数容易丢，十个十个地数，一百很快就到。</p>
+    </div>
+    <p class="k-tip">点每张卡右上角的「听」，能听见这张卡怎么读。</p>
+    <div class="k-intro">一年级下册数到 100。孩子一个一个数到五十就开始乱，是因为手里没有「十」这个单位。</div>
+    <div class="kcard" id="c1">
+      <div class="k-head"><span class="k-no">1</span><h2>十是一捆</h2>
+        <button class="k-listen" type="button" data-src="#c1" aria-label="听这一张"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h3.5L13 19V5L7.5 9H4z"/><path class="w" d="M17 8.5a5 5 0 0 1 0 7"/><path class="w" d="M19.5 6a8.5 8.5 0 0 1 0 12"/></svg><span>听</span></button></div>
+      <div class="k-vis"><span class="cap">十根小棒捆成一捆 = 1 个十</span></div>
+      <ul class="k-say">
+        <li>十根小棒捆成一捆，就是一整个十。</li>
+        <li>以后数东西，先数有几捆，再数剩几根。</li>
+        <li>有了捆，数到一百才不累。</li>
+      </ul>
+      <div class="k-eg"><b>怎么练：</b>把 100 根小棒十根一捆，捆完让孩子数「一捆、两捆、三捆……」，捆到十捆就是一百。</div>
+    </div>
+    <div class="kcard" id="c2">
+      <div class="k-head"><span class="k-no">2</span><h2>十个十个数</h2>
+        <button class="k-listen" type="button" data-src="#c2" aria-label="听这一张"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h3.5L13 19V5L7.5 9H4z"/><path class="w" d="M17 8.5a5 5 0 0 1 0 7"/><path class="w" d="M19.5 6a8.5 8.5 0 0 1 0 12"/></svg><span>听</span></button></div>
+      <div class="k-vis"><span class="big">10</span><span class="big">20</span><span class="big">30</span><span class="big">40</span><span class="big">50</span><span class="big">60</span><span class="big">70</span><span class="big">80</span><span class="big">90</span><span class="big">100</span></div>
+      <ul class="k-say">
+        <li>十个十个数，一口气能数到一百。</li>
+        <li>每个数后面都跟着一个零。</li>
+        <li>数到 90 再往后，是 100，不是 91。</li>
+      </ul>
+      <div class="k-eg"><b>怎么练：</b>上楼的时候数台阶，十个十个地数。数到一百那天，孩子会记很久。</div>
+    </div>
+    <div class="kcard" id="c3">
+      <div class="k-head"><span class="k-no">3</span><h2>九十九后面是几</h2>
+        <button class="k-listen" type="button" data-src="#c3" aria-label="听这一张"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h3.5L13 19V5L7.5 9H4z"/><path class="w" d="M17 8.5a5 5 0 0 1 0 7"/><path class="w" d="M19.5 6a8.5 8.5 0 0 1 0 12"/></svg><span>听</span></button></div>
+      <div class="k-vis"><span class="big">99</span><span class="vs">→</span><span class="big">100</span></div>
+      <ul class="k-say">
+        <li>99 是 9 个十和 9 个一。</li>
+        <li>再加一个，十个一又凑成一捆。</li>
+        <li>于是变成 10 个十，就是 100。</li>
+      </ul>
+      <div class="k-eg"><b>怎么练：</b>用两捆十根加九根，问孩子还差几根到一百。让他自己添那一根。</div>
+    </div>
+    <p class="k-foot">读完别急着背。拿身边的实物摆一摆，孩子摆得对，比说得对更要紧。</p>
+  </main>
+</div>
+<footer class="site-foot">
+  <div class="foot-in">
+    <div>
+      <div class="foot-brand"><span class="logo-dot"></span><span>佳栋成长乐园</span></div>
+      <p>家栋教培工作室做的幼小衔接思维小练习。不用注册、没有广告，打开就能玩。</p>
+    </div>
+  </div>
+  <div class="copy">家栋教培工作室 · 幼小衔接思维能力练习 · 建议每次 5–10 分钟</div>
+</footer>
+<script src="../../../lock.js"></script>
+<script>
+(function () {
+  var on = true;
+  try { on = localStorage.getItem('lj_sound') !== 'off'; } catch (e) {}
+  var btn = document.getElementById('soundBtn');
+  function paint(){ if(!btn) return; btn.classList.toggle('off', !on); btn.setAttribute('aria-pressed', on ? 'true' : 'false'); }
+  var cur = null;
+  function stopAll(){
+    if(cur){ try{ cur.pause(); cur.currentTime = 0; }catch(e){} if(cur._b) cur._b.classList.remove('on'); cur = null; }
+    try { if(window.speechSynthesis) speechSynthesis.cancel(); } catch(e){}
+    var l = document.querySelectorAll('.k-listen.on');
+    for(var i=0;i<l.length;i++) l[i].classList.remove('on');
+  }
+  if(btn) btn.addEventListener('click', function(){ on = !on; try{ localStorage.setItem('lj_sound', on?'on':'off'); }catch(e){} if(!on) stopAll(); paint(); });
+  paint();
+
+  function pickVoice(){
+    try {
+      var vs = speechSynthesis.getVoices() || [];
+      var zh = vs.filter(function(v){ return /^zh|Chinese/i.test(v.lang || ''); });
+      var f  = zh.filter(function(v){ return /female|女|Xiaoxiao|Xiaoyi|Yaoyao|Tingting|Huihui|Mei|Ling/i.test(v.name || ''); });
+      return f[0] || zh[0] || null;
+    } catch(e){ return null; }
+  }
+  function tts(text, b){
+    if(!window.speechSynthesis) return;
+    try { speechSynthesis.cancel(); } catch(e){}
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = 'zh-CN'; u.rate = 0.92; u.pitch = 1.06;
+    var v = pickVoice(); if(v) u.voice = v;
+    var started = false;
+    u.onstart = function(){ started = true; };
+    u.onend = u.onerror = function(){ if(b) b.classList.remove('on'); };
+    cur = { pause: function(){ try{ speechSynthesis.cancel(); }catch(e){} }, currentTime: 0, _b: b };
+    if(b) b.classList.add('on');
+    speechSynthesis.speak(u);
+    setTimeout(function(){ if(!started && b) b.classList.remove('on'); }, 1400);
+  }
+  function audio(src, b){
+    stopAll();
+    var a = (typeof src === 'string') ? new Audio(src) : src; a._b = b;
+    try { a.currentTime = 0; } catch(e){}
+    if(b) b.classList.add('on');
+    a.addEventListener('ended', function(){ if(b) b.classList.remove('on'); if(cur === a) cur = null; });
+    var pr = a.play();
+    if(pr && pr.catch) pr.catch(function(){ if(b) b.classList.remove('on'); });
+    cur = a;
+  }
+  function textOf(card){
+    var out = [];
+    var h = card.querySelector('.k-head h2'); if(h) out.push(h.innerText.replace(/\s+/g,''));
+    var say = card.querySelectorAll('.k-say li');
+    for(var i=0;i<say.length;i++) out.push(say[i].innerText.replace(/\s+/g,''));
+    var eg = card.querySelector('.k-eg'); if(eg) out.push(eg.innerText.replace(/\s+/g,''));
+    return out.join('。');
+  }
+  /* 录音优先：同目录下 <课页名>-1.mp3、-2.mp3……按页内「听」的先后顺序编号。
+     找到就直接播真人录音，找不到才退回系统朗读。 */
+  var recBase = (location.pathname.split('/').pop() || '').replace(/\.html?$/i, '');
+  var recCache = {};
+  function recFor(n){
+    if (!recBase) return null;
+    if (n in recCache) return recCache[n];
+    var a = new Audio('./' + recBase + '-' + (n + 1) + '.mp3');
+    a.preload = 'auto'; a.__miss = false;
+    a.addEventListener('error', function(){
+      if (!a.__w) { a.__w = 1; a.src = './' + recBase + '-' + (n + 1) + '.wav'; a.load(); }
+      else { a.__miss = true; }
+    });
+    recCache[n] = a;
+    return a;
+  }
+  var btns = document.querySelectorAll('.k-listen');
+  for(var i=0;i<btns.length;i++){
+    (function(b, idx){
+      b.addEventListener('click', function(){
+        if(!on) return;
+        var key = (b.dataset.src || '').replace(/^#/, '');
+        if(b.classList.contains('on')){ stopAll(); return; }
+        if(window.__S && window.__S[key]) return audio(window.__S[key], b);
+        var rc = recFor(idx);
+        if(rc && !rc.__miss) return audio(rc, b);
+        var card = b.closest('.kcard');
+        if(card) tts(textOf(card), b);
+      });
+    })(btns[i], i);
+  }
+})();
+</script>
+</body>
+</html>

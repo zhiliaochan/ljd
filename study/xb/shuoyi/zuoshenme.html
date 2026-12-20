@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>他在做什么 · 小班 · 学 · 佳栋成长乐园</title>
+<meta name="description" content="谁，在哪里，做什么。三样凑齐，就是一句完整的话。">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="../../../assets/site.css">
+<style>
+body{--brand:#7C5CFF;--brand2:#7C5CFF}
+
+.dir-head{margin:26px 0 6px}
+.dir-head h1{font-size:26px;font-weight:900;letter-spacing:-.02em;margin:0 0 6px}
+.dir-head p{color:var(--ink2,#5D6883);font-size:14px;margin:0}
+.plan-list{display:flex;flex-direction:column;gap:9px}
+.plan-item{display:flex;align-items:center;gap:11px;padding:13px 14px;border-radius:16px;background:rgba(255,255,255,.92);border:1px solid var(--line);text-decoration:none;color:inherit;box-shadow:var(--shadow);transition:.16s}
+.plan-item:active{transform:scale(.99)}
+.plan-item .no{flex:none;width:24px;height:24px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#fff;background:var(--c,#2D7FF9)}
+.plan-item .txt{flex:1;min-width:0}
+.plan-item h4{margin:0 0 1px;font-size:14.5px;font-weight:800;line-height:1.35}
+.plan-item p{margin:0;font-size:11.5px;color:var(--ink3)}
+.plan-item .arw{flex:none;font-size:11px;font-weight:700;color:var(--c,#2D7FF9)}
+.plan-tip{margin:14px 0 0;font-size:12px;line-height:1.8;color:var(--ink3)}
+.crumb{display:inline-flex;align-items:center;gap:6px;margin:20px 0 10px;font-size:12.5px;font-weight:800;color:var(--ink3);text-decoration:none}
+.crumb:hover{color:var(--brand)}
+.plan-head{display:flex;align-items:baseline;gap:8px;margin:14px 0 12px}
+.plan-head b{font-size:15px;font-weight:900}
+.plan-head span{font-size:12px;color:var(--ink3)}
+.lv-title{display:flex;align-items:center;gap:10px}
+.lv-dot{width:10px;height:10px;border-radius:3px;background:var(--brand);box-shadow:0 0 0 4px #EAF2FF}
+.tap{display:inline-flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:16px;background:#fff;border:1px solid var(--line);font-size:32px;cursor:pointer;transition:.16s;box-shadow:0 8px 16px -14px rgba(21,32,55,.5)}
+.tap:active,.tap.on{transform:scale(.93);border-color:var(--brand);background:#F3F8FF}
+.tap-wrap{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.watch-box{position:relative;border-radius:16px;overflow:hidden;background:#101828;aspect-ratio:16/9;margin-bottom:14px}
+.watch-box video{width:100%;height:100%;display:block}
+.clip-tip{padding:18px 16px;border-radius:14px;background:#FFF8EC;border:1px dashed #E9CFA4;font-size:13px;line-height:1.9;color:#7A5A2E;margin-bottom:14px}
+.clip-tip code{background:#fff;padding:1px 5px;border-radius:5px;font-size:12px}
+.ask-list{counter-reset:q;margin:0;padding:0;list-style:none}
+.ask-list li{counter-increment:q;position:relative;padding:10px 0 10px 34px;font-size:14px;line-height:1.8;color:var(--ink2);border-bottom:1px dashed var(--line)}
+.ask-list li:last-child{border-bottom:0}
+.ask-list li::before{content:'问' counter(q);position:absolute;left:0;top:11px;font-size:11px;font-weight:800;color:#fff;background:linear-gradient(135deg,#2D7FF9,#6D6BFF);padding:2px 5px;border-radius:6px}
+.lyric{font-size:15px;line-height:2.1;color:var(--ink2);margin:0;padding:0;list-style:none}
+.lyric li{padding-left:2px}
+.beat{color:#E8833A;font-weight:800}
+
+
+/* ---- 学 · 说话课 ---- */
+.talk{max-width:440px;margin:0 auto;text-align:center}
+.scene2{width:100%;aspect-ratio:16/10;max-height:240px;border-radius:24px;background:#fff;border:1px solid var(--line);
+  display:flex;align-items:center;justify-content:center;gap:10px;font-size:62px;line-height:1;
+  box-shadow:0 14px 30px -26px rgba(21,32,55,.75);margin:0 auto}
+.saybig{margin:14px auto 0;min-height:30px;font-size:19px;font-weight:900;color:var(--ink,#152037);letter-spacing:.01em}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:10px auto 0;max-width:400px}
+.chip{border:1px solid rgba(45,127,249,.28);background:#fff;color:#2D6BD6;font-family:inherit;font-size:13.5px;font-weight:800;
+  padding:8px 14px;border-radius:999px;cursor:pointer;transition:.16s}
+.chip:active{transform:scale(.95)}
+.chip.on{background:#EAF2FF;border-color:#2D7FF9;color:#2D6BD6!important}
+.allbtn{margin:12px auto 0;display:inline-block;border:none;cursor:pointer;font-family:inherit;font-size:15px;font-weight:900;color:#fff;
+  padding:13px 30px;border-radius:999px;background:linear-gradient(135deg,#2D7FF9,#6D6BFF);
+  box-shadow:0 16px 28px -18px rgba(45,127,249,.95)}
+.allbtn:active{transform:scale(.97)}
+.qs2{max-width:400px;margin:16px auto 0;padding:0;list-style:none;counter-reset:q;text-align:left}
+.qs2 li{counter-increment:q;position:relative;padding:7px 0 7px 32px;font-size:13.8px;line-height:1.75;color:var(--ink2)}
+.qs2 li::before{content:counter(q);position:absolute;left:0;top:9px;width:21px;height:21px;border-radius:50%;
+  background:#EAF2FF;color:#2D6BD6;font-size:11.5px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.qs2 b{color:var(--ink)}
+.pager2{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:14px}
+.pager2 button{border:1px solid var(--line);background:#fff;font-family:inherit;font-size:13px;font-weight:800;color:var(--ink2);
+  padding:9px 20px;border-radius:999px;cursor:pointer}
+.pager2 .idx2{font-size:12.5px;font-weight:800;color:var(--ink3);min-width:48px}
+</style>
+<style>
+/* ---- 孩子自己玩的页面 ---- */
+.nav-links{display:none!important}
+.nav .sound-btn{margin-left:auto}
+.crumb{display:none!important}
+.game{max-width:520px;margin:0 auto;text-align:center;padding-top:6px}
+.game h1{font-size:25px;font-weight:900;letter-spacing:-.02em;margin:0 0 4px}
+.game .lead{font-size:13.5px;color:var(--ink3);margin:0 0 14px}
+.stage{min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;margin-top:6px}
+.bigbtn{border:none;cursor:pointer;font-family:inherit;font-size:19px;font-weight:900;color:#fff;
+  padding:20px 46px;border-radius:999px;background:linear-gradient(135deg,#7C5CFF,#5B7BFF);
+  box-shadow:0 18px 32px -18px rgba(92,88,255,.95);transition:.16s}
+.bigbtn:active{transform:scale(.96)}
+.pad{display:flex;flex-wrap:wrap;justify-content:center;gap:13px;max-width:420px}
+.cell{width:126px;height:126px;border-radius:22px;background:#fff;border:2px solid var(--line);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  font-size:58px;line-height:1;cursor:pointer;box-shadow:0 10px 22px -18px rgba(21,32,55,.6);
+  transition:transform .16s,border-color .16s,background .16s;user-select:none}
+.cell span{display:block;line-height:1.06}
+.cell em{display:block;font-style:normal;font-size:12.5px;font-weight:800;color:var(--ink3);margin-top:3px}
+.cell:active{transform:scale(.93)}
+.cell.ok{border-color:#22B573;background:#EAFBF1;transform:scale(1.08)}
+.cell.ok em{color:#17945C}
+.cell.no{border-color:#F0673D;background:#FFF1EC;animation:shk .38s}
+@keyframes shk{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.ask-line{font-size:13.5px;font-weight:700;color:var(--ink3);min-height:20px}
+.ask-line.hit{color:#22B573;font-weight:900;font-size:15px}
+.ask-line.warn{color:#C4711A;font-weight:900;font-size:14.5px}
+.dots{display:flex;gap:7px;justify-content:center;margin-top:4px}
+.dots i{width:9px;height:9px;border-radius:50%;background:#E3E7F0;transition:.2s}
+.dots i.on{background:#7C5CFF;transform:scale(1.15)}
+.dots i.done{background:#22B573}
+.replay{border:1px solid rgba(124,92,255,.32);background:#fff;color:#5B4BD6;font-family:inherit;
+  font-size:13.5px;font-weight:800;padding:10px 18px;border-radius:999px;cursor:pointer;
+  display:inline-flex;align-items:center;gap:7px}
+.replay:active{transform:scale(.96)}
+.win{display:flex;flex-direction:column;align-items:center;gap:14px}
+.win .emo{font-size:64px}
+.win b{font-size:20px;font-weight:900}
+.byline{margin:26px auto 0;max-width:520px;font-size:12.5px;line-height:1.95;color:var(--ink3);text-align:left}
+.byline b{color:var(--ink2)}
+.pad.n2 .cell{width:152px;height:152px;font-size:70px;border-radius:26px}
+.pad.n3 .cell{width:118px;height:118px;font-size:52px}
+@media(max-width:420px){
+  .cell{width:104px;height:104px;font-size:50px;border-radius:18px}
+  .pad.n2 .cell{width:132px;height:132px;font-size:62px}
+  .pad.n3 .cell{width:104px;height:104px;font-size:46px}
+}
+
+.backhome{max-width:520px;margin:14px auto 0;text-align:right}
+.backhome a{font-size:12px;font-weight:700;color:var(--ink3);text-decoration:none;border-bottom:1px dashed rgba(93,104,131,.4);padding-bottom:1px}
+.backhome a:hover{color:var(--brand);border-color:var(--brand)}
+.cell{width:150px;height:146px;font-size:46px;gap:4px}
+.cell.ok{border-color:#22B573;background:#EAFBF1;transform:scale(1.04)}
+.cell.noisy{border-color:#F0A03D;background:#FFF7EC;transform:scale(1.04)}
+.cell .tag{display:block;font-size:11px;font-weight:800;margin-top:1px;opacity:0;transition:.2s}
+.cell.ok .tag{opacity:1;color:#17945C}
+.cell.noisy .tag{opacity:1;color:#C4711A}
+@media(max-width:420px){.cell{width:132px;height:132px;font-size:40px}}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="nav-in">
+    <a class="home-btn" href="./sound.html" target="_top" aria-label="返回声音" title="返回声音"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M11 5l-7 7 7 7"/></svg></a>
+    <nav class="nav-links">
+      <a href="../../../index.html">首页</a>
+      <a href="../../../about.html">关于</a>
+    </nav>
+    <button class="sound-btn" id="soundBtn" type="button" aria-pressed="true" title="语音提示开关">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 9v6h3.5L13 19V5L7.5 9H4z"></path>
+        <path class="wave" d="M17 8.5a5 5 0 0 1 0 7"></path>
+        <path class="wave" d="M19.5 6a8.5 8.5 0 0 1 0 12"></path>
+        <path class="off-mark" d="M17 9.5l4 5M21 9.5l-4 5"></path>
+      </svg>
+      <span class="label">语音</span>
+    </button>
+  </div>
+</header>
+<div class="wrap">
+      <main>
+    <div class="talk">
+      <h1 style="font-size:25px;font-weight:900;margin:0 0 4px">他在做什么</h1>
+      <p class="lead" style="margin:0 0 14px">谁，在哪里，做什么。三样凑齐，就是一句完整的话。</p>
+      <div class="scene2" id="scene"></div>
+      <div class="saybig" id="big">……</div>
+      <div class="chips" id="chips"></div>
+      <button class="allbtn" id="all" type="button">听一句</button>
+      <ul class="qs2" id="qs"></ul>
+      <div class="pager2">
+        <button id="prev" type="button">上一张</button>
+        <span class="idx2" id="idx2"></span>
+        <button id="next" type="button">下一张</button>
+      </div>
+    </div>
+    <p class="byline"><b>给大人：</b>三岁的孩子常只说动词：“跑步！”你别急着纠正，接一句完整的：“嗯，小哥哥在操场上跑步。”<br>说得多了，他自己会补上“在哪里”。<br>他漏掉哪一块，你就点一下那个词块，让他先听这一块，再听整句。</p>
+    <div class="backhome"><a href="../../../index.html">回首页</a></div>
+  </main>
+</main>
+<script src="../../../lock.js"></script>
+<script>
+(function () {
+  var on = true;
+  try { on = localStorage.getItem('lj_sound') !== 'off'; } catch (e) {}
+  var sBtn = document.getElementById('soundBtn');
+  function paint(){ if(!sBtn) return; sBtn.classList.toggle('off', !on); sBtn.setAttribute('aria-pressed', on ? 'true' : 'false'); }
+  if(sBtn) sBtn.addEventListener('click', function(){ on = !on; try{ localStorage.setItem('lj_sound', on?'on':'off'); }catch(e){} if(!on){ try{speechSynthesis.cancel();}catch(e){} } paint(); });
+  paint();
+  function pickVoice(){
+    try {
+      var vs = speechSynthesis.getVoices() || [];
+      var zh = vs.filter(function(v){ return /^zh|Chinese/i.test(v.lang || ''); });
+      var f  = zh.filter(function(v){ return /female|女|Xiaoxiao|Xiaoyi|Yaoyao|Tingting|Huihui|Mei|Ling/i.test(v.name || ''); });
+      return f[0] || zh[0] || null;
+    } catch(e){ return null; }
+  }
+  var CLIPS = {};
+  function clip(py){
+    if (py in CLIPS) return CLIPS[py];
+    var a = new Audio('./w-' + py + '.mp3'); a.preload = 'auto';
+    a.addEventListener('error', function(){ a.__miss = true; });
+    CLIPS[py] = a; return a;
+  }
+  function stopSay(){ try { if(window.speechSynthesis) speechSynthesis.cancel(); } catch(e){} }
+  function tts(text, rate){
+    if(!window.speechSynthesis) return;
+    try { speechSynthesis.cancel(); } catch(e){}
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = 'zh-CN'; u.rate = rate || 0.8; u.pitch = 1.1;
+    var v = pickVoice(); if(v) u.voice = v;
+    try { speechSynthesis.speak(u); } catch(e){}
+  }
+  function speak(text, py, rate){
+    if(!on) return;
+    stopSay();
+    var a = py ? clip(py) : null;
+    if(a && !a.__miss){
+      try { a.currentTime = 0; var pr = a.play(); if(pr && pr.catch) pr.catch(function(){ tts(text, rate); }); return; }
+      catch(e){}
+    }
+    tts(text, rate);
+  }
+  window.__SAY = speak;
+  window.__ON = function(){ return on; };
+  window.__FORCE_ON = function(){ if(!on){ on = true; try{ localStorage.setItem('lj_sound','on'); }catch(e){} paint(); } };
+  window.__pickVoice = pickVoice;
+})();
+</script>
+<script>
+(function () {
+  var say = window.__SAY;
+  var SETS = [
+  {emo:['👦','🏃'], parts:['小哥哥','在操场上','跑步'], full:'小哥哥在操场上跑步', ask:['<b>谁在做什么？</b>','他在哪里跑？','你跑的时候在哪里？']},
+  {emo:['👧','🍚'], parts:['小姐姐','在桌子边','吃饭'], full:'小姐姐在桌子边吃饭', ask:['<b>谁在做什么？</b>','她在哪里吃饭？','你吃饭坐在哪里？']},
+  {emo:['🧒','🛏'], parts:['小弟弟','在房间里','睡觉'], full:'小弟弟在房间里睡觉', ask:['<b>谁在做什么？</b>','他在哪里睡觉？','你睡觉要抱什么？']},
+  {emo:['👴','📰'], parts:['爷爷','在沙发上','看报纸'], full:'爷爷在沙发上看报纸', ask:['<b>谁在做什么？</b>','爷爷坐在哪里？','你爷爷平常做什么？']},
+  {emo:['🐶','🦴'], parts:['小狗','在地上','啃骨头'], full:'小狗在地上啃骨头', ask:['<b>谁在做什么？</b>','小狗在哪里？','小狗爱吃什么？']}
+];
+  var i = 0, scene = document.getElementById('scene'), big = document.getElementById('big'),
+      chips = document.getElementById('chips'), qs = document.getElementById('qs'), idx = document.getElementById('idx2');
+  function render(){
+    var s = SETS[i];
+    scene.innerHTML = s.emo.map(function(e){ return '<span>' + e + '</span>'; }).join('');
+    big.textContent = '……';
+    chips.innerHTML = '';
+    s.parts.forEach(function(p){
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'chip'; b.textContent = p;
+      b.addEventListener('click', function(){
+        Array.prototype.forEach.call(chips.children, function(x){ x.classList.remove('on'); });
+        b.classList.add('on');
+        say(p, p, 0.8);
+      });
+      chips.appendChild(b);
+    });
+    qs.innerHTML = s.ask.map(function(q){ return '<li>' + q + '</li>'; }).join('');
+    idx.textContent = (i+1) + ' / ' + SETS.length;
+    document.getElementById('prev').disabled = (i === 0);
+    document.getElementById('next').disabled = (i === SETS.length-1);
+  }
+  document.getElementById('all').addEventListener('click', function(){
+    var s = SETS[i];
+    big.textContent = s.full;
+    say(s.full, s.full, 0.76);
+    Array.prototype.forEach.call(chips.children, function(x){ x.classList.add('on'); });
+  });
+  document.getElementById('prev').addEventListener('click', function(){ if(i>0){ i--; render(); } });
+  document.getElementById('next').addEventListener('click', function(){ if(i<SETS.length-1){ i++; render(); } });
+  render();
+})();
+</script>
+
+</body>
+</html>
