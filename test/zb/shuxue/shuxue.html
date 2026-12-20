@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>数与算 · 中班 · 佳栋成长乐园</title>
+<meta name="description" content="5 能分成 2 和几，点出那个数。">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="../../../assets/site.css">
+<style>
+
+
+/* 学 · 目录页专用 */
+.cat-block{margin:34px 0 0}
+.cat-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.cat-head h2{font-size:20px;font-weight:900;color:var(--ink,#152037);margin:0}
+.cat-sub{font-size:13px;color:var(--ink3,#7A849E)}
+@media(max-width:560px){.cat-grid{grid-template-columns:1fr}}
+@media(max-width:700px){
+  .cat-grid{gap:10px}
+  .cat-grid .card{flex-direction:row;align-items:center;padding:10px;border-radius:18px}
+  .cat-grid .card-art{width:54px;height:54px;flex:none;font-size:27px;border-radius:14px}
+  .cat-grid .card-body{padding:0 0 0 12px;gap:3px;min-width:0}
+  .cat-grid .card-body h3{font-size:15px}
+  .cat-grid .card-body p{font-size:12px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .cat-grid .tag{margin-top:3px;padding:2px 8px;font-size:10px}
+  .card-go{display:none}
+}
+.dir-head{margin:26px 0 6px}
+.dir-head h1{font-size:26px;font-weight:900;letter-spacing:-.02em;margin:0 0 6px}
+.dir-head p{color:var(--ink2,#5D6883);font-size:14px;margin:0}
+.card.soon{opacity:.72;filter:saturate(.75);pointer-events:none}
+
+  [hidden]{display:none!important}
+
+  /* 年龄切换 */
+  .age-bar{display:flex;gap:6px;overflow-x:auto;flex-wrap:nowrap;padding:16px 0 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .age-bar::-webkit-scrollbar{display:none}
+  .age-chip{flex:none;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 10px;border-radius:14px;border:1px solid var(--line);background:#fff;font-family:inherit;font-size:12.5px;font-weight:800;cursor:pointer;color:var(--ink2);line-height:1.15;transition:.16s}
+  .age-chip i{font-style:normal;font-size:9.5px;font-weight:600;color:var(--ink3)}
+  .age-chip.is-on{background:linear-gradient(135deg,#2D7FF9,#6D6BFF);border-color:transparent;color:#fff;box-shadow:0 10px 20px -14px rgba(45,127,249,.95)}
+  @media(max-width:345px){.age-bar{flex-wrap:wrap;overflow:visible}}
+  .age-chip.is-on i{color:rgba(255,255,255,.86)}
+
+  /* 年龄段清单 */
+  .plan-head{display:flex;align-items:baseline;gap:8px;margin:14px 0 12px}
+  .plan-head b{font-size:15px;font-weight:900}
+  .plan-head span{font-size:12px;color:var(--ink3)}
+  .plan-list{display:flex;flex-direction:column;gap:9px}
+  .plan-item{display:flex;align-items:center;gap:11px;padding:13px 14px;border-radius:16px;background:rgba(255,255,255,.92);border:1px solid var(--line);text-decoration:none;color:inherit;box-shadow:var(--shadow);transition:.16s}
+  .plan-item:active{transform:scale(.99)}
+  .plan-item .dot{flex:none;width:7px;height:7px;border-radius:50%;background:var(--c,#2D7FF9);box-shadow:0 0 0 3px var(--soft,#E8F1FF)}
+  .plan-item .txt{flex:1;min-width:0}
+  .plan-item h4{margin:0 0 1px;font-size:14.5px;font-weight:800;line-height:1.35}
+  .plan-item p{margin:0;font-size:11.5px;color:var(--ink3)}
+  .plan-item .arw{flex:none;font-size:11px;font-weight:700;color:#2D7FF9}
+  .plan-item.soon{opacity:.6;pointer-events:none}
+  .plan-item.soon .arw{color:var(--ink3);font-weight:600}
+  .plan-tip{margin:14px 0 0;font-size:12px;line-height:1.8;color:var(--ink3)}
+
+  /* 返回按钮（之前缺失样式，手机上会贴住 logo） */
+  .home-btn{display:inline-flex;align-items:center;padding:7px 11px;border-radius:11px;
+    background:#fff;border:1px solid var(--line);color:var(--ink2);
+    font-size:12.5px;font-weight:800;text-decoration:none;white-space:nowrap;
+    box-shadow:0 6px 14px -12px rgba(21,32,55,.6);transition:.16s}
+  .home-btn:hover{border-color:rgba(45,127,249,.4);color:var(--ink)}
+  .home-btn:active{transform:scale(.98)}
+
+  body{--brand:#FF7AA2;--brand2:#FFA3BE}
+
+  a.age-chip{text-decoration:none}
+  .home-btn{display:inline-flex;align-items:center;padding:7px 11px;border-radius:11px;
+    background:#fff;border:1px solid var(--line);color:var(--ink2);font-size:12.5px;font-weight:800;
+    text-decoration:none;white-space:nowrap;box-shadow:0 6px 14px -12px rgba(21,32,55,.6);transition:.16s}
+  .home-btn:hover{border-color:rgba(45,127,249,.4);color:var(--ink)}
+  .lv-title{display:flex;align-items:center;gap:10px}
+  .lv-dot{width:10px;height:10px;border-radius:3px;background:var(--brand);box-shadow:0 0 0 4px var(--brand-soft)}
+  .age-chip.is-on{background:linear-gradient(135deg,var(--brand),var(--brand2))!important;
+    box-shadow:0 10px 20px -14px var(--brand)!important}
+  .todo-list{display:flex;flex-direction:column;margin:0;padding:0;list-style:none}
+  .todo-list li{display:flex;align-items:center;gap:9px;padding:11px 2px;font-size:13px;
+    color:var(--ink3);border-bottom:1px dashed var(--line)}
+  .todo-list li:last-child{border-bottom:0}
+  .todo-list li::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--line);flex:none}
+
+  .plan-item .arw{color:var(--c,#2D7FF9)}
+
+  .plan-empty{padding:16px 16px;border-radius:16px;background:rgba(255,255,255,.7);
+    border:1px dashed var(--line);font-size:12.8px;line-height:1.85;color:var(--ink2,#5D6883)}
+</style>
+</head>
+<body data-lv="xb">
+
+<header class="nav">
+  <div class="nav-in">
+    <a class="home-btn" href="../xb.html" target="_top" aria-label="返回小班" title="返回小班"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M11 5l-7 7 7 7"/></svg></a>
+    <nav class="nav-links">
+      <a href="../../../index.html">首页</a>
+      <a href="../../../about.html">关于</a>
+    </nav>
+    <button class="sound-btn" id="soundBtn" type="button" aria-pressed="true" title="语音提示开关">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 9v6h3.5L13 19V5L7.5 9H4z"></path>
+        <path class="wave" d="M17 8.5a5 5 0 0 1 0 7"></path>
+        <path class="wave" d="M19.5 6a8.5 8.5 0 0 1 0 12"></path>
+        <path class="off-mark" d="M17 9.5l4 5M21 9.5l-4 5"></path>
+      </svg>
+      <span class="label">语音</span>
+    </button>
+  </div>
+</header>
+
+<div class="wrap">
+  <main>
+    <a class="crumb" href="../zb.html" style="display:inline-flex;align-items:center;gap:6px;margin:20px 0 10px;font-size:12.5px;font-weight:800;color:var(--ink3);text-decoration:none">&larr;&ensp;中班</a>
+    <div class="dir-head">
+      <h1 class="lv-title"><span class="lv-dot" style="background:#F2A21B;box-shadow:0 0 0 4px #FDF1DC"></span>数与算</h1>
+      <p>听完自己算，点出那个数。</p>
+    </div>
+
+    <div class="plan-head"><b>这个科目的卷</b><span>点开就做，一局五分钟</span></div>
+    <div class="plan-list">
+      <a class="plan-item" href="./fenhe.html" style="--c:#F2A21B;--soft:#FDF1DC">
+        <span class="dot"></span>
+        <div class="txt"><h4>5 分成几和几</h4><p>1 卷 · 5 拆成 2 和几</p></div>
+        <span class="arw">做 →</span>
+      </a>
+    </div>
+
+    <div class="plan-head" style="margin-top:26px"><b>接下来要出的卷</b><span>还在写</span></div>
+    <ul class="todo-list">
+      <li>比多少：两堆珠子，点出多的那堆</li>
+      <li>第几个：听「第五个」，点出排第五的</li>
+      <li>按数取物：听「拿 4 个」，点出 4 个</li>
+    </ul>
+  </main>
+</div>
+
+<footer class="site-foot">
+  <div class="foot-in">
+    <div>
+      <div class="foot-brand"><span class="logo-dot"></span><span>佳栋成长乐园</span></div>
+      <p>家栋教培工作室做的幼小衔接思维小练习。不用注册、没有广告，打开就能玩。</p>
+    </div>
+  </div>
+  <div class="copy">家栋教培工作室 · 幼小衔接思维能力练习 · 建议每次 5–10 分钟</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>数的认识 · 5–6 岁 · 大班 · 测 · 佳栋成长乐园</title>
+<meta name="description" content="11 到 20、单双数、邻居数。">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="../../../assets/site.css">
+<style>
+body{--brand:#7C5CFF;--brand2:#7C5CFF}
+
+.dir-head{margin:26px 0 6px}
+.dir-head h1{font-size:26px;font-weight:900;letter-spacing:-.02em;margin:0 0 6px}
+.dir-head p{color:var(--ink2,#5D6883);font-size:14px;margin:0}
+.plan-list{display:flex;flex-direction:column;gap:9px}
+.plan-item{display:flex;align-items:center;gap:11px;padding:13px 14px;border-radius:16px;background:rgba(255,255,255,.92);border:1px solid var(--line);text-decoration:none;color:inherit;box-shadow:var(--shadow);transition:.16s}
+.plan-item:active{transform:scale(.99)}
+.plan-item .no{flex:none;width:24px;height:24px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#fff;background:var(--c,#2D7FF9)}
+.plan-item .txt{flex:1;min-width:0}
+.plan-item h4{margin:0 0 1px;font-size:14.5px;font-weight:800;line-height:1.35}
+.plan-item p{margin:0;font-size:11.5px;color:var(--ink3)}
+.plan-item .arw{flex:none;font-size:11px;font-weight:700;color:var(--c,#2D7FF9)}
+.plan-tip{margin:14px 0 0;font-size:12px;line-height:1.8;color:var(--ink3)}
+.crumb{display:inline-flex;align-items:center;gap:6px;margin:20px 0 10px;font-size:12.5px;font-weight:800;color:var(--ink3);text-decoration:none}
+.crumb:hover{color:var(--brand)}
+.plan-head{display:flex;align-items:baseline;gap:8px;margin:14px 0 12px}
+.plan-head b{font-size:15px;font-weight:900}
+.plan-head span{font-size:12px;color:var(--ink3)}
+.lv-title{display:flex;align-items:center;gap:10px}
+.lv-dot{width:10px;height:10px;border-radius:3px;background:var(--brand);box-shadow:0 0 0 4px #EAF2FF}
+
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="nav-in">
+    <a class="home-btn" href="../db.html" target="_top" aria-label="返回上一层" title="返回上一层"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M11 5l-7 7 7 7"/></svg></a>
+    <nav class="nav-links">
+      <a href="../../../index.html">首页</a>
+      <a href="../../../about.html">关于</a>
+    </nav>
+    <button class="sound-btn" id="soundBtn" type="button" aria-pressed="true" title="语音提示开关">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 9v6h3.5L13 19V5L7.5 9H4z"></path>
+        <path class="wave" d="M17 8.5a5 5 0 0 1 0 7"></path>
+        <path class="wave" d="M19.5 6a8.5 8.5 0 0 1 0 12"></path>
+        <path class="off-mark" d="M17 9.5l4 5M21 9.5l-4 5"></path>
+      </svg>
+      <span class="label">语音</span>
+    </button>
+  </div>
+</header>
+<div class="wrap">
+  <main>
+    <a class="crumb" href="../db.html">&larr;&ensp;大班</a>
+    <div class="dir-head">
+      <h1 class="lv-title"><span class="lv-dot" style="background:#7C5CFF"></span>数的认识</h1>
+      <p>11 到 20、单双数、邻居数。</p>
+    </div>
+    <div class="plan-head"><b>这个科目的课</b><span>3 节 · 点开就能读</span></div>
+    <div class="plan-list">
+      <a class="plan-item" href="./linju.html" style="--c:#FF7AA2">
+        <span class="no">1</span>
+        <span class="txt"><h4>邻居数</h4><p>给一个数，说出它前后两个邻居，当场判对错</p></span>
+        <span class="arw">进去 →</span>
+      </a>
+    </div>
+    <p class="plan-tip">这一卷是「测」：答完当场判对错。想先弄懂 11 到 20 和单双数，回「学」里的数的认识。</p>
+  </main>
+</div>
+<footer class="site-foot">
+  <div class="foot-in">
+    <div>
+      <div class="foot-brand"><span class="logo-dot"></span><span>佳栋成长乐园</span></div>
+      <p>家栋教培工作室做的幼小衔接思维小练习。不用注册、没有广告，打开就能玩。</p>
+    </div>
+  </div>
+  <div class="copy">家栋教培工作室 · 幼小衔接思维能力练习 · 建议每次 5–10 分钟</div>
+</footer>
+<script src="../../../lock.js"></script>
+<script>
+(function () {
+  var on = true;
+  try { on = localStorage.getItem('lj_sound') !== 'off'; } catch (e) {}
+  var btn = document.getElementById('soundBtn');
+  function paint(){ if(!btn) return; btn.classList.toggle('off', !on); btn.setAttribute('aria-pressed', on ? 'true' : 'false'); }
+  var cur = null;
+  function stopAll(){
+    if(cur){ try{ cur.pause(); cur.currentTime = 0; }catch(e){} if(cur._b) cur._b.classList.remove('on'); cur = null; }
+    try { if(window.speechSynthesis) speechSynthesis.cancel(); } catch(e){}
+    var l = document.querySelectorAll('.k-listen.on');
+    for(var i=0;i<l.length;i++) l[i].classList.remove('on');
+  }
+  if(btn) btn.addEventListener('click', function(){ on = !on; try{ localStorage.setItem('lj_sound', on?'on':'off'); }catch(e){} if(!on) stopAll(); paint(); });
+  paint();
+  function pickVoice(){
+    try {
+      var vs = speechSynthesis.getVoices() || [];
+      var zh = vs.filter(function(v){ return /^zh|Chinese/i.test(v.lang || ''); });
+      var f  = zh.filter(function(v){ return /female|女|Xiaoxiao|Xiaoyi|Yaoyao|Tingting|Huihui|Mei|Ling/i.test(v.name || ''); });
+      return f[0] || zh[0] || null;
+    } catch(e){ return null; }
+  }
+  function tts(text, b){
+    if(!window.speechSynthesis) return;
+    try { speechSynthesis.cancel(); } catch(e){}
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = 'zh-CN'; u.rate = 0.9; u.pitch = 1.08;
+    var v = pickVoice(); if(v) u.voice = v;
+    var started = false;
+    u.onstart = function(){ started = true; };
+    u.onend = u.onerror = function(){ if(b) b.classList.remove('on'); };
+    cur = { pause: function(){ try{ speechSynthesis.cancel(); }catch(e){} }, currentTime: 0, _b: b };
+    if(b) b.classList.add('on');
+    speechSynthesis.speak(u);
+    setTimeout(function(){ if(!started && b) b.classList.remove('on'); }, 1400);
+  }
+  function audio(src, b){
+    stopAll();
+    var a = (typeof src === 'string') ? new Audio(src) : src; a._b = b;
+    try { a.currentTime = 0; } catch(e){}
+    if(b) b.classList.add('on');
+    a.addEventListener('ended', function(){ if(b) b.classList.remove('on'); if(cur === a) cur = null; });
+    var pr = a.play();
+    if(pr && pr.catch) pr.catch(function(){ if(b) b.classList.remove('on'); });
+    cur = a;
+  }
+  function textOf(card){
+    var out = [];
+    var h = card.querySelector('.k-head h2'); if(h) out.push(h.innerText.replace(/\s+/g,''));
+    var say = card.querySelectorAll('.k-say li');
+    for(var i=0;i<say.length;i++) out.push(say[i].innerText.replace(/\s+/g,''));
+    var eg = card.querySelector('.k-eg'); if(eg) out.push(eg.innerText.replace(/\s+/g,''));
+    return out.join('。');
+  }
+  /* 录音优先：同目录下 <课页名>-1.mp3、-2.mp3……按页内「听」的先后顺序编号。
+     找到就直接播真人录音，找不到才退回系统朗读。 */
+  var recBase = (location.pathname.split('/').pop() || '').replace(/\.html?$/i, '');
+  var recCache = {};
+  function recFor(n){
+    if (!recBase) return null;
+    if (n in recCache) return recCache[n];
+    var a = new Audio('./' + recBase + '-' + (n + 1) + '.mp3');
+    a.preload = 'auto'; a.__miss = false;
+    a.addEventListener('error', function(){
+      if (!a.__w) { a.__w = 1; a.src = './' + recBase + '-' + (n + 1) + '.wav'; a.load(); }
+      else { a.__miss = true; }
+    });
+    recCache[n] = a;
+    return a;
+  }
+  var btns = document.querySelectorAll('.k-listen');
+  for(var i=0;i<btns.length;i++){
+    (function(b, idx){
+      b.addEventListener('click', function(){
+        if(!on) return;
+        var key = (b.dataset.src || '').replace(/^#/, '');
+        if(b.classList.contains('on')){ stopAll(); return; }
+        if(window.__S && window.__S[key]) return audio(window.__S[key], b);
+        var rc = recFor(idx);
+        if(rc && !rc.__miss) return audio(rc, b);
+        var card = b.closest('.kcard');
+        if(card) tts(textOf(card), b);
+      });
+    })(btns[i], i);
+  }
+})();
+</script>
+</body>
+</html>
