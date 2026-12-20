@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>佳栋成长乐园</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23ff7a3d'/%3E%3Ctext x='50' y='60' font-size='54' text-anchor='middle' fill='%23fff' font-family='sans-serif'%3E乐%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://sf3-scmcdn-cn.feishucdn.com" crossorigin>
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=ZCOOL+QingKe+HuangYou&display=swap">
 <style>
@@ -13,7 +14,7 @@
     font-style: normal;
     font-weight: 400;
     font-display: swap;
-    src: url("assets/zcool-qingke-huangyou.ttf") format("truetype");
+    src: url("play/assets/zcool-qingke-huangyou.ttf") format("truetype");
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -26,7 +27,7 @@
     flex-direction: column;
     align-items: center;
     justify-content: space-between;
-    padding: 40px 20px 28px;
+    padding: 24px 18px 22px;
     overflow-x: hidden;
     position: relative;
   }
@@ -103,43 +104,21 @@
     letter-spacing: 3px;
   }
 
-  /* 精选问答入口（标题下方、圆圈上方） */
-  .qa-entry {
-    z-index: 1;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    margin: 22px 0 0;
-    padding: 10px 26px;
-    border-radius: 999px;
-    border: 1px solid rgba(120,100,80,.22);
-    background: rgba(255,255,255,.7);
-    color: #4a6fa5;
-    font-size: clamp(14px, 2.2vw, 16px);
-    font-weight: 600;
-    letter-spacing: 2px;
-    text-decoration: none;
-    transition: background .25s, color .25s, transform .25s, box-shadow .25s;
-  }
-  .qa-entry:hover {
-    background: #fff;
-    color: #1d4ed8;
-    transform: translateY(-2px);
-    box-shadow: 0 10px 22px rgba(90,130,190,.22);
-  }
-
   /* 六个圆圈 */
   .stage {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: clamp(18px, 3.4vw, 42px);
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(10px, 3vw, 42px);
+    width: 100%; max-width: 820px;
     z-index: 1;
-    margin: 26px 0 34px;
+    margin: 14px auto;
   }
 
   .circle {
-    width: clamp(118px, 22vw, 176px);
-    height: clamp(118px, 22vw, 176px);
+    width: 100%;
+    max-width: 240px;
+    aspect-ratio: 1 / 1;
+    justify-self: center;
     border-radius: 50%;
     display: flex;
     align-items: center;
@@ -160,7 +139,7 @@
 
   .circle span {
     font-family: "ZCOOL QingKe Local", "ZCOOL QingKe HuangYou", "站酷庆科黄油体", "ZCOOL KuaiLe", "PingFang SC", "Microsoft YaHei", sans-serif;
-    font-size: clamp(38px, 7.4vw, 62px);
+    font-size: clamp(24px, 6.4vw, 64px);
     font-weight: 400;
     color: #fff;
     text-shadow: 0 3px 6px rgba(0,0,0,.18);
@@ -240,13 +219,314 @@
 
   .contact a:hover { color: #1d4ed8; }
 
-  @media (min-width: 760px) {
-    .stage { grid-template-columns: repeat(3, 1fr); }
+  .grow-link {
+    color: #1f7a56;
+    border-color: rgba(34,181,115,.42);
+    background: rgba(240,255,248,.9);
+    font-weight: 800;
+  }
+  .grow-link:active { transform: scale(.97); }
+
+  .unlock-note {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-left: 10px;
+    padding: 7px 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(180,150,120,.4);
+    background: rgba(255,255,255,.8);
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #8a6a45;
+    cursor: pointer;
+    transition: .2s;
+  }
+  .unlock-note:hover { background: #fff; color: #c2560f; border-color: rgba(194,86,15,.4); }
+  html.lj-unlocked .unlock-note { color: #0B8A55; border-color: rgba(11,138,85,.35); background: rgba(226,247,236,.9); }
+
+
+  /* ===== 公告栏 ===== */
+  .notice {
+    width: 100%;
+    max-width: 560px;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: clamp(10px, 2vw, 16px) 0 0;
+  }
+  .notice:empty { display: none; }
+
+  .notice-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    padding: 13px 13px 13px 14px;
+    border-radius: 18px;
+    background: rgba(255,255,255,.88);
+    border: 1px solid rgba(200,170,140,.34);
+    box-shadow: 0 12px 26px -20px rgba(120,80,40,.55);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    animation: noticeIn .5s cubic-bezier(.34,1.4,.64,1) both;
+  }
+  @keyframes noticeIn {
+    from { opacity: 0; transform: translateY(-10px) scale(.98); }
+    to   { opacity: 1; transform: none; }
   }
 
-  @media (max-width: 340px) {
-    .circle { width: 104px; height: 104px; }
+  .notice-ico {
+    flex: none;
+    width: 32px; height: 32px;
+    border-radius: 11px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+    line-height: 1;
   }
+  .notice-item.t-update .notice-ico { background: #e6f0ff; }
+  .notice-item.t-info   .notice-ico { background: #fff3d9; }
+  .notice-item.t-warn   .notice-ico { background: #ffe5e5; }
+
+  .notice-main { flex: 1; min-width: 0; }
+
+  .notice-title {
+    display: flex; align-items: center; gap: 7px;
+    font-size: 14.5px;
+    font-weight: 800;
+    color: #4a3623;
+    line-height: 1.35;
+  }
+  .notice-badge {
+    flex: none;
+    font-size: 10px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 999px;
+    letter-spacing: .02em;
+  }
+  .t-update .notice-badge { background: #2f8bff; color: #fff; }
+  .t-info   .notice-badge { background: #fde9b3; color: #8a6a12; }
+  .t-warn   .notice-badge { background: #ef4444; color: #fff; }
+
+  .notice-body {
+    margin: 5px 0 0;
+    font-size: 12.8px;
+    line-height: 1.72;
+    color: #7a6449;
+    word-break: break-word;
+  }
+
+  .notice-body .nl, .notice-title .nl, .notice-ul .nl {
+    color: #2f8bff; text-decoration: underline; text-underline-offset: 2px;
+    word-break: break-all;
+  }
+  .notice-body .nl:active, .notice-title .nl:active { opacity: .65; }
+
+  .notice-go {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 9px;
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 800;
+    color: #fff;
+    text-decoration: none;
+    background: linear-gradient(135deg, #ff8a3d, #ff5a8a);
+    box-shadow: 0 10px 20px -14px rgba(255,110,90,.95);
+  }
+  .notice-go:active { transform: scale(.98); }
+
+  .notice-ack {
+    margin-left: 9px;
+    padding: 6px 2px;
+    border: 0; background: none;
+    font: inherit; font-size: 12px; font-weight: 700;
+    color: #a08b72;
+    text-decoration: underline; text-underline-offset: 3px;
+    cursor: pointer;
+  }
+  .notice-ack:active { opacity: .6; }
+
+  .notice-item.is-fresh {
+    border-color: rgba(255,140,60,.5);
+    background: linear-gradient(180deg, #fff8f2 0%, rgba(255,255,255,.92) 70%);
+    box-shadow: 0 16px 32px -20px rgba(240,110,50,.62);
+  }
+
+  .notice-ul {
+    margin: 6px 0 0;
+    padding-left: 15px;
+    list-style: disc;
+  }
+  .notice-ul li {
+    font-size: 12.6px;
+    line-height: 1.7;
+    color: #7a6449;
+    margin-bottom: 1px;
+  }
+
+  /* ===== 公告正文：一行放不下时，慢速走马灯 ===== */
+  .notice-body.nb-nowrap {
+    white-space: nowrap;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 14px, #000 calc(100% - 26px), transparent 100%);
+            mask-image: linear-gradient(90deg, transparent 0, #000 14px, #000 calc(100% - 26px), transparent 100%);
+  }
+  .notice-body .nb-inner.dup > span { padding-right: 110px; }
+  .notice-body.nb-on .nb-inner.dup {
+    display: inline-block;
+    animation: nbScroll var(--nb-dur, 20s) linear infinite;
+    will-change: transform;
+  }
+  .notice-body.nb-on:hover .nb-inner,
+  .notice-body.nb-on.nb-hold .nb-inner { animation-play-state: paused; }
+  @keyframes nbScroll {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+
+
+  @media (prefers-reduced-motion: reduce) {
+    .notice-item { animation: none; }
+  }
+
+  /* ===== 家长精选问答（胶囊入口） ===== */
+  .qa-wrap {
+    display: flex; justify-content: center;
+    margin: 2px 0 0; z-index: 1;
+  }
+  /* 公告栏空着时，副标题和胶囊之间要留出呼吸；有公告时保持原样 */
+  .notice:empty + .qa-wrap { margin-top: 20px; }
+  .qa-pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 9px 16px 9px 18px; border-radius: 999px;
+    background: rgba(255,255,255,.92);
+    border: 1.5px solid #dbe8ff;
+    box-shadow: 0 8px 18px rgba(60,110,200,.10);
+    text-decoration: none; color: #3d3229;
+    font-size: 14px; font-weight: 600; letter-spacing: .5px;
+    transition: transform .18s, box-shadow .18s, border-color .18s;
+  }
+  .qa-pill:hover { transform: translateY(-2px); border-color: #9cc2ff; box-shadow: 0 12px 22px rgba(60,110,200,.16); }
+  .qa-pill:active { transform: translateY(0) scale(.98); }
+  .qa-pill .qi { font-size: 15px; line-height: 1; }
+  .qa-pill .qg { font-size: 12px; font-weight: 700; color: #2f8bff; }
+  @media (max-width: 560px) {
+    .qa-pill { font-size: 13.5px; padding: 8px 14px 8px 16px; }
+  }
+
+  /* ===== 你家孩子几岁？入口 ===== */
+  .age-entry {
+    width: 100%; max-width: 760px; margin: 22px auto 0; z-index: 1;
+    background: rgba(255,255,255,.84);
+    border: 1px solid rgba(255,255,255,.95);
+    border-radius: 22px; padding: 15px 16px 14px;
+    box-shadow: 0 12px 28px rgba(120,90,60,.10);
+    -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  }
+  .age-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin: 0 0 11px 4px; }
+  .age-head b { font-size: 16px; color: #4a3a2e; letter-spacing: .5px; }
+  .age-head span { font-size: 12.5px; color: #8d7c6c; }
+  .age-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+  .age-chip {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 3px; padding: 11px 6px 12px; border-radius: 14px; text-align: center;
+    background: #fff; border: 1.5px solid #ffe0cc; text-decoration: none;
+    transition: transform .18s, box-shadow .18s, border-color .18s;
+  }
+  .age-chip b { font-size: 14.5px; font-weight: 600; color: #3d3229; }
+  .age-chip i { font-size: 11.5px; font-style: normal; color: #9b8b7a; line-height: 1.35; }
+  .age-chip:hover { transform: translateY(-3px); border-color: #ffb27a; box-shadow: 0 10px 20px rgba(240,120,60,.16); }
+  .age-chip:active { transform: translateY(0) scale(.98); }
+  @media (max-width: 560px) {
+    .age-entry { margin-top: 16px; padding: 13px 12px 12px; }
+    .age-row { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .age-chip { padding: 10px 6px; }
+    .age-chip:last-child { grid-column: 1 / -1; }
+    .age-head b { font-size: 15px; }
+  }
+  @media (max-width: 340px) {
+    .age-row { grid-template-columns: 1fr; }
+  }
+
+
+  /* ===== 手机紧凑：让公告、六圆、年龄、页脚尽量一屏装下 ===== */
+  @media (max-width: 560px) {
+    body { padding: 16px 14px 10px; }
+    h1 { font-size: 34px; letter-spacing: 4px; }
+    .subtitle { margin-top: 12px; padding: 6px 16px; font-size: 13px; letter-spacing: 2px; }
+    .notice { margin-top: 12px; gap: 8px; }
+    .notice-item { padding-right: 14px; }
+    .qa-wrap { margin-top: 10px; }
+    .notice:empty + .qa-wrap { margin-top: 13px; }
+    .stage { gap: 10px; margin: 10px auto; }
+    .circle { max-width: 96px; }
+    .age-entry { margin-top: 10px; padding: 12px 12px 13px; }
+    .age-head { margin-bottom: 9px; }
+    .age-row { grid-template-columns: repeat(6, 1fr); gap: 8px; }
+    .age-chip { grid-column: span 2; padding: 9px 4px; }
+    .age-chip:nth-child(4), .age-chip:nth-child(5) { grid-column: span 3; }
+    footer { margin-top: 10px; padding-top: 10px; }
+  }
+
+  @media (max-width: 400px) {
+    .age-head span { display: none; }
+    .age-head::after {
+      content: "点一下直接进";
+      font-size: 11.5px; color: #8d7c6c;
+    }
+    .subtitle { font-size: 12.5px; letter-spacing: 1.5px; }
+  }
+
+  /* ===== 爱心咨询：胶囊 + 轻弹层 ===== */
+  .qa-help {
+    background: linear-gradient(180deg, #fff9f2, #fff1e2);
+    border-color: #ffd9b8; color: #9d5310;
+    cursor: pointer; font-family: inherit;
+  }
+  .qa-help:hover { border-color: #ffb27a; color: #8a4708; }
+  .help-mask {
+    position: fixed; inset: 0; z-index: 60;
+    display: flex; align-items: center; justify-content: center;
+    padding: 24px; background: rgba(48,32,18,.42);
+    -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
+  }
+  .help-mask[hidden] { display: none; }
+  .help-card {
+    position: relative; width: 100%; max-width: 330px;
+    background: #fff; border-radius: 22px;
+    padding: 24px 20px 18px; text-align: center;
+    box-shadow: 0 26px 60px rgba(60,40,20,.3);
+    animation: helpPop .22s ease both;
+  }
+  @keyframes helpPop { from { opacity: 0; transform: translateY(10px) scale(.97); } to { opacity: 1; transform: none; } }
+  .help-x {
+    position: absolute; top: 10px; right: 10px;
+    width: 30px; height: 30px; border-radius: 50%;
+    border: 0; background: #f5f0ea; color: #8a7663;
+    font-size: 13px; cursor: pointer; line-height: 1;
+  }
+  .help-ico { font-size: 30px; line-height: 1; margin-bottom: 6px; color: #E8894A; }
+  .help-card h3 { font-size: 19px; color: #3b3129; margin-bottom: 8px; letter-spacing: 1px; }
+  .help-lead { font-size: 13px; line-height: 1.75; color: #7d6b5c; margin-bottom: 14px; }
+  .help-wx {
+    display: flex; align-items: center; gap: 8px;
+    padding: 11px 12px; border-radius: 14px;
+    background: #f7f3ee; border: 1px solid #ece2d7;
+  }
+  .help-k { font-size: 12px; color: #9b8b7a; flex: none; }
+  .help-wx b { flex: 1; text-align: left; font-size: 15.5px; letter-spacing: .5px; color: #3b3129; }
+  .help-copy {
+    flex: none; padding: 6px 12px; border-radius: 999px;
+    border: 1px solid #ffd9b8; background: #fff5eb; color: #9d5310;
+    font-size: 12px; font-weight: 700; font-family: inherit; cursor: pointer;
+  }
+  .help-copy:active { transform: scale(.97); }
+  .help-note { margin-top: 12px; font-size: 11.5px; color: #a0917f; }
 </style>
 </head>
 <body>
@@ -258,28 +538,423 @@
   <!-- ===== 标题 ===== -->
   <header>
     <h1>佳栋成长乐园</h1>
-    <span class="subtitle">玩中学 · 学中练 · 练中测</span>
+    <span class="subtitle">寓教于乐，玩着学，越学越爱学</span>
   </header>
 
-  <!-- ===== 精选问答入口：标题下方、圆圈上方 ===== -->
-  <a class="qa-entry" href="qa.html">📖 家长精选问答</a>
+
+  <!-- ===== 公告栏（内容改 notice.js） ===== -->
+  <section class="notice" id="noticeBox" aria-live="polite"></section>
+
+  <!-- ===== 家长精选问答 ===== -->
+  <div class="qa-wrap">
+    <button class="qa-pill qa-help" type="button" id="helpBtn">
+      <span class="qi">💬</span><span>爱心咨询</span>
+    </button>
+    <a class="qa-pill" href="qa.html">
+      <span class="qi">📖</span><span>家长精选问答</span><span class="qg">→</span>
+    </a>
+  </div>
+
+  <!-- 爱心咨询：轻弹层，不跳页 -->
+  <div class="help-mask" id="helpMask" hidden>
+    <div class="help-card" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+      <button class="help-x" type="button" id="helpClose" aria-label="关闭">✕</button>
+      <div class="help-ico">💬</div>
+      <h3 id="helpTitle">爱心咨询</h3>
+      <p class="help-lead">孩子几岁、卡在哪里，先说清楚，回复更快。加微信直接聊。</p>
+      <div class="help-wx">
+        <span class="help-k">微信</span>
+        <b id="wxNum">18653131929</b>
+        <button class="help-copy" type="button" id="wxCopy">复制</button>
+      </div>
+      <p class="help-note">也可以发邮件：ruanjianjiaoliu@126.com</p>
+    </div>
+  </div>
 
   <!-- ===== 功能圆圈 ===== -->
   <div class="stage">
-    <a class="circle c-wan" href="wan.html"><span>玩</span></a>
-    <a class="circle c-xue" href="wan.html"><span>学</span></a>
-    <a class="circle c-lian" href="wan.html"><span>练</span></a>
-    <a class="circle c-ce" href="wan.html"><span>测</span></a>
-    <a class="circle c-ting" href="wan.html"><span>听</span></a>
-    <a class="circle c-kan" href="wan.html"><span>看</span></a>
+    <a class="circle c-wan" href="play/play.html"><span>玩</span></a>
+    <a class="circle c-xue" href="study/study.html"><span>学</span></a>
+    <a class="circle c-ce" href="test/test.html"><span>测</span></a>
+    <a class="circle c-lian" href="exercise/exercise.html"><span>练</span></a>
+    <a class="circle c-ting" href="listen/listen.html"><span>听</span></a>
+    <a class="circle c-kan" href="watch/watch.html"><span>看</span></a>
   </div>
+
+
+  <!-- ===== 你家孩子几岁？ ===== -->
+  <section class="age-entry">
+    <div class="age-head">
+      <b>你家孩子几岁？</b>
+      <span>点一下，直接进这个年纪最该先学的那一课</span>
+    </div>
+    <div class="age-row">
+      <a class="age-chip" href="study/yq/color/yanse.html"><b>2–3 岁</b><i>园前 · 认颜色</i></a>
+      <a class="age-chip" href="study/xb/shuzi/renshuzi.html"><b>3–4 岁</b><i>小班 · 认数字</i></a>
+      <a class="age-chip" href="study/zb/shuxue/bi.html"><b>4–5 岁</b><i>中班 · 比一比</i></a>
+      <a class="age-chip" href="study/db/shuxue/chaishu.html"><b>5–6 岁</b><i>大班 · 拆数</i></a>
+      <a class="age-chip" href="study/x1/shuxue/cushi.html"><b>6–7 岁</b><i>一年级 · 凑十</i></a>
+    </div>
+  </section>
+
 
   <!-- ===== 底部信息 ===== -->
   <footer>
     <span class="brand">家栋教培工作室</span>
     <div class="contact">
+      <a class="about grow-link" href="growth.html">🌱 成长记录</a>
       <a class="about" href="about.html">关于我们</a>
+      <button class="unlock-note" type="button" data-lj-unlock>已报名？输入解锁码</button>
     </div>
   </footer>
+  <script src="notice.js"></script>
+  <script>
+  (function () {
+    var box = document.getElementById('noticeBox');
+    if (!box) return;
+
+    var CFG = window.LJ_APP || {};
+    var today = new Date();
+    today.setHours(0, 0, 0, 0);
+    var ICON = { update: '\u2728', info: '\ud83d\udce2', warn: '\ud83d\udd14' };
+    var BADGE = { update: '\u66f4\u65b0', info: '\u901a\u77e5', warn: '\u91cd\u8981' };
+
+    /* 当前是不是 APP、装的是哪个版本：JS 接口 > UA > 网址参数 */
+    function appVersion() {
+      try {
+        if (window.JDApp) {
+          var v = typeof window.JDApp.version === 'function' ? window.JDApp.version() : window.JDApp.version;
+          if (v) return String(v).replace(/^v/i, '');
+        }
+      } catch (e) {}
+      var m = navigator.userAgent.match(/JDLjd\/([\d.]+)/i);
+      if (m) return m[1];
+      try {
+        var q = new URLSearchParams(location.search).get('v');
+        if (q && /^\d+(\.\d+)*$/.test(q)) return q;
+      } catch (e) {}
+      return null;
+    }
+
+    function cmp(a, b) {
+      var x = String(a).split('.'), y = String(b).split('.');
+      var n = Math.max(x.length, y.length);
+      for (var i = 0; i < n; i++) {
+        var pv = parseInt(x[i] || '0', 10) || 0;
+        var qv = parseInt(y[i] || '0', 10) || 0;
+        if (pv !== qv) return pv < qv ? -1 : 1;
+      }
+      return 0;
+    }
+
+    function esc(t) {
+      return String(t).replace(/[&<>"]/g, function (c) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+      });
+    }
+
+    /* 把正文里的网址变成能点的链接 */
+    function linkify(s) {
+      var t = String(s == null ? '' : s);
+      var re = /(https?:\/\/[^\s<>"'）)」]+)/g;
+      var out = '', last = 0, m;
+      while ((m = re.exec(t))) {
+        out += esc(t.slice(last, m.index));
+        var u = m[1], href = esc(u);
+        var dl = /\.(apk|zip|pdf|mp3|mp4|wav|png|jpg|jpeg)$/i.test(u);
+        out += '<a class="nl" href="' + href + '"' + (dl ? ' download' : ' target="_blank" rel="noopener"') + '>' + esc(u) + '</a>';
+        last = m.index + u.length;
+      }
+      out += esc(t.slice(last));
+      return out;
+    }
+
+    function bodyHtml(body) {
+      if (!body) return '';
+      if (Object.prototype.toString.call(body) === '[object Array]') {
+        return '<ul class="notice-ul">' + body.map(function (t) {
+          return '<li>' + linkify(t) + '</li>';
+        }).join('') + '</ul>';
+      }
+      return linkify(body);
+    }
+
+    function render(n, prepend) {
+      var type = ICON[n.type] ? n.type : 'info';
+      var el = document.createElement('div');
+      el.className = 'notice-item t-' + type + (n.fresh ? ' is-fresh' : '');
+      if (n.marquee === false) el.setAttribute('data-nb-static', '1');
+      var go = '';
+      if (n.action && n.href) {
+        var dlBtn = n.download || /\.(apk|zip|pdf|mp3|mp4)$/i.test(n.href);
+        var ext = /^https?:/i.test(String(n.href || ''));
+        go = '<a class="notice-go" href="' + esc(n.href) + '"' +
+             (dlBtn ? ' download' : (ext ? ' target="_blank" rel="noopener"' : '')) +
+             '>' + esc(n.action) + ' \u2192</a>';
+      }
+      el.innerHTML =
+        '<span class="notice-ico">' + (n.icon || ICON[type]) + '</span>' +
+        '<div class="notice-main">' +
+          '<div class="notice-title"><span>' + linkify(n.title) + '</span>' +
+            '<span class="notice-badge">' + esc(n.badge || BADGE[type]) + '</span></div>' +
+          (n.body ? '<div class="notice-body">' + bodyHtml(n.body) + '</div>' : '') + go +
+        '</div>';
+      if (prepend && box.firstChild) box.insertBefore(el, box.firstChild);
+      else box.appendChild(el);
+      return el;
+    }
+
+    /* 1. 日常通知：网页和 APP 都看 */
+    var ver = appVersion();
+    var isApp = !!ver;
+    (window.LJ_NOTICE || []).slice(0, 3).forEach(function (n) {
+      if (!n || !n.id || !n.title) return;
+      if (n.only === 'app' && !isApp) return;
+      if (n.only === 'web' && isApp) return;
+      if (n.until) {
+        var u = new Date(n.until + 'T23:59:59');
+        if (!isNaN(u.getTime()) && u < today) return;
+      }
+      render(n, false);
+    });
+
+    /* 1.6 公告正文一行放不下时，改成慢速走马灯
+       规则：只对「纯文字、没有列表、没有链接」的通知生效；
+             带链接/按钮/列表的通知保持换行，方便点按。 */
+    function runMarquee() {
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var bodies = box.querySelectorAll('.notice-body');
+      Array.prototype.forEach.call(bodies, function (b) {
+        if (b.closest('[data-nb-static]')) return;
+        if (b.querySelector('.notice-ul, a')) return;
+        var txt = (b.textContent || '').replace(/\s+/g, ' ').trim();
+        if (txt.length < 16) return;
+        b.classList.add('nb-nowrap');
+        if (b.scrollWidth <= b.clientWidth + 4) { b.classList.remove('nb-nowrap'); return; }
+        if (b.scrollWidth > 1100) { b.classList.remove('nb-nowrap'); return; }
+        b.innerHTML = '<span class="nb-inner dup"><span>' + esc(txt) + '</span>' +
+                      '<span aria-hidden="true">' + esc(txt) + '</span></span>';
+        var one = b.querySelector('.nb-inner > span');
+        var w = one ? one.offsetWidth + 110 : 600;
+        b.style.setProperty('--nb-dur', Math.max(14, Math.round(w / 40)) + 's');
+        b.classList.add('nb-on');
+        b.addEventListener('touchstart', function () { b.classList.add('nb-hold'); }, { passive: true });
+        b.addEventListener('touchend', function () {
+          setTimeout(function () { b.classList.remove('nb-hold'); }, 1200);
+        }, { passive: true });
+      });
+    }
+    runMarquee();
+
+    /* 2. 网页打开：按「这台手机到底能不能装」来决定显示什么，别让家长点一个装不上的按钮 */
+    if (!isApp) {
+      var fb = CFG.fallback || {};
+      var ua = navigator.userAgent || '';
+      var inWX = /MicroMessenger/i.test(ua);
+      var isIOS = /iPhone|iPad|iPod/i.test(ua) ||
+                  (/Macintosh/i.test(ua) && 'ontouchend' in document);
+
+      /* 2.1 微信内置浏览器：根本不让下 apk，只能把人引到外部浏览器 */
+      if (inWX) {
+        render({
+          type: 'info',
+          icon: '\ud83e\udded',
+          badge: '\u63d0\u793a',
+          title: '\u5fae\u4fe1\u91cc\u88c5\u4e0d\u4e86\uff0c\u6362\u4e2a\u6d4f\u89c8\u5668\u6253\u5f00',
+          body: '\u70b9\u53f3\u4e0a\u89d2 \u00b7\u00b7\u00b7 \u2192 \u5728\u6d4f\u89c8\u5668\u6253\u5f00\uff0c\u5c31\u80fd\u4e0b\u8f7d\u5b89\u88c5\u3002'
+        }, true);
+        return;
+      }
+
+      /* 2.2 苹果：apk 装不上，给一条真能用上的路 */
+      if (isIOS) {
+        if (ackGet() === 'ios-home') return;
+        var ios = render({
+          type: 'info',
+          icon: '\ud83d\udcf2',
+          badge: '\u82f9\u679c',
+          title: '\u52a0\u5230\u4e3b\u5c4f\u5e55\uff0c\u8ddf APP \u4e00\u6837\u5f00',
+          body: '\u70b9\u4e0b\u65b9\u7684\u5206\u4eab \u2197 \u2192 \u6dfb\u52a0\u5230\u4e3b\u5c4f\u5e55\u3002'
+        }, true);
+        var ackIos = document.createElement('button');
+        ackIos.type = 'button';
+        ackIos.className = 'notice-ack';
+        ackIos.textContent = '\u5df2\u7ecf\u52a0\u597d\u4e86';
+        ackIos.addEventListener('click', function () {
+          ackSet('ios-home');
+          ios.style.transition = 'opacity .25s, transform .25s';
+          ios.style.opacity = '0';
+          ios.style.transform = 'translateY(-6px)';
+          setTimeout(function () { if (ios.parentNode) ios.parentNode.removeChild(ios); }, 260);
+        });
+        (ios.querySelector('.notice-main') || ios).appendChild(ackIos);
+        return;
+      }
+
+      /* 2.3 安卓（及电脑浏览器）：能装，就常挂下载卡 */
+      if (fb.url) {
+        render({
+          type: 'update',
+          icon: '\ud83d\udcf1',
+          badge: 'APP',
+          title: '\u88c5\u4e2a APP\uff0c\u6ca1\u7f51\u4e5f\u80fd\u73a9',
+          action: '\u4e0b\u8f7d\u5b89\u88c5' + (fb.size ? ' \u00b7 ' + fb.size : ''),
+          href: 'install.html',
+          download: false
+        }, true);
+      }
+      return;
+    }
+
+    /* 3. APP 打开：按版本号判断，旧了才提示更新 */
+    
+
+    /* 1.5 首次安装上报：只报一次，用来统计真实装机量 */
+    (function () {
+      var KEY = 'lj_install_ping';
+      try { if (localStorage.getItem(KEY)) return; } catch (e) { return; }
+      var EP = CFG.pingUrl;
+      if (!EP) return;
+
+      var did;
+      try {
+        did = localStorage.getItem('lj_did');
+        if (!did) {
+          did = 'd' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+          localStorage.setItem('lj_did', did);
+        }
+      } catch (e) { did = 'x' + Date.now().toString(36); }
+
+      var ch = 'app';
+      try {
+        var q = new URLSearchParams(location.search).get('ch');
+        if (q) ch = q.slice(0, 24);
+      } catch (e) {}
+
+      var u = EP + (EP.indexOf('?') >= 0 ? '&' : '?') +
+              'act=install&v=' + encodeURIComponent(ver) +
+              '&id=' + encodeURIComponent(did) +
+              '&ch=' + encodeURIComponent(ch) +
+              '&t=' + Date.now();
+
+      fetch(u, { mode: 'no-cors', cache: 'no-store' })
+        .then(function () { try { localStorage.setItem(KEY, '1'); } catch (e) {} })
+        .catch(function () {});   /* 没网就不标记，下次打开再试 */
+    })();
+
+    /* 家长点过「已经更新了」的版本号：同一个版本不再提醒，出了新版本照常提醒 */
+    var ACK = 'lj_ver_ack';
+    function ackGet() { try { return localStorage.getItem(ACK) || ''; } catch (e) { return ''; } }
+    function ackSet(v) { try { localStorage.setItem(ACK, v); } catch (e) {} }
+
+    /* 更新说明里若写了 apk 的完整地址，剔掉——下载只走按钮，不在正文里露长链接 */
+    function stripApk(t) {
+      return String(t == null ? '' : t)
+        .replace(/https?:\/\/[^\s<>"'\u3000-\u303f\uff00-\uffef]*\.apk\b/gi, '')
+        .replace(/[\uff08(]\s*[\uff09)]/g, '')
+        .replace(/\s{2,}/g, ' ')
+        .replace(/^[\s\u00b7\uff0c,\u3002.\-]+|[\s\u00b7\uff0c,\u3002.\-]+$/g, '')
+        .trim();
+    }
+
+    /* 一条说明只在「删掉 apk 地址后还剩实质内容」时才留；只剩「下载地址」这种引导话就整条丢掉 */
+    function cleanNote(t) {
+      var raw = String(t == null ? '' : t);
+      var hadApk = /https?:\/\/[^\s]*\.apk\b/i.test(raw);
+      var out = stripApk(raw);
+      if (!out) return '';
+      if (hadApk && out.replace(/\s/g, '').length <= 12) return '';
+      return out;
+    }
+
+    function afterVer(d) {
+      if (!d || !d.latest) return;
+      if (cmp(ver, d.latest) >= 0) return;
+      if (ackGet() === String(d.latest)) return;
+      var notes = (d.notes && d.notes.length ? d.notes : ['\u6709\u65b0\u7248\u672c\u53ef\u4ee5\u66f4\u65b0\u4e86\u3002'])
+        .map(cleanNote).filter(function (t) { return t; });
+      var el = render({
+        type: 'update',
+        badge: '\u65b0\u7248\u672c',
+        fresh: true,
+        title: '\u53d1\u73b0\u65b0\u7248\u672c ' + d.latest + '\uff08\u4f60\u88c5\u7684\u662f ' + ver + '\uff09',
+        body: notes.length ? notes : '\u6709\u65b0\u7248\u672c\u53ef\u4ee5\u66f4\u65b0\u4e86\u3002',
+        action: '\u4e0b\u8f7d\u65b0\u7248' + (d.size ? ' \u00b7 ' + d.size : ''),
+        href: d.url || (CFG.fallback && CFG.fallback.url),
+        download: true
+      }, true);
+
+      if (!el) return;
+      var ack = document.createElement('button');
+      ack.type = 'button';
+      ack.className = 'notice-ack';
+      ack.textContent = '\u5df2\u7ecf\u66f4\u65b0\u4e86';
+      ack.addEventListener('click', function () {
+        ackSet(String(d.latest));
+        el.style.transition = 'opacity .25s, transform .25s';
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(-6px)';
+        setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 260);
+      });
+      (el.querySelector('.notice-main') || el).appendChild(ack);
+    }
+
+    if (!CFG.versionUrl) { afterVer(CFG.fallback); return; }
+
+    var done = false;
+    var timer = setTimeout(function () {
+      if (done) return;
+      done = true;
+      afterVer(CFG.fallback);
+    }, 2500);
+
+    fetch(CFG.versionUrl, { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
+      .then(function (d) { if (done) return; done = true; clearTimeout(timer); afterVer(d); })
+      .catch(function () { if (done) return; done = true; clearTimeout(timer); afterVer(CFG.fallback); });
+  })();
+  </script>
+<script src="lock.js"></script>
+
+  <script>
+  (function () {
+    var mask = document.getElementById('helpMask');
+    var openBtn = document.getElementById('helpBtn');
+    var closeBtn = document.getElementById('helpClose');
+    var copyBtn = document.getElementById('wxCopy');
+    var wx = document.getElementById('wxNum');
+    if (!mask || !openBtn) return;
+
+    function open() { mask.hidden = false; document.body.style.overflow = 'hidden'; }
+    function close() { mask.hidden = true; document.body.style.overflow = ''; }
+
+    openBtn.addEventListener('click', open);
+    closeBtn.addEventListener('click', close);
+    mask.addEventListener('click', function (e) { if (e.target === mask) close(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !mask.hidden) close(); });
+
+    if (copyBtn && wx) {
+      copyBtn.addEventListener('click', function () {
+        var text = wx.textContent.trim();
+        var done = function () {
+          var old = copyBtn.textContent;
+          copyBtn.textContent = '已复制';
+          setTimeout(function () { copyBtn.textContent = old; }, 1400);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, fallback);
+        } else { fallback(); }
+        function fallback() {
+          try {
+            var t = document.createElement('textarea');
+            t.value = text; t.style.position = 'fixed'; t.style.opacity = '0';
+            document.body.appendChild(t); t.select();
+            document.execCommand('copy'); document.body.removeChild(t); done();
+          } catch (e) {}
+        }
+      });
+    }
+  })();
+  </script>
 </body>
 </html>

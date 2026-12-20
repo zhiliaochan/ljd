@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>装到手机上 · 佳栋成长乐园</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23ff7a3d'/%3E%3Ctext x='50' y='60' font-size='54' text-anchor='middle' fill='%23fff' font-family='sans-serif'%3E乐%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://sf3-scmcdn-cn.feishucdn.com" crossorigin>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=ZCOOL+QingKe+HuangYou&display=swap">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    min-height: 100vh;
+    font-family: "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", "Noto Sans SC", sans-serif;
+    background: linear-gradient(160deg, #fff7e6 0%, #ffeaf2 45%, #e6f3ff 100%);
+    padding: 20px 16px 40px;
+    color: #3d3229;
+    position: relative;
+    overflow-x: hidden;
+  }
+  .bubble { position: fixed; border-radius: 50%; opacity: .4; filter: blur(2px); pointer-events: none; z-index: 0; }
+  .b1 { width: 180px; height: 180px; background: #ffd8a8; top: -60px; left: -60px; }
+  .b2 { width: 130px; height: 130px; background: #b7e4ff; bottom: 40px; right: -50px; }
+  .b3 { width: 80px; height: 80px; background: #ffc9de; top: 26%; right: 4%; }
+
+  .wrap { max-width: 560px; margin: 0 auto; position: relative; z-index: 1; }
+
+  .topbar {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 16px;
+  }
+  .back {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 8px 15px; border-radius: 999px;
+    background: rgba(255,255,255,.9); border: 1px solid rgba(200,170,140,.4);
+    color: #7a6449; text-decoration: none; font-size: 13px; font-weight: 700;
+    box-shadow: 0 6px 14px -10px rgba(120,80,40,.6);
+  }
+  .back:active { transform: scale(.97); }
+
+  h1 {
+    font-family: "ZCOOL QingKe HuangYou", "站酷庆科黄油体", "PingFang SC", sans-serif;
+    font-size: clamp(26px, 7vw, 40px);
+    font-weight: 400;
+    letter-spacing: 2px;
+    text-align: center;
+    background: linear-gradient(92deg, #ff7a1a 0%, #ff3d7f 40%, #7a5cff 75%, #2f8bff 100%);
+    -webkit-background-clip: text; background-clip: text;
+    color: transparent;
+    margin-bottom: 7px;
+  }
+  .lead {
+    text-align: center; font-size: 13.5px; color: #8a7258;
+    line-height: 1.7; margin-bottom: 18px;
+  }
+
+  /* ===== 下载按钮 ===== */
+  .dl {
+    display: flex; align-items: center; justify-content: center; gap: 9px;
+    width: 100%;
+    padding: 17px 20px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #ff8a3d, #ff5a8a);
+    color: #fff; text-decoration: none;
+    font-size: 17px; font-weight: 800; letter-spacing: .5px;
+    box-shadow: 0 16px 30px -16px rgba(255,110,90,.95);
+    margin-bottom: 9px;
+  }
+  .dl:active { transform: scale(.985); }
+  .dl small { font-size: 12px; font-weight: 600; opacity: .88; }
+  .dl-note {
+    text-align: center; font-size: 12px; color: #a08b72; line-height: 1.6;
+    margin-bottom: 22px;
+  }
+
+  /* ===== 卡片 ===== */
+  .card {
+    background: rgba(255,255,255,.9);
+    border: 1px solid rgba(200,170,140,.34);
+    border-radius: 18px;
+    padding: 15px 16px;
+    box-shadow: 0 12px 26px -22px rgba(120,80,40,.6);
+    margin-bottom: 12px;
+  }
+  .card h2 {
+    font-size: 15px; font-weight: 800; color: #4a3623;
+    display: flex; align-items: center; gap: 8px; margin-bottom: 4px;
+  }
+  .num {
+    flex: none;
+    width: 22px; height: 22px; border-radius: 8px;
+    background: #fff1e2; color: #e8894a;
+    font-size: 12.5px; font-weight: 800;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .card p { font-size: 13px; line-height: 1.72; color: #7a6449; }
+  .card p + p { margin-top: 5px; }
+  b.k { color: #d9631f; font-weight: 800; }
+
+  /* ===== 手机屏示意图（纯 CSS 画） ===== */
+  .shot {
+    margin: 12px auto 2px;
+    width: 100%;
+    max-width: 300px;
+    background: #2b2733;
+    border-radius: 20px;
+    padding: 9px;
+    box-shadow: 0 14px 26px -18px rgba(60,40,20,.8);
+  }
+  .screen {
+    background: #f2f0f5;
+    border-radius: 13px;
+    overflow: hidden;
+    position: relative;
+    min-height: 148px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .dim {
+    position: absolute; inset: 0;
+    background: rgba(20,16,26,.5);
+  }
+  /* 系统弹窗 */
+  .dlg {
+    position: relative; z-index: 2;
+    width: 86%;
+    background: #fff;
+    border-radius: 12px;
+    padding: 13px 12px 0;
+    box-shadow: 0 10px 24px -12px rgba(0,0,0,.45);
+  }
+  .dlg-t { font-size: 11.5px; font-weight: 800; color: #1d1b20; line-height: 1.45; }
+  .dlg-b { font-size: 10.5px; color: #6b6570; line-height: 1.55; margin-top: 5px; }
+  .dlg-btns {
+    display: flex; margin-top: 11px; border-top: 1px solid #eceaf0;
+  }
+  .dlg-btns span {
+    flex: 1; text-align: center; padding: 8px 0 9px;
+    font-size: 11.5px; font-weight: 700; color: #6b6570;
+  }
+  .dlg-btns span + span { border-left: 1px solid #eceaf0; color: #2f6bd8; }
+  .dlg-btns span.hot {
+    color: #fff;
+    background: linear-gradient(135deg, #ff8a3d, #ff5a8a);
+    border-radius: 0 0 11px 0;
+  }
+
+  /* 设置页开关示意 */
+  .setlist { position: relative; z-index: 2; width: 88%; background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 10px 24px -14px rgba(0,0,0,.35); }
+  .setrow {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 11px 12px; font-size: 11px; color: #1d1b20; line-height: 1.4;
+  }
+  .setrow + .setrow { border-top: 1px solid #f0eef4; }
+  .setrow .t { font-weight: 700; }
+  .setrow .sub { display: block; font-size: 9.5px; color: #8b8594; font-weight: 400; margin-top: 2px; }
+  .sw {
+    flex: none; width: 34px; height: 19px; border-radius: 999px;
+    background: #cfcbd6; position: relative; transition: none;
+  }
+  .sw::after {
+    content: ""; position: absolute; top: 2px; left: 2px;
+    width: 15px; height: 15px; border-radius: 50%; background: #fff;
+    box-shadow: 0 1px 3px rgba(0,0,0,.3);
+  }
+  .sw.on { background: #4caf50; }
+  .sw.on::after { left: 17px; }
+  .sw.on { outline: 2px solid #ff7a3d; outline-offset: 2px; }
+
+  .tap {
+    position: absolute; z-index: 3;
+    color: #ff6a2a; font-size: 15px; font-weight: 800;
+    text-shadow: 0 1px 3px #fff;
+  }
+
+  /* ===== 一招灵 ===== */
+  .tip {
+    background: linear-gradient(180deg, #fff8f2 0%, rgba(255,255,255,.92) 70%);
+    border-color: rgba(255,140,60,.45);
+  }
+  .tip h2 { color: #c2521a; }
+  .searchbox {
+    margin-top: 10px;
+    display: flex; align-items: center; gap: 8px;
+    background: #fff; border: 1.5px dashed #ffb27a; border-radius: 12px;
+    padding: 10px 12px; font-size: 13px; color: #a0522d; font-weight: 700;
+  }
+  .searchbox i { font-style: normal; opacity: .6; }
+
+  /* ===== 品牌表 ===== */
+  table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+  th, td { text-align: left; font-size: 12px; padding: 8px 6px; border-bottom: 1px solid #f0e8de; vertical-align: top; }
+  th { color: #9a8a76; font-weight: 700; font-size: 11px; }
+  td:first-child { white-space: nowrap; font-weight: 800; color: #5b4a36; }
+  td { color: #7a6449; line-height: 1.6; }
+
+  .warn {
+    background: #fff9e8;
+    border-color: #f3ddab;
+  }
+  .warn h2 { color: #9a6a12; }
+
+  /* ===== 底部 ===== */
+  .foot {
+    text-align: center; margin-top: 22px;
+    font-size: 12.5px; color: #9a8a76; line-height: 1.8;
+  }
+  .foot a {
+    color: #2f8bff; text-decoration: underline; text-underline-offset: 3px;
+    font-weight: 700;
+  }
+  .foot .brand { display: block; margin-top: 14px; color: #7a6449; font-weight: 800; letter-spacing: .5px; }
+</style>
+</head>
+<body>
+<div class="bubble b1"></div>
+<div class="bubble b2"></div>
+<div class="bubble b3"></div>
+
+<div class="wrap">
+  <div class="topbar">
+    <a class="back" href="index.html">← 回首页</a>
+    <a class="back" href="qa.html">家长问答</a>
+  </div>
+
+  <h1>装到手机上</h1>
+  <p class="lead">安卓手机才能装。装完不用记网址，没网也能玩。<br>苹果手机装不了，直接用网页就好，功能一样全。</p>
+
+  <a class="dl" id="dl" href="https://daguai.net/ljd/ljd.apk" download>
+    ⬇ <span>下载安装包</span> <small id="dlSize">4.2 MB</small>
+  </a>
+  <p class="dl-note">点上面下载。下完如果提示“不允许安装”，看下面的图，四步就好。</p>
+
+  <!-- 第 1 步 -->
+  <div class="card">
+    <h2><span class="num">1</span>等它下完</h2>
+    <p>点上面的按钮，等进度走完。手机顶部通知栏会出现一条<b class="k">“下载完成”</b>，点它开始安装。</p>
+    <p>找不到通知栏？打开手机的<b class="k">文件管理</b>，进“下载”里找 <b class="k">ljd.apk</b>，点它也一样。</p>
+  </div>
+
+  <!-- 第 2 步 -->
+  <div class="card">
+    <h2><span class="num">2</span>弹出这个框，点“设置”</h2>
+    <p>第一次装会看到这句：<b class="k">“为了安全，你的手机不允许安装来自此来源的未知应用。”</b>别慌，这是手机在保护你。点右边的<b class="k">“设置”</b>。</p>
+
+    <div class="shot">
+      <div class="screen">
+        <div class="dim"></div>
+        <div class="dlg">
+          <div class="dlg-t">为了安全，你的手机不允许安装来自此来源的未知应用</div>
+          <div class="dlg-b">你可以在“设置”中允许来自此来源的应用。</div>
+          <div class="dlg-btns">
+            <span>取消</span>
+            <span class="hot">设置</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 第 3 步 -->
+  <div class="card">
+    <h2><span class="num">3</span>把开关打开</h2>
+    <p>点“设置”后会跳到这个页面。找到<b class="k">“允许来自此来源的应用”</b>，把开关拨到<b class="k">开（变绿）</b>。</p>
+
+    <div class="shot">
+      <div class="screen">
+        <div class="setlist">
+          <div class="setrow">
+            <div><span class="t">允许来自此来源的应用</span><span class="sub">浏览器</span></div>
+            <div class="sw on"></div>
+          </div>
+          <div class="setrow">
+            <div><span class="t">已安装的应用</span><span class="sub">查看、更新</span></div>
+            <div class="sw"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p>不同手机这句话略有出入，可能是“安装未知应用”“外部来源应用”“安装来源”，意思都一样：<b class="k">允许这台手机上的浏览器装东西</b>。</p>
+  </div>
+
+  <!-- 第 4 步 -->
+  <div class="card">
+    <h2><span class="num">4</span>返回，点“安装”</h2>
+    <p>按返回键回到刚才那个安装页面，这回点<b class="k">“安装”</b>。装完桌面上就多一个“佳栋成长乐园”的图标，以后点它进来。</p>
+  </div>
+
+  <!-- 一招灵 -->
+  <div class="card tip">
+    <h2>💡 找不到那个开关？</h2>
+    <p>不用一层层翻菜单。打开手机<b class="k">设置</b>，最上面有个<b class="k">搜索框</b>，直接搜下面这两个词，一步就到：</p>
+    <div class="searchbox">🔍 <span>安装未知应用</span> <i>／</i> <span>外部来源应用</span></div>
+    <p style="margin-top:9px">搜到之后，选你刚才用来下载的那个应用（一般是<b class="k">浏览器</b>或<b class="k">文件管理</b>），把开关打开。</p>
+  </div>
+
+  <!-- 品牌路径 -->
+  <div class="card">
+    <h2>🛠 各品牌的位置</h2>
+    <table>
+      <tr><th>手机</th><th>在哪里</th></tr>
+      <tr><td>华为 / 荣耀</td><td>设置 → 安全 → 更多安全设置 → 安装外部来源应用 → 选浏览器 → 打开</td></tr>
+      <tr><td>OPPO / 一加 / realme</td><td>设置 → 密码与安全 → 系统安全 → 安装未知应用 → 选浏览器 → 打开</td></tr>
+      <tr><td>小米 / 红米</td><td>设置 → 应用设置 → 授权管理 → 安装未知应用 → 选浏览器 → 打开</td></tr>
+      <tr><td>vivo / iQOO</td><td>设置 → 更多设置 → 权限管理 → 安装未知应用 → 选浏览器 → 打开</td></tr>
+      <tr><td>三星</td><td>设置 → 应用程序 → 特殊访问权限 → 安装未知应用 → 选浏览器 → 打开</td></tr>
+    </table>
+    <p style="margin-top:9px;color:#a08b72">各系统版本可能略有差别。对不上就回到上面那招：<b class="k">在设置里搜“安装未知应用”</b>。</p>
+  </div>
+
+  <!-- 华为纯净模式 -->
+  <div class="card warn">
+    <h2>⚠️ 华为新手机可能还多一道</h2>
+    <p>华为手机默认开着<b class="k">“纯净模式”</b>，安装时会提示“退出纯净模式”，点了又消失。要装的话：</p>
+    <p><b class="k">设置 → 系统和更新 → 纯净模式</b>，把“增强防护”关掉，装完建议再打开。</p>
+    <p style="margin-top:7px;color:#a0522d">HarmonyOS 5 以后的机型这道关不掉。这类手机建议直接用网页版，六个板块和 APP 里一模一样，只有“离线玩”这一点不同。</p>
+  </div>
+
+  <div class="foot">
+    还是装不上？加微信 <b>18653131929</b>，说一句“装不上”，我帮你看。<br>
+    也可以发邮件到 <a href="mailto:ruanjianjiaoliu@126.com">ruanjianjiaoliu@126.com</a>
+    <span class="brand">家栋教培工作室</span>
+  </div>
+</div>
+
+<script src="notice.js"></script>
+<script>
+/* 下载地址和体积只写一处：notice.js 里的 LJ_APP.fallback，这里自动同步 */
+(function () {
+  var fb = (window.LJ_APP && window.LJ_APP.fallback) || {};
+  var dl = document.getElementById('dl');
+  var size = document.getElementById('dlSize');
+  if (dl && fb.url) dl.href = fb.url;
+  if (size && fb.size) size.textContent = fb.size;
+})();
+</script>
+</body>
+</html>
