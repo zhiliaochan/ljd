@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>热血复古 · 银杏山谷打稻草人 (灌木丛写实版)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; }
+  body {
+    background: #0d0b09; color: #e6d8c3; font-family: "SimSun", "Microsoft YaHei", serif;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    height: 100vh; overflow: hidden; touch-action: none;
+  }
+  #game-wrap {
+    position: relative; width: 100%; max-width: 960px; aspect-ratio: 16 / 9;
+    background: #1a1814; border: 3px solid #5c4932; box-shadow: 0 0 30px rgba(0,0,0,0.9);
+  }
+  canvas { width: 100%; height: 100%; display: block; image-rendering: pixelated; cursor: crosshair; }
+
+  /* 经典传奇底部复古状态栏 */
+  #hud-bar {
+    position: absolute; left: 0; right: 0; bottom: 0; height: 68px;
+    background: linear-gradient(to bottom, #3b2e21, #1f1710);
+    border-top: 2px solid #7a6042; display: flex; align-items: center;
+    justify-content: space-between; padding: 0 14px; z-index: 5; font-size: 13px;
+  }
+  .orb-box { display: flex; align-items: center; gap: 10px; }
+  .orb {
+    width: 48px; height: 48px; border-radius: 50%; border: 2px solid #8c704f;
+    background: #140c0c; position: relative; overflow: hidden; display: flex;
+    align-items: center; justify-content: center; font-weight: bold; font-size: 11px;
+    text-shadow: 1px 1px 1px #000;
+  }
+  .orb-fill { position: absolute; bottom: 0; left: 0; right: 0; background: #b71c1c; transition: height 0.15s; }
+  .orb-txt { position: relative; z-index: 2; color: #fff; text-align: center; line-height: 1.1; }
+
+  .mid-panel { flex: 1; margin: 0 14px; display: flex; flex-direction: column; gap: 4px; }
+  .exp-wrap { width: 100%; height: 10px; background: #111; border: 1px solid #6e563b; position: relative; }
+  .exp-bar { height: 100%; background: linear-gradient(90deg, #388e3c, #81c784); width: 0%; transition: width 0.2s; }
+  .stats-row { display: flex; gap: 12px; color: #d7c4a3; font-size: 12px; flex-wrap: wrap; }
+  .stats-row b { color: #ffd54f; }
+
+  .act-btns { display: flex; gap: 6px; }
+  .mir-btn {
+    background: linear-gradient(to bottom, #54412d, #2e2216); color: #f5e6c8;
+    border: 1px solid #8c6e4c; padding: 6px 10px; font-size: 12px; cursor: pointer;
+    font-family: inherit; font-weight: bold;
+  }
+  .mir-btn:active { transform: translateY(1px); }
+  .mir-btn.active { border-color: #ffd54f; color: #ffd54f; box-shadow: 0 0 6px rgba(255,213,79,0.4); }
+
+  /* 屏幕左下角经典传奇滚动系统信息框 */
+  #chat-log {
+    position: absolute; left: 10px; bottom: 74px; width: 320px; max-width: 60%;
+    pointer-events: none; display: flex; flex-direction: column; gap: 2px;
+    font-size: 12px; text-shadow: 1px 1px 1px #000, -1px -1px 1px #000;
+  }
+  .log-sys { color: #ff5252; }
+  .log-exp { color: #81c784; }
+  .log-drop { color: #ffd54f; }
+  .log-info { color: #e0e0e0; }
+</style>
+</head>
+<body>
+
+<div id="game-wrap">
+  <canvas id="cv" width="800" height="450"></canvas>
+  <div id="chat-log"></div>
+  <div id="hud-bar">
+    <div class="orb-box">
+      <div class="orb">
+        <div class="orb-fill" id="hpFill" style="height:100%"></div>
+        <div class="orb-txt" id="hpTxt">50<br>50</div>
+      </div>
+      <div>
+        <div style="color:#ffd54f;font-weight:bold;font-size:14px">银杏新手 · <span id="lvTxt">Lv.1</span></div>
+        <div style="color:#aaa;font-size:12px">武器: <span id="wpTxt" style="color:#81d4fa">木剑 (+1)</span></div>
+      </div>
+    </div>
+
+    <div class="mid-panel">
+      <div class="stats-row">
+        <span>攻击: <b id="atkTxt">2-5</b></span>
+        <span>金币: <b id="goldTxt">0</b></span>
+        <span>杀怪: <b id="killTxt">0</b></span>
+        <span>祝福油: <b id="oilTxt" style="color:#69f0ae">未激活</b></span>
+      </div>
+      <div class="exp-wrap"><div class="exp-bar" id="expBar"></div></div>
+      <div style="font-size:11px;color:#9e8c74">操作: 点击地面移动 / 点击稻草人自动砍杀 / 踩过掉落物拾取</div>
+    </div>
+
+    <div class="act-btns">
+      <button class="mir-btn" id="btnPotion" title="快捷键 1">金创药(1)</button>
+      <button class="mir-btn" id="btnAuto" title="快捷键 Z">自动练级</button>
+      <button class="mir-btn" id="btnMute" title="静音">音效:开</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const cv = document.getElementById('cv');
+  const ctx = cv.getContext('2d');
+  const W = 800, H = 450;
+
+  // ==================== 1. 经典传奇 Web Audio 复古音效 ====================
+  const AudioCtx = window.AudioContext || window.webkitAudioContext;
+  let actx = null, muted = false;
+  function initAudio() { if (!actx) actx = new AudioCtx(); if (actx.state === 'suspended') actx.resume(); }
+  function playSfx(type) {
+    if (muted) return;
+    initAudio();
+    const t = actx.currentTime;
+    const osc = actx.createOscillator();
+    const g = actx.createGain();
+    if (type === 'slash') {
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(360, t);
+      osc.frequency.exponentialRampToValueAtTime(95, t + 0.11);
+      g.gain.setValueAtTime(0.12, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.11);
+      osc.connect(g); g.connect(actx.destination);
+      osc.start(t); osc.stop(t + 0.11);
+    } else if (type === 'scarecrow_hit') {
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(160, t);
+      osc.frequency.exponentialRampToValueAtTime(55, t + 0.14);
+      g.gain.setValueAtTime(0.15, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.14);
+      osc.connect(g); g.connect(actx.destination);
+      osc.start(t); osc.stop(t + 0.14);
+    } else if (type === 'gold') {
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(1250, t);
+      osc.frequency.setValueAtTime(1680, t + 0.05);
+      g.gain.setValueAtTime(0.11, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.16);
+      osc.connect(g); g.connect(actx.destination);
+      osc.start(t); osc.stop(t + 0.16);
+    } else if (type === 'levelup') {
+      [523, 659, 784, 1046].forEach((f, idx) => {
+        const o = actx.createOscillator(), gn = actx.createGain();
+        o.type = 'square'; o.frequency.setValueAtTime(f, t + idx * 0.09);
+        gn.gain.setValueAtTime(0.1, t + idx * 0.09);
+        gn.gain.exponentialRampToValueAtTime(0.001, t + idx * 0.09 + 0.25);
+        o.connect(gn); gn.connect(actx.destination);
+        o.start(t + idx * 0.09); o.stop(t + idx * 0.09 + 0.25);
+      });
+    } else if (type === 'potion') {
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(420, t);
+      osc.frequency.exponentialRampToValueAtTime(760, t + 0.18);
+      g.gain.setValueAtTime(0.12, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.18);
+      osc.connect(g); g.connect(actx.destination);
+      osc.start(t); osc.stop(t + 0.18);
+    }
+  }
+
+  // ==================== 2. 系统消息日志 ====================
+  const chatLog = document.getElementById('chat-log');
+  function addLog(text, cls = 'log-info') {
+    const div = document.createElement('div');
+    div.className = cls;
+    div.textContent = text;
+    chatLog.appendChild(div);
+    while (chatLog.children.length > 6) chatLog.removeChild(chatLog.firstChild);
+  }
+
+  // ==================== 3. 银杏山谷地图与状态 ====================
+  const MAP_W = 1600, MAP_H = 1100;
+  let camX = 0, camY = 0, frame = 0, autoHunt = false;
+
+  const WEAPONS = [
+    { name: '木剑', minAtk: 2, maxAtk: 5, color: '#a1887f' },
+    { name: '匕首', minAtk: 4, maxAtk: 7, color: '#b0bec5' },
+    { name: '乌木剑', minAtk: 6, maxAtk: 11, color: '#4e342e' },
+    { name: '青铜剑', minAtk: 9, maxAtk: 15, color: '#4db6ac' },
+    { name: '八荒', minAtk: 12, maxAtk: 20, color: '#ffd54f' },
+    { name: '裁决之杖', minAtk: 20, maxAtk: 38, color: '#ff5252' }
+  ];
+
+  const player = {
+    x: 800, y: 550, tx: 800, ty: 550,
+    speed: 2.6, dir: 2,
+    lv: 1, exp: 0, maxExp: 30,
+    hp: 50, maxHp: 50, gold: 20, kills: 0,
+    wpIdx: 0, oilTimer: 0,
+    atkCd: 0, atkAnim: 0, walkAnim: 0,
+    target: null
+  };
+
+  let monsters = [], drops = [], floatTexts = [], foliage = [];
+
+  // 用多层灌木丛、蕨类草簇与野花丛彻底替代原本的圆形树冠
+  for (let i = 0; i < 65; i++) {
+    foliage.push({
+      x: 70 + Math.random() * (MAP_W - 140),
+      y: 70 + Math.random() * (MAP_H - 140),
+      variant: i % 3, // 0:茂密绿灌木丛, 1:金秋银杏叶灌木, 2:带浆果/野花的矮灌木簇
+      seed: Math.random() * 100,
+      scale: 0.85 + Math.random() * 0.45
+    });
+  }
+  foliage.sort((a, b) => a.y - b.y);
+
+  function spawnMonster(forceBoss = false) {
+    const x = 140 + Math.random() * (MAP_W - 280);
+    const y = 140 + Math.random() * (MAP_H - 280);
+    if (Math.hypot(x - player.x, y - player.y) < 130) return;
+
+    const r = Math.random();
+    if (forceBoss || r > 0.92) {
+      monsters.push({
+        name: '千年树妖·稻草王', type: 'boss', x, y, homeX: x, homeY: y,
+        hp: 160, maxHp: 160, minAtk: 6, maxAtk: 12, exp: 65,
+        aggro: false, cd: 0, hitFlash: 0, anim: Math.random() * 100
+      });
+    } else if (r > 0.72) {
+      monsters.push({
+        name: '钉耙猫', type: 'cat', x, y, homeX: x, homeY: y,
+        hp: 32, maxHp: 32, minAtk: 2, maxAtk: 5, exp: 16,
+        aggro: false, cd: 0, hitFlash: 0, anim: Math.random() * 100
+      });
+    } else {
+      monsters.push({
+        name: '稻草人', type: 'scarecrow', x, y, homeX: x, homeY: y,
+        hp: 20, maxHp: 20, minAtk: 1, maxAtk: 3, exp: 10,
+        aggro: false, cd: 0, hitFlash: 0, anim: Math.random() * 100
+      });
+    }
+  }
+
+  for (let i = 0; i < 24; i++) spawnMonster();
+  addLog('欢迎来到《热血复古 · 银杏山谷》！', 'log-sys');
+  addLog('点击稻草人开始砍杀，爆出装备和临时祝福油！', 'log-info');
+
+  // ==================== 4. 鼠标/触屏交互 ====================
+  let clickMarker = null;
+  cv.addEventListener('pointerdown', e => {
+    initAudio();
+    const rect = cv.getBoundingClientRect();
+    const sx = (e.clientX - rect.left) * (W / rect.width);
+    const sy = (e.clientY - rect.top) * (H / rect.height);
+    const wx = sx + camX;
+    const wy = sy + camY;
+
+    let clickedMob = null;
+    for (let i = monsters.length - 1; i >= 0; i--) {
+      const m = monsters[i];
+      const rad = m.type === 'boss' ? 36 : 26;
+      if (Math.hypot(wx - m.x, wy - (m.y - 16)) <= rad) {
+        clickedMob = m;
+        break;
+      }
+    }
+
+    if (clickedMob) {
+      player.target = clickedMob;
+      autoHunt = false;
+      updateAutoBtn();
+    } else {
+      player.target = null;
+      autoHunt = false;
+      updateAutoBtn();
+      player.tx = Math.max(40, Math.min(MAP_W - 40, wx));
+      player.ty = Math.max(40, Math.min(MAP_H - 40, wy));
+      clickMarker = { x: player.tx, y: player.ty, life: 20 };
+    }
+  });
+
+  window.addEventListener('keydown', e => {
+    const k = e.key.toLowerCase();
+    if (k === '1') usePotion();
+    if (k === 'z') toggleAuto();
+  });
+
+  function usePotion() {
+    if (player.hp >= player.maxHp) { addLog('生命值已满，无需喝药。', 'log-info'); return; }
+    if (player.gold < 10) { addLog('金币不足（需 10 金币购买金创药）！', 'log-sys'); return; }
+    player.gold -= 10;
+    const heal = Math.min(player.maxHp - player.hp, 30);
+    player.hp += heal;
+    playSfx('potion');
+    addFloat(player.x, player.y - 45, `+${heal}`, '#69f0ae');
+    addLog(`使用金创药，恢复了 ${heal} 点体力值。`, 'log-exp');
+  }
+
+  function toggleAuto() {
+    autoHunt = !autoHunt;
+    updateAutoBtn();
+    addLog(autoHunt ? '开启【自动挂机打怪】模式。' : '已停止自动挂机。', 'log-sys');
+  }
+  function updateAutoBtn() {
+    const btn = document.getElementById('btnAuto');
+    btn.classList.toggle('active', autoHunt);
+    btn.textContent = autoHunt ? '挂机中...' : '自动练级';
+  }
+
+  document.getElementById('btnPotion').onclick = usePotion;
+  document.getElementById('btnAuto').onclick = toggleAuto;
+  document.getElementById('btnMute').onclick = () => {
+    muted = !muted;
+    document.getElementById('btnMute').textContent = muted ? '音效:关' : '音效:开';
+  };
+
+  function addFloat(x, y, text, color) {
+    floatTexts.push({ x, y, text, color, life: 42 });
+  }
+
+  // ==================== 5. 核心战斗与掉落逻辑 ====================
+  function update() {
+    frame++;
+    if (player.atkCd > 0) player.atkCd--;
+    if (player.atkAnim > 0) player.atkAnim--;
+    if (player.oilTimer > 0) player.oilTimer--;
+
+    if (monsters.length < 22 && frame % 120 === 0) spawnMonster();
+
+    if (autoHunt && (!player.target || player.target.hp <= 0)) {
+      let best = null, bestDist = Infinity;
+      for (const m of monsters) {
+        const d = Math.hypot(m.x - player.x, m.y - player.y);
+        if (d < bestDist) { bestDist = d; best = m; }
+      }
+      player.target = best;
+    }
+
+    if (player.target && player.target.hp > 0) {
+      const m = player.target;
+      const dist = Math.hypot(m.x - player.x, m.y - player.y);
+      const atkRange = m.type === 'boss' ? 54 : 44;
+      updateDir(m.x - player.x, m.y - player.y);
+
+      if (dist > atkRange) {
+        const ang = Math.atan2(m.y - player.y, m.x - player.x);
+        player.x += Math.cos(ang) * player.speed;
+        player.y += Math.sin(ang) * player.speed;
+        player.tx = player.x; player.ty = player.y;
+        player.walkAnim++;
+      } else if (player.atkCd <= 0) {
+        player.atkCd = 34;
+        player.atkAnim = 14;
+        playSfx('slash');
+        const wp = WEAPONS[player.wpIdx];
+        const baseMin = wp.minAtk + Math.floor(player.lv * 1.2);
+        const baseMax = wp.maxAtk + Math.floor(player.lv * 2.0);
+        let dmg = player.oilTimer > 0
+          ? (Math.random() > 0.25 ? baseMax + 4 : baseMin + Math.floor(Math.random() * (baseMax - baseMin + 1)))
+          : baseMin + Math.floor(Math.random() * (baseMax - baseMin + 1));
+
+        m.hp -= dmg;
+        m.hitFlash = 8;
+        m.aggro = true;
+        setTimeout(() => playSfx('scarecrow_hit'), 55);
+        addFloat(m.x, m.y - 36, `-${dmg}`, player.oilTimer > 0 ? '#ffd54f' : '#ff5252');
+
+        if (m.hp <= 0) {
+          killMonster(m);
+          player.target = null;
+        }
+      }
+    } else {
+      player.target = null;
+      const dx = player.tx - player.x, dy = player.ty - player.y;
+      const dist = Math.hypot(dx, dy);
+      if (dist > 3) {
+        updateDir(dx, dy);
+        player.x += (dx / dist) * player.speed;
+        player.y += (dy / dist) * player.speed;
+        player.walkAnim++;
+      }
+    }
+
+    monsters.forEach(m => {
+      m.anim++;
+      if (m.hitFlash > 0) m.hitFlash--;
+      if (m.cd > 0) m.cd--;
+      if (m.aggro && m.hp > 0) {
+        const dist = Math.hypot(player.x - m.x, player.y - m.y);
+        if (dist > 44 && dist < 320) {
+          const ang = Math.atan2(player.y - m.y, player.x - m.x);
+          m.x += Math.cos(ang) * 1.25;
+          m.y += Math.sin(ang) * 1.25;
+        } else if (dist <= 48 && m.cd <= 0) {
+          m.cd = 65;
+          const mdmg = m.minAtk + Math.floor(Math.random() * (m.maxAtk - m.minAtk + 1));
+          player.hp = Math.max(0, player.hp - mdmg);
+          addFloat(player.x, player.y - 40, `-${mdmg}`, '#ff8a80');
+          if (player.hp <= 0) {
+            addLog('你被稻草人放倒了！已在银杏山谷安全区复活。', 'log-sys');
+            player.x = 800; player.y = 550; player.tx = 800; player.ty = 550;
+            player.hp = player.maxHp; player.target = null; autoHunt = false; updateAutoBtn();
+          }
+        }
+      }
+    });
+
+    for (let i = drops.length - 1; i >= 0; i--) {
+      const d = drops[i];
+      if (Math.hypot(player.x - d.x, player.y - d.y) < 34) {
+        if (d.kind === 'gold') {
+          player.gold += d.val;
+          playSfx('gold');
+          addLog(`发现金币 (${d.val})`, 'log-drop');
+        } else if (d.kind === 'weapon') {
+          if (d.wpIdx > player.wpIdx) {
+            player.wpIdx = d.wpIdx;
+            playSfx('levelup');
+            addLog(`装备了神兵【${WEAPONS[d.wpIdx].name}】！攻击力大幅提升！`, 'log-drop');
+          } else {
+            player.gold += 35;
+            playSfx('gold');
+            addLog(`回收多余装备【${WEAPONS[d.wpIdx].name}】，获得 35 金币。`, 'log-info');
+          }
+        } else if (d.kind === 'oil') {
+          player.oilTimer = 900;
+          playSfx('levelup');
+          addLog('喝下【临时祝福油】！15秒内武器幸运+7，刀刀最高攻！', 'log-drop');
+        } else if (d.kind === 'hp') {
+          const h = Math.min(player.maxHp - player.hp, 25);
+          player.hp += h;
+          playSfx('potion');
+          addLog(`拾取强效太阳水，恢复 ${h} 点生命。`, 'log-exp');
+        }
+        drops.splice(i, 1);
+      }
+    }
+
+    for (let i = floatTexts.length - 1; i >= 0; i--) {
+      floatTexts[i].y -= 0.7;
+      if (--floatTexts[i].life <= 0) floatTexts.splice(i, 1);
+    }
+    if (clickMarker && --clickMarker.life <= 0) clickMarker = null;
+
+    camX = Math.max(0, Math.min(MAP_W - W, player.x - W / 2));
+    camY = Math.max(0, Math.min(MAP_H - (H - 68), player.y - (H - 68) / 2));
+
+    updateHUD();
+  }
+
+  function killMonster(m) {
+    player.kills++;
+    player.exp += m.exp;
+    addLog(`击杀 ${m.name}，获得经验值 ${m.exp}。`, 'log-exp');
+
+    const dropCount = m.type === 'boss' ? 8 : (Math.random() > 0.4 ? 2 : 1);
+    for (let k = 0; k < dropCount; k++) {
+      const ox = m.x + (Math.random() - 0.5) * 56;
+      const oy = m.y + (Math.random() - 0.5) * 44;
+      const r = Math.random();
+      if (m.type === 'boss' && k === 0) {
+        const nextWp = Math.min(WEAPONS.length - 1, player.wpIdx + 1);
+        drops.push({ kind: 'weapon', wpIdx: nextWp, name: WEAPONS[nextWp].name, x: ox, y: oy });
+      } else if (r > 0.84) {
+        drops.push({ kind: 'oil', name: '祝福油(临时)', x: ox, y: oy });
+      } else if (r > 0.72) {
+        const nextWp = Math.min(WEAPONS.length - 1, player.wpIdx + 1);
+        drops.push({ kind: 'weapon', wpIdx: nextWp, name: WEAPONS[nextWp].name, x: ox, y: oy });
+      } else if (r > 0.55) {
+        drops.push({ kind: 'hp', name: '金创药', x: ox, y: oy });
+      } else {
+        const g = (m.type === 'boss' ? 50 : 8) + Math.floor(Math.random() * 15);
+        drops.push({ kind: 'gold', val: g, name: `金币(${g})`, x: ox, y: oy });
+      }
+    }
+
+    monsters = monsters.filter(item => item !== m);
+
+    if (player.exp >= player.maxExp) {
+      player.exp -= player.maxExp;
+      player.lv++;
+      player.maxExp = Math.floor(player.maxExp * 1.35);
+      player.maxHp += 15;
+      player.hp = player.maxHp;
+      playSfx('levelup');
+      addFloat(player.x, player.y - 55, 'LEVEL UP!', '#ffd54f');
+      addLog(`恭喜你升到了第 ${player.lv} 级！体力上限提升！`, 'log-sys');
+      if (player.lv % 2 === 0) spawnMonster(true);
+    }
+  }
+
+  function updateDir(dx, dy) {
+    if (Math.abs(dx) > Math.abs(dy)) player.dir = dx > 0 ? 1 : 3;
+    else player.dir = dy > 0 ? 2 : 0;
+  }
+
+  function updateHUD() {
+    document.getElementById('hpFill').style.height = `${(player.hp / player.maxHp) * 100}%`;
+    document.getElementById('hpTxt').innerHTML = `${player.hp}<br>${player.maxHp}`;
+    document.getElementById('lvTxt').textContent = `Lv.${player.lv}`;
+    const wp = WEAPONS[player.wpIdx];
+    document.getElementById('wpTxt').textContent = `${wp.name}`;
+    document.getElementById('wpTxt').style.color = wp.color;
+    const minA = wp.minAtk + Math.floor(player.lv * 1.2);
+    const maxA = wp.maxAtk + Math.floor(player.lv * 2.0);
+    document.getElementById('atkTxt').textContent = `${minA}-${maxA}`;
+    document.getElementById('goldTxt').textContent = player.gold;
+    document.getElementById('killTxt').textContent = player.kills;
+    document.getElementById('oilTxt').textContent = player.oilTimer > 0 ? `生效中(${Math.ceil(player.oilTimer/60)}s)` : '未激活';
+    document.getElementById('expBar').style.width = `${Math.min(100, (player.exp / player.maxExp) * 100)}%`;
+  }
+
+  // ==================== 6. 复古 2D 像素俯视角绘制 ====================
+  function draw() {
+    // 1. 银杏山谷草地与土路地砖
+    ctx.fillStyle = '#364228';
+    ctx.fillRect(0, 0, W, H);
+    const tile = 64;
+    const startCol = Math.floor(camX / tile), endCol = startCol + Math.ceil(W / tile) + 1;
+    const startRow = Math.floor(camY / tile), endRow = startRow + Math.ceil(H / tile) + 1;
+    for (let r = startRow; r < endRow; r++) {
+      for (let c = startCol; c < endCol; c++) {
+        const sx = c * tile - camX, sy = r * tile - camY;
+        const hash = Math.abs(Math.sin(c * 12.9898 + r * 78.233));
+        ctx.fillStyle = hash > 0.75 ? '#3e4c2e' : (hash < 0.25 ? '#2f3a22' : '#364228');
+        ctx.fillRect(sx, sy, tile, tile);
+        if (hash > 0.6) {
+          ctx.fillStyle = '#4e6138';
+          ctx.fillRect(sx + 14, sy + 18, 4, 3);
+          ctx.fillRect(sx + 42, sy + 44, 5, 3);
+        }
+      }
+    }
+
+    // 地图边界木栅栏
+    ctx.strokeStyle = '#6d4c41'; ctx.lineWidth = 6;
+    ctx.strokeRect(20 - camX, 20 - camY, MAP_W - 40, MAP_H - 40);
+
+    // 点击地面绿色光圈
+    if (clickMarker) {
+      ctx.strokeStyle = `rgba(129, 199, 132, ${clickMarker.life / 20})`;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.ellipse(clickMarker.x - camX, clickMarker.y - camY, 14 - clickMarker.life * 0.4, 8 - clickMarker.life * 0.2, 0, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+
+    // 2. 绘制地面掉落物品
+    drops.forEach(d => {
+      const sx = Math.round(d.x - camX), sy = Math.round(d.y - camY);
+      if (sx < -40 || sx > W + 40 || sy < -40 || sy > H + 40) return;
+      if (d.kind === 'gold') {
+        ctx.fillStyle = '#ffd54f'; ctx.beginPath(); ctx.arc(sx, sy, 5, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#ff8f00'; ctx.lineWidth = 1.5; ctx.stroke();
+      } else if (d.kind === 'weapon') {
+        ctx.fillStyle = '#e0e0e0'; ctx.fillRect(sx - 8, sy - 2, 16, 4);
+        ctx.fillStyle = '#ffd54f'; ctx.fillRect(sx - 4, sy - 4, 3, 8);
+      } else if (d.kind === 'oil') {
+        ctx.fillStyle = '#00e676'; ctx.fillRect(sx - 4, sy - 6, 8, 10);
+        ctx.fillStyle = '#fff'; ctx.fillRect(sx - 2, sy - 8, 4, 2);
+      } else {
+        ctx.fillStyle = '#ff1744'; ctx.beginPath(); ctx.arc(sx, sy, 5, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.font = '11px SimSun, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillStyle = d.kind === 'weapon' || d.kind === 'oil' ? '#ffd54f' : '#fff';
+      ctx.fillText(d.name, sx, sy - 10);
+    });
+
+    // 3. 按 Y 轴纵深排序绘制灌木丛、怪物与主角
+    const renderList = [];
+    foliage.forEach(f => renderList.push({ y: f.y, type: 'bush', obj: f }));
+    monsters.forEach(m => renderList.push({ y: m.y, type: 'mob', obj: m }));
+    renderList.push({ y: player.y, type: 'player', obj: player });
+    renderList.sort((a, b) => a.y - b.y);
+
+    renderList.forEach(item => {
+      if (item.type === 'bush') drawBush(item.obj);
+      else if (item.type === 'mob') drawMonster(item.obj);
+      else drawPlayer(item.obj);
+    });
+
+    // 4. 漂浮伤害数字
+    floatTexts.forEach(ft => {
+      ctx.font = 'bold 14px monospace';
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#000';
+      ctx.fillText(ft.text, ft.x - camX + 1, ft.y - camY + 1);
+      ctx.fillStyle = ft.color;
+      ctx.fillText(ft.text, ft.x - camX, ft.y - camY);
+    });
+    ctx.textAlign = 'left';
+  }
+
+  // ==================== 像素风多层灌木丛绘制（替代圆形树木） ====================
+  function drawBush(b) {
+    const sx = Math.round(b.x - camX), sy = Math.round(b.y - camY);
+    if (sx < -80 || sx > W + 80 || sy < -80 || sy > H + 80) return;
+
+    ctx.save();
+    ctx.translate(sx, sy);
+    ctx.scale(b.scale, b.scale);
+
+    // 1. 灌木底部自然投射阴影
+    ctx.fillStyle = 'rgba(15, 20, 10, 0.42)';
+    ctx.fillRect(-24, -3, 48, 7);
+    ctx.fillRect(-18, -5, 36, 9);
+
+    // 2. 底部深色木质枝干与暗影叶底
+    ctx.fillStyle = '#3e2723';
+    ctx.fillRect(-8, -8, 4, 8);
+    ctx.fillRect(4, -7, 4, 7);
+
+    // 配色方案（翠绿灌木 / 金秋银杏灌木 / 浆果野花灌木）
+    let cDark = '#1b5e20', cMid = '#2e7d32', cLight = '#4caf50', cTip = '#81c784';
+    if (b.variant === 1) {
+      cDark = '#8d6e1f'; cMid = '#c6931e'; cLight = '#fbc02d'; cTip = '#fff176';
+    } else if (b.variant === 2) {
+      cDark = '#1e4620'; cMid = '#33691e'; cLight = '#558b2f'; cTip = '#9ccc65';
+    }
+
+    // 3. 灌木主冠层（锯齿像素叶片轮廓，彻底告别大圆圈）
+    ctx.fillStyle = cDark;
+    ctx.fillRect(-22, -16, 44, 12);
+    ctx.fillRect(-18, -22, 36, 10);
+    ctx.fillRect(-10, -26, 20, 6);
+
+    // 4. 中层错落叶簇
+    ctx.fillStyle = cMid;
+    ctx.fillRect(-20, -17, 16, 10);
+    ctx.fillRect(-6, -23, 18, 13);
+    ctx.fillRect(8, -16, 13, 9);
+    // 锯齿边缘突出的小叶片
+    ctx.fillRect(-24, -13, 4, 5);
+    ctx.fillRect(20, -12, 4, 5);
+    ctx.fillRect(-13, -25, 5, 4);
+    ctx.fillRect(7, -24, 5, 4);
+
+    // 5. 顶层受光亮色叶簇
+    ctx.fillStyle = cLight;
+    ctx.fillRect(-16, -18, 11, 6);
+    ctx.fillRect(-4, -24, 12, 7);
+    ctx.fillRect(7, -17, 9, 5);
+
+    // 6. 嫩芽高光点缀
+    ctx.fillStyle = cTip;
+    ctx.fillRect(-14, -19, 4, 2);
+    ctx.fillRect(-1, -25, 5, 2);
+    ctx.fillRect(9, -18, 4, 2);
+
+    // 7. 变体2追加红色野浆果/小野花像素点
+    if (b.variant === 2) {
+      ctx.fillStyle = '#ff5252';
+      ctx.fillRect(-12, -14, 3, 3);
+      ctx.fillRect(3, -19, 3, 3);
+      ctx.fillRect(11, -13, 3, 3);
+      ctx.fillStyle = '#fff59d';
+      ctx.fillRect(-5, -13, 2, 2);
+    }
+
+    // 8. 灌木脚边自然杂草尖
+    ctx.fillStyle = '#558b2f';
+    ctx.fillRect(-26, -4, 2, 4);
+    ctx.fillRect(-24, -6, 2, 6);
+    ctx.fillRect(23, -5, 2, 5);
+    ctx.fillRect(25, -3, 2, 3);
+
+    ctx.restore();
+  }
+
+  function drawMonster(m) {
+    const sx = Math.round(m.x - camX), sy = Math.round(m.y - camY);
+    if (sx < -60 || sx > W + 60 || sy < -60 || sy > H + 60) return;
+    const isBoss = m.type === 'boss';
+    const sc = isBoss ? 1.45 : 1;
+    const sway = Math.sin(m.anim * 0.08) * 2;
+
+    ctx.fillStyle = 'rgba(0,0,0,0.35)';
+    ctx.beginPath(); ctx.ellipse(sx, sy, 14 * sc, 6 * sc, 0, 0, Math.PI * 2); ctx.fill();
+    if (player.target === m) {
+      ctx.strokeStyle = '#ff1744'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.ellipse(sx, sy, 18 * sc, 8 * sc, 0, 0, Math.PI * 2); ctx.stroke();
+    }
+
+    ctx.save();
+    ctx.translate(sx, sy);
+    ctx.scale(sc, sc);
+    if (m.hitFlash > 0) ctx.filter = 'brightness(2.2)';
+
+    if (m.type === 'cat') {
+      ctx.fillStyle = '#d84315'; ctx.fillRect(-9, -28, 18, 18);
+      ctx.fillStyle = '#ff8a65'; ctx.fillRect(-7, -38, 14, 11);
+      ctx.fillStyle = '#bf360c'; ctx.fillRect(-7, -42, 4, 4); ctx.fillRect(3, -42, 4, 4);
+      ctx.fillStyle = '#8d6e63'; ctx.fillRect(10, -36, 3, 32);
+      ctx.fillStyle = '#b0bec5'; ctx.fillRect(6, -38, 11, 3);
+    } else {
+      ctx.fillStyle = '#5d4037'; ctx.fillRect(-2, -36, 4, 36);
+      ctx.fillStyle = '#6d4c41'; ctx.fillRect(-16 + sway, -26, 32, 4);
+      ctx.fillStyle = isBoss ? '#558b2f' : '#fbc02d';
+      ctx.fillRect(-9 + sway * 0.5, -28, 18, 18);
+      ctx.fillStyle = '#ffe082'; ctx.fillRect(-6 + sway, -38, 12, 10);
+      ctx.fillStyle = isBoss ? '#c62828' : '#d4a359';
+      ctx.beginPath(); ctx.moveTo(-13 + sway, -37); ctx.lineTo(sway, -49); ctx.lineTo(13 + sway, -37); ctx.fill();
+      ctx.fillStyle = '#ff1744'; ctx.fillRect(-3 + sway, -34, 2, 2); ctx.fillRect(2 + sway, -34, 2, 2);
+    }
+    ctx.restore();
+
+    const bw = 34 * sc;
+    ctx.fillStyle = '#000'; ctx.fillRect(sx - bw / 2, sy - 54 * sc, bw, 4);
+    ctx.fillStyle = '#d32f2f'; ctx.fillRect(sx - bw / 2, sy - 54 * sc, bw * Math.max(0, m.hp / m.maxHp), 4);
+    ctx.font = '11px SimSun, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillStyle = isBoss ? '#ff5252' : '#ffffff';
+    ctx.fillText(m.name, sx, sy - 58 * sc);
+  }
+
+  function drawPlayer(p) {
+    const sx = Math.round(p.x - camX), sy = Math.round(p.y - camY);
+    const bob = Math.sin(p.walkAnim * 0.35) * 2;
+    const wp = WEAPONS[p.wpIdx];
+
+    ctx.fillStyle = 'rgba(0,0,0,0.4)';
+    ctx.beginPath(); ctx.ellipse(sx, sy, 13, 5, 0, 0, Math.PI * 2); ctx.fill();
+
+    if (p.oilTimer > 0) {
+      ctx.strokeStyle = 'rgba(255, 213, 79, 0.65)';
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.ellipse(sx, sy, 17, 7, 0, 0, Math.PI * 2); ctx.stroke();
+    }
+
+    ctx.fillStyle = '#8d6e63';
+    ctx.fillRect(sx - 7, sy - 26 + bob, 14, 16);
+    ctx.fillStyle = '#4e342e';
+    ctx.fillRect(sx - 6, sy - 10, 5, 10);
+    ctx.fillRect(sx + 1, sy - 10, 5, 10);
+    ctx.fillStyle = '#ffcc80';
+    ctx.fillRect(sx - 5, sy - 36 + bob, 10, 10);
+    ctx.fillStyle = '#212121';
+    ctx.fillRect(sx - 6, sy - 39 + bob, 12, 4);
+
+    ctx.save();
+    ctx.translate(sx, sy - 20 + bob);
+    let baseAng = p.dir === 1 ? 0 : (p.dir === 3 ? Math.PI : (p.dir === 2 ? Math.PI / 2 : -Math.PI / 2));
+    if (p.atkAnim > 0) {
+      const swing = (14 - p.atkAnim) * 0.22 - 1.2;
+      ctx.rotate(baseAng + swing);
+      ctx.strokeStyle = p.oilTimer > 0 ? 'rgba(255, 213, 79, 0.85)' : 'rgba(255, 255, 255, 0.65)';
+      ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.arc(0, 0, 28, -0.5, 0.5); ctx.stroke();
+    } else {
+      ctx.rotate(baseAng + 0.3);
+    }
+    ctx.fillStyle = wp.color;
+    ctx.fillRect(6, -2, 22, 4);
+    ctx.fillStyle = '#ffd54f';
+    ctx.fillRect(5, -4, 3, 8);
+    ctx.restore();
+
+    ctx.fillStyle = '#000'; ctx.fillRect(sx - 17, sy - 48, 34, 4);
+    ctx.fillStyle = '#00e676'; ctx.fillRect(sx - 17, sy - 48, 34 * (p.hp / p.maxHp), 4);
+    ctx.font = '11px SimSun, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#81d4fa';
+    ctx.fillText('银杏新手', sx, sy - 52);
+  }
+
+  function loop() { update(); draw(); requestAnimationFrame(loop); }
+  loop();
+})();
+</script>
+</body>
+</html>
