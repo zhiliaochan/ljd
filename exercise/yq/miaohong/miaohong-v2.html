@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>描红 · 园前 · 练 · 佳栋成长乐园</title>
+<meta name="description" content="手机上就能描：先看一遍笔顺，再顺着笔画一笔一笔描下来。省纸、随时能练，为的是记住笔顺和字形，不要求写得多好看。">
+<link rel="stylesheet" href="../../../assets/site.css">
+<style>
+body{--brand:#22B573}
+.crumb{display:inline-flex;align-items:center;gap:6px;margin:14px 0 8px;font-size:12.5px;font-weight:800;color:var(--ink3);text-decoration:none}
+.crumb:hover{color:var(--brand)}
+.dir-head{margin:8px 0 4px}
+.dir-head h1{font-size:26px;font-weight:900;letter-spacing:-.02em;margin:0 0 6px}
+.dir-head p{color:var(--ink2,#5D6883);font-size:14px;margin:0;line-height:1.75}
+
+.stage{margin:14px 0 0;border-radius:20px;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow);padding:14px}
+.stage-top{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.stage-top b{font-size:15px;font-weight:900}
+.stage-top .sp{flex:1}
+.hintline{font-size:12px;color:var(--ink3);line-height:1.7}
+
+.board{position:relative;width:100%;max-width:320px;margin:6px auto 2px;aspect-ratio:1/1}
+.grid{position:absolute;inset:0;border-radius:14px;background:#fff;
+  background-image:linear-gradient(#EDF1F6 1px,transparent 1px),linear-gradient(90deg,#EDF1F6 1px,transparent 1px),
+    linear-gradient(#DCE3EC 1px,transparent 1px),linear-gradient(90deg,#DCE3EC 1px,transparent 1px);
+  background-size:25% 25%,25% 25%,100% 100%,100% 100%;
+  border:1.5px solid #D5DEE9}
+.grid::before,.grid::after{content:"";position:absolute;background:#F2C9C0}
+.grid::before{left:50%;top:0;bottom:0;width:1px;transform:translateX(-.5px)}
+.grid::after{top:50%;left:0;right:0;height:1px;transform:translateY(-.5px)}
+.bwriter{position:absolute;inset:0}
+.ink{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;border-radius:14px}
+
+.tools{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;margin:12px 0 0}
+.btn{border:0;font-family:inherit;font-weight:900;font-size:13.5px;padding:11px 17px;border-radius:12px;cursor:pointer;
+  background:#F1F3F7;color:#2A3446}
+.btn.primary{background:var(--brand);color:#fff}
+.btn.big{padding:14px 20px;font-size:15px}
+.btn.ghost{background:#fff;box-shadow:0 0 0 1px var(--line);color:#5D6883}
+.btn.dark{background:#2B3A55;color:#fff}
+.btn:active{transform:scale(.98)}
+.btn[disabled]{opacity:.5;cursor:default;transform:none}
+
+.picker{margin:18px 0 0}
+.picker h3{font-size:13px;font-weight:900;color:var(--ink3);letter-spacing:.4px;margin:0 0 9px}
+.zis{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+.zi{border:1px solid var(--line);background:#fff;border-radius:12px;aspect-ratio:1/1;font-family:"KaiTi","Kaiti SC","STKaiti",serif;
+  font-size:26px;font-weight:700;color:#2A3446;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.zi.on{border-color:var(--brand);background:#F1FBF6;box-shadow:0 0 0 2px #CBEFDD inset}
+
+.lead{margin:16px 0 0;padding:13px 15px;border-radius:14px;background:#F7FAF8;box-shadow:0 0 0 1px #E3EFE9;font-size:13px;line-height:1.9;color:var(--ink2,#5D6883)}
+.lead b{color:#137A46}
+.btn-print{display:block;width:100%;box-sizing:border-box;margin:14px 0 0;border:0;font-family:inherit;
+  font-weight:900;font-size:14px;padding:13px 20px;border-radius:12px;background:#fff;color:#5D6883;
+  box-shadow:0 0 0 1px var(--line);cursor:pointer}
+.btn-print:active{transform:scale(.99)}
+
+/* ---------- 放大描：一屏一个字 ---------- */
+.zoom{position:fixed;inset:0;z-index:80;background:#F6F8F6;display:none;flex-direction:column;
+  padding:calc(8px + env(safe-area-inset-top)) 12px calc(10px + env(safe-area-inset-bottom))}
+.zoom.on{display:flex}
+.zoom-top{display:flex;align-items:center;gap:10px;padding:6px 2px 10px}
+.zoom-top .t{flex:1;text-align:center;font-size:15px;font-weight:900;color:#2A3446;letter-spacing:.06em}
+.zoom-top .t s{display:block;text-decoration:none;font-size:11.5px;font-weight:800;color:var(--ink3);letter-spacing:.1em;margin-top:3px}
+.zoom-top .cls{border:0;background:#fff;box-shadow:0 0 0 1px var(--line);color:#5D6883;
+  font-family:inherit;font-weight:900;font-size:13px;padding:9px 14px;border-radius:11px;cursor:pointer}
+.zoom-board{margin:auto;position:relative;width:min(100%, 92vmin, calc(100vh - 300px));aspect-ratio:1/1}
+.zoom-board .grid{border-radius:18px;border-width:2px}
+.zoom-tools{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;padding:12px 0 4px}
+.zoom-tip{text-align:center;font-size:12.5px;color:var(--ink3);line-height:1.7;padding:10px 8px 2px;margin:0;min-height:22px}
+@media (max-width:400px){ .zoom-top .t{font-size:13.5px} .btn.big{padding:13px 16px;font-size:14px} }
+
+/* 打印：可选的一张 A4 描红纸 */
+#sheet{display:none}
+#sheet .ptitle{font-size:14pt;font-weight:900;margin:0 0 5mm}
+#sheet .prow{display:flex;gap:0;margin:0 0 3mm}
+#sheet .cell{box-sizing:border-box;width:25mm;height:25mm;border:1px solid #B9C3CF;position:relative;display:flex;align-items:center;justify-content:center;
+  font-family:"KaiTi","Kaiti SC","STKaiti",serif;font-size:64px;line-height:1}
+#sheet .cell.m{color:#D9DFE7}
+#sheet .cell::before,#sheet .cell::after{content:"";position:absolute;background:rgba(214,120,110,.55)}
+#sheet .cell::before{left:50%;top:0;bottom:0;width:1px}
+#sheet .cell::after{top:50%;left:0;right:0;height:1px}
+#sheet .pfoot{margin:6mm 0 0;font-size:10pt;color:#6B7280;line-height:1.8}
+@media print{
+  body{background:#fff}
+  .crumb,.dir-head,.stage,.picker,.lead,.btn-print,.zoom,.home-btn,nav,footer{display:none!important}
+  #sheet{display:block!important}
+  .wrap{max-width:none;padding:0}
+  @page{size:A4;margin:14mm}
+}
+</style>
+</head>
+<body>
+<div class="wrap"><main>
+
+<a class="crumb" href="../shou/shou.html">&larr;&ensp;灵巧手</a>
+
+<div class="dir-head">
+  <h1>描红</h1>
+  <p>先看一遍笔顺，再一笔一笔顺着描下来。手机上随时能描，不费纸——为的是把笔顺和字形记住，不要求写得多好看。</p>
+</div>
+
+<div class="stage">
+  <div class="stage-top">
+    <b id="zname">一</b>
+    <span class="sp"></span>
+    <span class="hintline" id="strokecount"></span>
+  </div>
+  <div class="board" id="board">
+    <div class="grid"></div>
+    <div class="bwriter" id="writer"></div>
+    <canvas class="ink" id="ink"></canvas>
+  </div>
+  <div class="tools">
+    <button class="btn primary" id="btnFollow" type="button">跟着笔顺描</button>
+    <button class="btn ghost" id="btnAnim" type="button">看一遍笔顺</button>
+    <button class="btn dark" id="btnZoom" type="button">放大描 · 一个字一屏</button>
+  </div>
+  <p class="hintline" style="text-align:center;margin:10px 0 0" id="tip">点「跟着笔顺描」，从第一笔开始，一笔一笔描。</p>
+</div>
+
+<div class="picker">
+  <h3>这一组字</h3>
+  <div class="zis" id="zis"></div>
+</div>
+
+<p class="lead">
+  <b>怎么陪：</b>先点「看一遍笔顺」，让他看清这一笔往哪儿走；再点「跟着笔顺描」，他自己一笔一笔描下来。<br>
+  描歪了不要紧，笔画会自己亮出来带他，帮他落下这一笔——<b>不打分，也不说对错</b>。<br>
+  字小、手指粗的时候点「放大描」，一个字占满一屏，描完点「下一个」。<br>
+  上下班路上、睡前五分钟就能描一遍，比攒着写一大张更容易记住。
+</p>
+<button class="btn-print" id="btnPrint" type="button">想用铅笔 · 打印这张纸（可选）</button>
+
+<div id="sheet"></div>
+
+</main></div>
+
+<!-- 放大描 -->
+<div class="zoom" id="zoom">
+  <div class="zoom-top">
+    <button class="cls" id="zoomClose" type="button">关闭</button>
+    <span class="t" id="zoomPos">第 1 个 · 共 13 个<s>一</s></span>
+    <button class="cls" id="zoomAnim" type="button">看笔顺</button>
+  </div>
+  <div class="zoom-board" id="zoomBoard">
+    <div class="grid"></div>
+    <div class="bwriter" id="zoomWriter"></div>
+    <canvas class="ink" id="zoomInk"></canvas>
+  </div>
+  <p class="zoom-tip" id="zoomTip">先看一遍这笔是怎么走的。</p>
+  <div class="zoom-tools">
+    <button class="btn ghost" id="zoomClear" type="button">重描一遍</button>
+    <button class="btn primary big" id="zoomNext" type="button">描完了 · 下一个</button>
+  </div>
+</div>
+
+<script src="zi.js"></script>
+<script src="hanzi-writer.min.js"></script>
+<script>
+(function(){
+  var CHARS = "一二三十上下人口大小手日月".split("");
+  var cur = CHARS[0];
+  var FADE = "#D3DDEA";
+
+  function dataLoader(ch, onLoad, onErr){
+    var d = window.ZI && window.ZI[ch];
+    if(d) onLoad(d); else onErr(new Error("没有这个字的笔顺：" + ch));
+  }
+
+  /* 一块「描红板」：淡底字 + 笔顺动画 + 跟着笔顺描（支持抢先落笔，无需等动画播完） */
+  function Tracer(hostEl, inkEl){
+    var self = this, hostCh = "";
+    this.ink = inkEl;
+    this.ctx = inkEl.getContext("2d");
+    this.writer = null;
+    this.drawing = false;
+    this._onInterrupt = null;
+
+    this.fit = function(){
+      var r = inkEl.getBoundingClientRect();
+      var dpr = Math.min(2, window.devicePixelRatio || 1);
+      inkEl.width = Math.max(1, Math.round(r.width * dpr));
+      inkEl.height = Math.max(1, Math.round(r.height * dpr));
+      var c = self.ctx;
+      c.setTransform(dpr, 0, 0, dpr, 0, 0);
+      c.lineCap = "round"; c.lineJoin = "round";
+      c.strokeStyle = "#2B3A55";
+      c.lineWidth = Math.max(11, Math.min(26, r.width * 0.04));
+    };
+
+    this.clear = function(){
+      var c = self.ctx;
+      c.save(); c.setTransform(1, 0, 0, 1, 0, 0);
+      c.clearRect(0, 0, inkEl.width, inkEl.height);
+      c.restore();
+    };
+    this.build = function(ch){
+      hostCh = ch;
+      hostEl.innerHTML = "";
+      var w = hostEl.clientWidth || 300;
+      self.writer = HanziWriter.create(hostEl, ch, {
+        width: w, height: w, padding: 8,
+        showCharacter: true, showOutline: true,
+        strokeColor: FADE,
+        highlightColor: "#22B573",
+        drawingColor: "#22B573",
+        drawingWidth: 7,
+        strokeAnimationSpeed: 1, delayBetweenStrokes: 260,
+        charDataLoader: dataLoader
+      });
+      try{ self.writer.hideOutline(); }catch(e){}
+    };
+    this.reset = function(){
+      self._onInterrupt = null;
+      if(self._stopGuide) self._stopGuide();
+      if(!self.writer) return;
+      try{ self.writer.cancelQuiz && self.writer.cancelQuiz(); }catch(e){}
+      try{ self.writer.pauseAnimation && self.writer.pauseAnimation(); }catch(e){}
+      try{ self.writer.showCharacter(); self.writer.hideOutline(); }catch(e){}
+      self.clear();
+    };
+    this.animate = function(done){
+      if(!self.writer){ done && done(); return; }
+      self.reset();
+      var canceled = false;
+      self._onInterrupt = function(){ canceled = true; };
+      try{
+        self.writer.animateCharacter({ onComplete: function(){
+          if(canceled) return;
+          self._onInterrupt = null;
+          try{ self.writer.showCharacter(); self.writer.hideOutline(); }catch(e){}
+          self.clear();
+          done && done();
+        }});
+      }catch(e){ if(!canceled) done && done(); }
+    };
+    /* 跟着笔顺描：演示开始的同时即允许孩子落笔，不用苦等动画结束；抬手即算完成当前笔并进入下一笔 */
+    this.guide = function(h){
+      h = h || {};
+      var gi = 0, awaiting = false, active = true, total = 0;
+      try{ total = (window.ZI[hostCh] && window.ZI[hostCh].strokes.length) || 0; }catch(e){}
+      if(h.total) total = h.total;
+      self.reset();
+
+      function step(){
+        if(!active) return;
+        if(!self.writer || gi >= total){ awaiting = false; h.done && h.done(); return; }
+        var curGi = gi;
+        awaiting = true;
+        h.onStroke && h.onStroke({ strokeNum: curGi, total: total });
+        try{ self.writer.showCharacter(); self.writer.hideOutline(); }catch(e){}
+        self.writer.animateStroke(curGi, { onComplete: function(){
+          if(!active || gi !== curGi) return;
+          try{ self.writer.showCharacter(); self.writer.hideOutline(); }catch(e){}
+        }});
+      }
+      this._advance = function(){
+        if(!active || !awaiting) return;
+        awaiting = false;
+        try{ self.writer.showCharacter(); self.writer.hideOutline(); }catch(e){}
+        gi += 1;
+        step();
+      };
+      this._stopGuide = function(){ active = false; awaiting = false; };
+      h.start && h.start();
+      step();
+    };
+
+    /* 手指自由描 */
+    function pos(e){
+      var r = inkEl.getBoundingClientRect();
+      var t = e.touches ? e.touches[0] : e;
+      return { x: t.clientX - r.left, y: t.clientY - r.top };
+    }
+    function down(e){
+      if(inkEl.style.pointerEvents === "none") return;
+      if(e.cancelable) e.preventDefault();
+      if(self._onInterrupt){
+        var fn = self._onInterrupt;
+        self._onInterrupt = null;
+        fn();
+      }
+      self.drawing = true;
+      var p = pos(e);
+      self.ctx.beginPath(); self.ctx.moveTo(p.x, p.y);
+      self.ctx.lineTo(p.x + 0.1, p.y + 0.1); self.ctx.stroke();
+      self.ctx.beginPath(); self.ctx.moveTo(p.x, p.y);
+    }
+    function move(e){
+      if(!self.drawing) return;
+      if(e.cancelable) e.preventDefault();
+      var p = pos(e);
+      self.ctx.lineTo(p.x, p.y); self.ctx.stroke();
+      self.ctx.beginPath(); self.ctx.moveTo(p.x, p.y);
+    }
+    function up(){
+      if(!self.drawing) return;
+      self.drawing = false;
+      if(self._advance) self._advance();
+    }
+    inkEl.addEventListener("pointerdown", down);
+    inkEl.addEventListener("pointermove", move);
+    window.addEventListener("pointerup", up);
+    inkEl.addEventListener("touchstart", down, { passive:false });
+    inkEl.addEventListener("touchmove", move, { passive:false });
+    inkEl.addEventListener("touchend", up);
+  }
+
+  /* ---------- 页面上的那一块 ---------- */
+  var tip = document.getElementById("tip");
+  var zname = document.getElementById("zname");
+  var board = new Tracer(document.getElementById("writer"), document.getElementById("ink"));
+
+  function markPick(ch){
+    Array.prototype.forEach.call(document.getElementById("zis").children, function(b){
+      b.classList.toggle("on", b.dataset.c === ch);
+    });
+  }
+  function pick(ch, quiet){
+    cur = ch;
+    zname.textContent = ch;
+    markPick(ch);
+    var d = window.ZI[ch];
+    document.getElementById("strokecount").textContent = d ? (d.strokes.length + " 笔") : "";
+    board.fit();
+    board.build(ch);
+    board.reset();
+    if(!quiet) tip.textContent = "点「跟着笔顺描」，从第一笔开始，一笔一笔描。";
+    buildSheet();
+  }
+
+  function followPage(){
+    board.fit();
+    board.guide({
+      start: function(){ tip.textContent = "看第一笔怎么走，随时可以落笔描。"; },
+      onStroke: function(d){ tip.textContent = "第 " + (d.strokeNum + 1) + " 笔（共 " + d.total + " 笔）：照着描一下，描完抬手就进下一笔。"; },
+      done: function(){ tip.textContent = "这个字你跟完了一遍。想再来就点「跟着笔顺描」，或者换下一个字。"; }
+    });
+  }
+  document.getElementById("btnFollow").onclick = function(){ followPage(); };
+  document.getElementById("btnAnim").onclick = function(){
+    tip.textContent = "看笔顺：一笔一笔出来的顺序，就是写的顺序。";
+    board.fit();
+    board.animate(function(){ tip.textContent = "看清了？点「跟着笔顺描」，自己描一遍。"; });
+  };
+
+  /* ---------- 放大描 ---------- */
+  var zoom = document.getElementById("zoom");
+  var zBoard = new Tracer(document.getElementById("zoomWriter"), document.getElementById("zoomInk"));
+  var zPos = document.getElementById("zoomPos");
+  var zTip = document.getElementById("zoomTip");
+  var zIdx = 0;
+  var zTimer = 0;
+
+  function clearZoomTimer(){
+    if(zTimer){ clearTimeout(zTimer); zTimer = 0; }
+  }
+
+  function zoomPaint(kind){
+    clearZoomTimer();
+    var ch = CHARS[zIdx];
+    zPos.innerHTML = "第 " + (zIdx + 1) + " 个 · 共 " + CHARS.length + " 个<s>" + ch + "</s>";
+    zBoard.fit();
+    zBoard.build(ch);
+    zBoard.reset();
+    if(kind === "anim"){
+      zTip.textContent = "先看一遍这笔是怎么走的（直接落笔也能开始描）。";
+      /* 如果孩子在整字演示还没播完时就直接落笔，立即无缝切换到第一笔描红，不吞掉当前这一笔 */
+      zBoard._onInterrupt = function(){
+        clearZoomTimer();
+        zFollow();
+      };
+      zTimer = setTimeout(function(){
+        zBoard.animate(function(){
+          zTip.textContent = "该他了：一笔一笔顺着描。";
+          zTimer = setTimeout(function(){ zFollow(); }, 320);
+        });
+        /* animate() 内部会重置 _onInterrupt，这里重新绑定抢先落笔接管 */
+        zBoard._onInterrupt = function(){
+          clearZoomTimer();
+          zFollow();
+        };
+      }, 240);
+    } else {
+      zFollow();
+    }
+  }
+  function zFollow(){
+    clearZoomTimer();
+    zBoard.fit();
+    zBoard.guide({
+      start: function(){ zTip.textContent = "看第一笔怎么走，照着描，描完抬手。"; },
+      onStroke: function(d){ zTip.textContent = "第 " + (d.strokeNum + 1) + " 笔（共 " + d.total + " 笔）：照着描，描完抬手。"; },
+      done: function(){ zTip.textContent = "这个字跟完了。点「描完了 · 下一个」。"; }
+    });
+  }
+
+  function closeZoomUI(){
+    clearZoomTimer();
+    zoom.classList.remove("on");
+    document.documentElement.style.overflow = "";
+    pick(CHARS[zIdx], true);
+  }
+
+  document.getElementById("btnZoom").onclick = function(){
+    zIdx = Math.max(0, CHARS.indexOf(cur));
+    zoom.classList.add("on");
+    document.documentElement.style.overflow = "hidden";
+    try{ history.pushState({ zoomOpen: true }, ""); }catch(e){}
+    requestAnimationFrame(function(){ zoomPaint("anim"); });
+  };
+  document.getElementById("zoomClose").onclick = function(){
+    if(history.state && history.state.zoomOpen){
+      try{ history.back(); }catch(e){ closeZoomUI(); }
+    } else {
+      closeZoomUI();
+    }
+  };
+  window.addEventListener("popstate", function(){
+    if(zoom.classList.contains("on")){
+      closeZoomUI();
+    }
+  });
+  document.getElementById("zoomAnim").onclick = function(){
+    clearZoomTimer();
+    zTip.textContent = "看笔顺：一笔一笔出来的顺序，就是写的顺序。";
+    zBoard.animate(function(){
+      zTip.textContent = "该他了：一笔一笔顺着描。";
+      zTimer = setTimeout(zFollow, 320);
+    });
+    zBoard._onInterrupt = function(){
+      clearZoomTimer();
+      zFollow();
+    };
+  };
+  document.getElementById("zoomClear").onclick = function(){ zFollow(); };
+  document.getElementById("zoomNext").onclick = function(){
+    clearZoomTimer();
+    if(zIdx >= CHARS.length - 1){
+      zTip.textContent = "这一组描完了。明天再来一遍，三天后会明显顺。";
+      zBoard.reset();
+      return;
+    }
+    zIdx += 1;
+    zoomPaint("anim");
+  };
+
+  /* ---------- 打印纸（可选） ---------- */
+  function buildSheet(){
+    var sheet = document.getElementById("sheet");
+    var cellsPerRow = 7;
+    var html = '<p class="ptitle">描红练习 · ' + cur + '　（第一格照着描，其余格子自己写）</p>';
+    var order = [cur].concat(CHARS.filter(function(c){ return c !== cur; }).slice(0, 2));
+    order.forEach(function(ch){
+      html += '<div class="prow">';
+      for(var i = 0; i < cellsPerRow; i++){
+        html += '<div class="cell' + (i === 0 ? " m" : "") + '">' + (i === 0 ? ch : "") + '</div>';
+      }
+      html += '</div>';
+    });
+    html += '<p class="pfoot">手机上描一遍，纸上再写一遍，记得更牢。描完就停，一次三行足够。</p>';
+    sheet.innerHTML = html;
+  }
+  document.getElementById("btnPrint").onclick = function(){ buildSheet(); window.print(); };
+
+  /* ---------- 起 ---------- */
+  CHARS.forEach(function(ch){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "zi"; b.textContent = ch; b.dataset.c = ch;
+    b.onclick = function(){ pick(ch); };
+    document.getElementById("zis").appendChild(b);
+  });
+
+  var rt = 0;
+  window.addEventListener("resize", function(){
+    clearTimeout(rt);
+    rt = setTimeout(function(){
+      if(zoom.classList.contains("on")){ zBoard.fit(); }
+      else { board.fit(); }
+    }, 220);
+  });
+
+  pick(CHARS[0]);
+})();
+</script>
+<script src="../../../lock.js"></script>
+</body>
+</html>
